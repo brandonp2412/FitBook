@@ -9033,6 +9033,203 @@ class MealFoodsCompanion extends UpdateCompanion<MealFood> {
   }
 }
 
+class $BarcodeCacheTable extends BarcodeCache
+    with TableInfo<$BarcodeCacheTable, BarcodeCacheData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BarcodeCacheTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _barcodeMeta =
+      const VerificationMeta('barcode');
+  @override
+  late final GeneratedColumn<String> barcode = GeneratedColumn<String>(
+      'barcode', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _productJsonMeta =
+      const VerificationMeta('productJson');
+  @override
+  late final GeneratedColumn<String> productJson = GeneratedColumn<String>(
+      'product_json', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [barcode, productJson];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'barcode_cache';
+  @override
+  VerificationContext validateIntegrity(Insertable<BarcodeCacheData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('barcode')) {
+      context.handle(_barcodeMeta,
+          barcode.isAcceptableOrUnknown(data['barcode']!, _barcodeMeta));
+    } else if (isInserting) {
+      context.missing(_barcodeMeta);
+    }
+    if (data.containsKey('product_json')) {
+      context.handle(
+          _productJsonMeta,
+          productJson.isAcceptableOrUnknown(
+              data['product_json']!, _productJsonMeta));
+    } else if (isInserting) {
+      context.missing(_productJsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {barcode};
+  @override
+  BarcodeCacheData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BarcodeCacheData(
+      barcode: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}barcode'])!,
+      productJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}product_json'])!,
+    );
+  }
+
+  @override
+  $BarcodeCacheTable createAlias(String alias) {
+    return $BarcodeCacheTable(attachedDatabase, alias);
+  }
+}
+
+class BarcodeCacheData extends DataClass
+    implements Insertable<BarcodeCacheData> {
+  final String barcode;
+  final String productJson;
+  const BarcodeCacheData({required this.barcode, required this.productJson});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['barcode'] = Variable<String>(barcode);
+    map['product_json'] = Variable<String>(productJson);
+    return map;
+  }
+
+  BarcodeCacheCompanion toCompanion(bool nullToAbsent) {
+    return BarcodeCacheCompanion(
+      barcode: Value(barcode),
+      productJson: Value(productJson),
+    );
+  }
+
+  factory BarcodeCacheData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BarcodeCacheData(
+      barcode: serializer.fromJson<String>(json['barcode']),
+      productJson: serializer.fromJson<String>(json['productJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'barcode': serializer.toJson<String>(barcode),
+      'productJson': serializer.toJson<String>(productJson),
+    };
+  }
+
+  BarcodeCacheData copyWith({String? barcode, String? productJson}) =>
+      BarcodeCacheData(
+        barcode: barcode ?? this.barcode,
+        productJson: productJson ?? this.productJson,
+      );
+  BarcodeCacheData copyWithCompanion(BarcodeCacheCompanion data) {
+    return BarcodeCacheData(
+      barcode: data.barcode.present ? data.barcode.value : this.barcode,
+      productJson:
+          data.productJson.present ? data.productJson.value : this.productJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BarcodeCacheData(')
+          ..write('barcode: $barcode, ')
+          ..write('productJson: $productJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(barcode, productJson);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BarcodeCacheData &&
+          other.barcode == this.barcode &&
+          other.productJson == this.productJson);
+}
+
+class BarcodeCacheCompanion extends UpdateCompanion<BarcodeCacheData> {
+  final Value<String> barcode;
+  final Value<String> productJson;
+  final Value<int> rowid;
+  const BarcodeCacheCompanion({
+    this.barcode = const Value.absent(),
+    this.productJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BarcodeCacheCompanion.insert({
+    required String barcode,
+    required String productJson,
+    this.rowid = const Value.absent(),
+  })  : barcode = Value(barcode),
+        productJson = Value(productJson);
+  static Insertable<BarcodeCacheData> custom({
+    Expression<String>? barcode,
+    Expression<String>? productJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (barcode != null) 'barcode': barcode,
+      if (productJson != null) 'product_json': productJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BarcodeCacheCompanion copyWith(
+      {Value<String>? barcode, Value<String>? productJson, Value<int>? rowid}) {
+    return BarcodeCacheCompanion(
+      barcode: barcode ?? this.barcode,
+      productJson: productJson ?? this.productJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (barcode.present) {
+      map['barcode'] = Variable<String>(barcode.value);
+    }
+    if (productJson.present) {
+      map['product_json'] = Variable<String>(productJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BarcodeCacheCompanion(')
+          ..write('barcode: $barcode, ')
+          ..write('productJson: $productJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -9043,6 +9240,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SettingsTable settings = $SettingsTable(this);
   late final $MetadataTable metadata = $MetadataTable(this);
   late final $MealFoodsTable mealFoods = $MealFoodsTable(this);
+  late final $BarcodeCacheTable barcodeCache = $BarcodeCacheTable(this);
   late final Index foodsFavoriteCreatedIdx = Index('foods_favorite_created_idx',
       'CREATE INDEX foods_favorite_created_idx ON foods (favorite DESC, created DESC)');
   late final Index foodsBarcodeIdx = Index(
@@ -9073,6 +9271,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         settings,
         metadata,
         mealFoods,
+        barcodeCache,
         foodsFavoriteCreatedIdx,
         foodsBarcodeIdx,
         diariesCreatedIdx,
@@ -13376,6 +13575,138 @@ typedef $$MealFoodsTableProcessedTableManager = ProcessedTableManager<
     (MealFood, $$MealFoodsTableReferences),
     MealFood,
     PrefetchHooks Function({bool meal, bool food})>;
+typedef $$BarcodeCacheTableCreateCompanionBuilder = BarcodeCacheCompanion
+    Function({
+  required String barcode,
+  required String productJson,
+  Value<int> rowid,
+});
+typedef $$BarcodeCacheTableUpdateCompanionBuilder = BarcodeCacheCompanion
+    Function({
+  Value<String> barcode,
+  Value<String> productJson,
+  Value<int> rowid,
+});
+
+class $$BarcodeCacheTableFilterComposer
+    extends Composer<_$AppDatabase, $BarcodeCacheTable> {
+  $$BarcodeCacheTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get barcode => $composableBuilder(
+      column: $table.barcode, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get productJson => $composableBuilder(
+      column: $table.productJson, builder: (column) => ColumnFilters(column));
+}
+
+class $$BarcodeCacheTableOrderingComposer
+    extends Composer<_$AppDatabase, $BarcodeCacheTable> {
+  $$BarcodeCacheTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get barcode => $composableBuilder(
+      column: $table.barcode, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get productJson => $composableBuilder(
+      column: $table.productJson, builder: (column) => ColumnOrderings(column));
+}
+
+class $$BarcodeCacheTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BarcodeCacheTable> {
+  $$BarcodeCacheTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get barcode =>
+      $composableBuilder(column: $table.barcode, builder: (column) => column);
+
+  GeneratedColumn<String> get productJson => $composableBuilder(
+      column: $table.productJson, builder: (column) => column);
+}
+
+class $$BarcodeCacheTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $BarcodeCacheTable,
+    BarcodeCacheData,
+    $$BarcodeCacheTableFilterComposer,
+    $$BarcodeCacheTableOrderingComposer,
+    $$BarcodeCacheTableAnnotationComposer,
+    $$BarcodeCacheTableCreateCompanionBuilder,
+    $$BarcodeCacheTableUpdateCompanionBuilder,
+    (
+      BarcodeCacheData,
+      BaseReferences<_$AppDatabase, $BarcodeCacheTable, BarcodeCacheData>
+    ),
+    BarcodeCacheData,
+    PrefetchHooks Function()> {
+  $$BarcodeCacheTableTableManager(_$AppDatabase db, $BarcodeCacheTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BarcodeCacheTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BarcodeCacheTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BarcodeCacheTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> barcode = const Value.absent(),
+            Value<String> productJson = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              BarcodeCacheCompanion(
+            barcode: barcode,
+            productJson: productJson,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String barcode,
+            required String productJson,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              BarcodeCacheCompanion.insert(
+            barcode: barcode,
+            productJson: productJson,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$BarcodeCacheTable, BarcodeCacheData>(table),
+                    BaseReferences<_$AppDatabase, $BarcodeCacheTable,
+                        BarcodeCacheData>(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$BarcodeCacheTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $BarcodeCacheTable,
+    BarcodeCacheData,
+    $$BarcodeCacheTableFilterComposer,
+    $$BarcodeCacheTableOrderingComposer,
+    $$BarcodeCacheTableAnnotationComposer,
+    $$BarcodeCacheTableCreateCompanionBuilder,
+    $$BarcodeCacheTableUpdateCompanionBuilder,
+    (
+      BarcodeCacheData,
+      BaseReferences<_$AppDatabase, $BarcodeCacheTable, BarcodeCacheData>
+    ),
+    BarcodeCacheData,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -13394,4 +13725,6 @@ class $AppDatabaseManager {
       $$MetadataTableTableManager(_db, _db.metadata);
   $$MealFoodsTableTableManager get mealFoods =>
       $$MealFoodsTableTableManager(_db, _db.mealFoods);
+  $$BarcodeCacheTableTableManager get barcodeCache =>
+      $$BarcodeCacheTableTableManager(_db, _db.barcodeCache);
 }

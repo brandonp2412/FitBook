@@ -36,6 +36,31 @@ bool weightDeltaIsUp(String delta) => delta.startsWith('▲');
 Color weightDeltaColor(ColorScheme colorScheme, String delta) =>
     weightDeltaIsUp(delta) ? colorScheme.tertiary : colorScheme.secondary;
 
+class _WeightDelta extends StatelessWidget {
+  const _WeightDelta({required this.delta, this.style});
+  final String delta;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: delta,
+        excludeSemantics: true,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              weightDeltaIsUp(delta)
+                  ? Icons.arrow_drop_up
+                  : Icons.arrow_drop_down,
+              size: 16,
+              color: style?.color,
+            ),
+            Text(delta.substring(1), style: style),
+          ],
+        ),
+      );
+}
+
 class WeightList extends StatefulWidget {
   const WeightList({
     super.key,
@@ -201,10 +226,9 @@ class _WeightListState extends State<WeightList> with WidgetsBindingObserver {
                       ),
                     ),
                     if (delta != null)
-                      Text(
-                        delta,
+                      _WeightDelta(
+                        delta: delta,
                         style: theme.textTheme.labelMedium?.copyWith(
-                          fontFamily: 'monospace',
                           fontWeight: FontWeight.w700,
                           color: weightDeltaColor(colorScheme, delta),
                         ),
@@ -351,8 +375,8 @@ class _WeightListState extends State<WeightList> with WidgetsBindingObserver {
                                         ).withValues(alpha: 0.14),
                                         borderRadius: BorderRadius.circular(20),
                                       ),
-                                      child: Text(
-                                        delta,
+                                      child: _WeightDelta(
+                                        delta: delta,
                                         style: TextStyle(
                                           fontSize: 10,
                                           fontWeight: FontWeight.w700,

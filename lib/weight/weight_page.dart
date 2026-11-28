@@ -222,7 +222,7 @@ class WeightPageState extends State<WeightPage>
                           margin: EdgeInsets.zero,
                           clipBehavior: Clip.antiAlias,
                           child: Padding(
-                            padding: const EdgeInsets.fromLTRB(24, 20, 24, 20),
+                            padding: const EdgeInsets.fromLTRB(24, 20, 24, 76),
                             child: material.Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -259,7 +259,7 @@ class WeightPageState extends State<WeightPage>
                                 const Expanded(
                                   child: AppLine(
                                     metric: 'body-weight',
-                                    groupBy: Period.week,
+                                    groupBy: Period.day,
                                     start: null,
                                     end: null,
                                   ),

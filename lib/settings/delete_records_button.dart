@@ -20,7 +20,7 @@ class DeleteRecordsButton extends StatelessWidget {
   void deleteWeights(BuildContext sheetContext) {
     Navigator.pop(sheetContext);
     showDialog(
-      context: sheetContext,
+      context: pageContext,
       builder: (BuildContext dialogContext) {
         return AlertDialog(
           title: Text(dialogContext.l10n.confirmDelete),
@@ -49,7 +49,7 @@ class DeleteRecordsButton extends StatelessWidget {
   void deleteDatabase(BuildContext sheetContext) {
     Navigator.pop(sheetContext);
     showDialog(
-      context: sheetContext,
+      context: pageContext,
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text(context.l10n.confirmDelete),
@@ -91,7 +91,7 @@ class DeleteRecordsButton extends StatelessWidget {
   void deleteFoods(BuildContext sheetContext) {
     Navigator.pop(sheetContext);
     showDialog(
-      context: sheetContext,
+      context: pageContext,
       builder: (BuildContext dialogContext) {
         return AlertDialog(
           title: Text(dialogContext.l10n.confirmDelete),
@@ -121,7 +121,7 @@ class DeleteRecordsButton extends StatelessWidget {
   void deleteUnused(BuildContext sheetContext) {
     Navigator.pop(sheetContext);
     showDialog(
-      context: sheetContext,
+      context: pageContext,
       builder: (BuildContext dialogContext) {
         final unusedFuture = (db.foods.selectOnly()
               ..addColumns([db.foods.id])
@@ -171,7 +171,7 @@ class DeleteRecordsButton extends StatelessWidget {
   void deleteDiary(BuildContext sheetContext) {
     Navigator.pop(sheetContext);
     showDialog(
-      context: sheetContext,
+      context: pageContext,
       builder: (BuildContext dialogContext) {
         return AlertDialog(
           title: Text(dialogContext.l10n.confirmDelete),
@@ -204,6 +204,7 @@ class DeleteRecordsButton extends StatelessWidget {
       onPressed: () {
         showModalBottomSheet(
           context: context,
+          useRootNavigator: true,
           builder: (sheetContext) {
             return SafeArea(
               child: Wrap(

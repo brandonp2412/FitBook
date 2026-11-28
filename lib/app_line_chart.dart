@@ -677,7 +677,15 @@ class _AppLineChartRenderer extends ChartRenderer
     double progress,
   ) {
     final points = _pixelPoints(line, scale);
-    if (points.length < 2) return;
+    if (points.isEmpty) return;
+    if (points.length == 1) {
+      canvas.drawCircle(
+        points.single,
+        max(3.0, line.strokeWidth),
+        Paint()..color = line.color,
+      );
+      return;
+    }
 
     final path = _linePath(points, curved: line.curved);
     if (line.fill) {

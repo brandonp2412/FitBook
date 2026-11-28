@@ -30,6 +30,7 @@ class _DiaryFiltersState extends State<DiaryFilters> {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
+        icon: const Icon(Icons.tune),
         title: Text(dialogContext.l10n.filters),
         content: material.Column(
           mainAxisSize: MainAxisSize.min,
@@ -66,6 +67,7 @@ class _DiaryFiltersState extends State<DiaryFilters> {
                   decoration: InputDecoration(
                     labelText: context.l10n.foodGroup,
                     hintText: context.l10n.exampleFruit,
+                    border: const OutlineInputBorder(),
                   ),
                   controller: textEditingController,
                   focusNode: focusNode,
@@ -193,7 +195,7 @@ class _DiaryFiltersState extends State<DiaryFilters> {
               ),
             ),
           ),
-          TextButton(
+          FilledButton(
             onPressed: () {
               final group = groupCtrl.text;
               context.read<DiaryState>().foodGroup =

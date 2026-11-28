@@ -292,7 +292,8 @@ class GraphPageState extends State<GraphPage>
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
                     child: SizedBox(
-                      height: 520,
+                      height: (MediaQuery.sizeOf(context).height - 330)
+                          .clamp(260.0, 520.0),
                       child: AppLine(
                         metric: metric,
                         groupBy: groupBy,

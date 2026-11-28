@@ -27,12 +27,14 @@ class EditFoodPage extends StatefulWidget {
   /// the caller can scroll the food list back to the top.
   final VoidCallback? onSavedNew;
   final String? initialBarcode;
+  final FoodsCompanion? initialFoodDraft;
 
   const EditFoodPage({
     super.key,
     this.id,
     this.onSavedNew,
     this.initialBarcode,
+    this.initialFoodDraft,
   });
 
   @override
@@ -47,6 +49,7 @@ class _EditFoodPageState extends State<EditFoodPage> {
   String? smallImg;
   String? bigImg;
   DateTime? created;
+  bool _loadedDraft = false;
   NumberFormat get formatter => NumberFormat.decimalPattern(
         Localizations.localeOf(context).toLanguageTag(),
       )..maximumFractionDigits = 2;
@@ -71,7 +74,7 @@ class _EditFoodPageState extends State<EditFoodPage> {
     settings = settingsState.value;
     unit = settings.foodUnit;
 
-    setCtrls();
+    if (widget.initialFoodDraft == null) setCtrls();
     settingsState.addListener(setCtrls);
     if (unit == 'serving')
       sizeCtrl.text = '1';
@@ -124,6 +127,24 @@ class _EditFoodPageState extends State<EditFoodPage> {
     );
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final draft = widget.initialFoodDraft;
+    if (draft == null || _loadedDraft) return;
+    _loadedDraft = true;
+    barcodeCtrl.text = draft.barcode.value ?? '';
+    nameCtrl.text = draft.name.value;
+    unit = draft.servingUnit.value ?? unit;
+    sizeCtrl.text = _formatControllerValue(draft.servingSize.value);
+    calCtrl.text = _formatControllerValue(draft.calories.value);
+    kjCtrl.text = _formatControllerValue((draft.calories.value ?? 0) * 4.184);
+    smallImg = draft.smallImage.value;
+    bigImg = draft.bigImage.value;
+    _favorite = draft.favorite.value;
+    setCtrls();
+  }
+
   void setCtrls() async {
     settings = context.read<SettingsState>().value;
     final fields = settings.fields == null
@@ -131,7 +152,7 @@ class _EditFoodPageState extends State<EditFoodPage> {
         : settings.fields!.split(',');
 
     final columns = widget.id == null
-        ? <String, Expression<Object>>{}
+        ? widget.initialFoodDraft?.toColumns(true) ?? const {}
         : (await (db.foods.select()..where((u) => u.id.equals(widget.id!)))
                 .getSingle())
             .toColumns(true);
@@ -202,7 +223,10 @@ class _EditFoodPageState extends State<EditFoodPage> {
       created: id == null ? Value(DateTime.now()) : Value<DateTime?>(created),
     );
 
-    var columns = food.toColumns(false);
+    final columns = <String, Expression>{
+      ...?widget.initialFoodDraft?.toColumns(true),
+      ...food.toColumns(false),
+    };
     for (final entry in controllers.entries) {
       if (excludedFields.contains(entry.key)) continue;
 
@@ -576,20 +600,29 @@ class _EditFoodPageState extends State<EditFoodPage> {
                   icon: const Icon(Icons.search),
                   label: Text(l10n.openFoodFacts),
                   onPressed: () async {
-                    Food? food = await Navigator.of(context).push(
+                    final navigator = Navigator.of(context);
+                    final selection = await navigator.push<BarcodeScanResult>(
                       MaterialPageRoute(
                         builder: (context) =>
                             SearchOpenFoodFacts(terms: nameCtrl.text),
                       ),
                     );
-                    if (food == null) return;
+                    if (!context.mounted || selection == null) return;
 
-                    if (!context.mounted) return;
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
+                    final barcode = selection.barcode;
+                    if (barcode != null) {
+                      setState(() => barcodeCtrl.text = barcode);
+                      toast(context, context.l10n.barcodeNotFoundSaveToInsert);
+                      return;
+                    }
+
+                    navigator.pushReplacement(
                       MaterialPageRoute(
-                        builder: (context) => EditFoodPage(id: food.id),
+                        builder: (context) => EditFoodPage(
+                          id: selection.food?.id,
+                          initialFoodDraft: selection.draft,
+                          onSavedNew: widget.onSavedNew,
+                        ),
                       ),
                     );
                   },

@@ -225,6 +225,7 @@ class _WhatsNewState extends State<WhatsNew> {
                 ? const Center(child: CircularProgressIndicator())
                 : ListView.builder(
                     itemBuilder: (context, index) => ListTile(
+                      visualDensity: VisualDensity.compact,
                       title: Text(changelogs[index].created),
                       subtitle: Text(changelogs[index].content),
                     ),

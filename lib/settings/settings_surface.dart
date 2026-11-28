@@ -52,15 +52,21 @@ class SettingsSurface extends StatelessWidget {
                       spacing: 16,
                       runSpacing: 16,
                       children: [
-                        for (final child in children)
+                        for (final child
+                            in children.where((child) => child is! SizedBox))
                           SizedBox(
                             width: itemWidth,
                             child: Card(
                               margin: EdgeInsets.zero,
                               clipBehavior: Clip.antiAlias,
-                              child: SizedBox(
-                                height: 120,
-                                child: cardContent(child),
+                              child: ConstrainedBox(
+                                constraints:
+                                    const BoxConstraints(minHeight: 80),
+                                child: ListTileTheme(
+                                  data: ListTileTheme.of(context)
+                                      .copyWith(minTileHeight: 80),
+                                  child: Center(child: cardContent(child)),
+                                ),
                               ),
                             ),
                           ),

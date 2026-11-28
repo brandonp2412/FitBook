@@ -84,6 +84,7 @@ class _TabSettingsState extends State<TabSettings> {
         const Divider(height: 1),
         Expanded(
           child: ReorderableListView.builder(
+            buildDefaultDragHandles: false,
             padding: const EdgeInsets.symmetric(vertical: 8),
             onReorder: (oldIndex, newIndex) {
               if (oldIndex < newIndex) {
@@ -167,10 +168,14 @@ class _TabSettingsState extends State<TabSettings> {
       ),
       floatingActionButton: desktop
           ? null
-          : FloatingActionButton.extended(
-              onPressed: _save,
-              icon: const Icon(Icons.save),
-              label: Text(context.l10n.save),
+          : Padding(
+              padding:
+                  EdgeInsets.only(bottom: navigationBottomClearance(context)),
+              child: FloatingActionButton.extended(
+                onPressed: _save,
+                icon: const Icon(Icons.save),
+                label: Text(context.l10n.save),
+              ),
             ),
     );
   }

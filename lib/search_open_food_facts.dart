@@ -20,8 +20,10 @@ class SearchOpenFoodFacts extends StatefulWidget {
     super.key,
     this.terms,
     this.client = const OffSearchClient(),
+    this.scanBarcode = performBarcodeScan,
   });
   final OffSearchClient client;
+  final Future<BarcodeScanResult> Function(BuildContext) scanBarcode;
   final String? terms;
 
   @override
@@ -190,9 +192,26 @@ class _SearchOpenFoodFactsState extends State<SearchOpenFoodFacts> {
   }
 
   Future<void> scan() async {
-    final result = await performBarcodeScan(context);
-    if (!mounted) return;
-    if (result.food != null) Navigator.of(context).pop(result.food);
+    if (selecting) return;
+    setState(() => selecting = true);
+    try {
+      final result = await widget.scanBarcode(context);
+      if (!mounted) return;
+      if (result.food != null ||
+          result.draft != null ||
+          result.barcode != null) {
+        Navigator.of(context).pop(result);
+      }
+    } catch (error, stackTrace) {
+      talker.handle(error, stackTrace, 'Open Food Facts barcode scan failed');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.loadDataFailed)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => selecting = false);
+    }
   }
 
   @override
@@ -284,7 +303,7 @@ class _SearchOpenFoodFactsState extends State<SearchOpenFoodFacts> {
       final id = await db.foods.insertOne(companion);
       final food =
           await (db.foods.select()..where((u) => u.id.equals(id))).getSingle();
-      if (mounted) Navigator.of(context).pop(food);
+      if (mounted) Navigator.of(context).pop(BarcodeScanResult.food(food));
     } catch (error, stackTrace) {
       talker.handle(error, stackTrace, 'Open Food Facts product lookup failed');
       if (mounted) {

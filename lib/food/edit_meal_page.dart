@@ -173,32 +173,48 @@ class _EditMealPageState extends State<EditMealPage> {
   }
 
   Future<void> _pickFood() async {
-    await showModalBottomSheet(
-      context: context,
-      useRootNavigator: true,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (ctx) => _FoodPickerSheet(
-        excludedIds: mealFoods.map((e) => e.foodId).toSet(),
-        onPicked: (food) {
-          if (mealFoods.any((e) => e.foodId == food.id)) return;
-          setState(
-            () => mealFoods.add(
-              _MealFoodEntry(
-                foodId: food.id,
-                foodName: food.name,
-                calories: food.calories,
-                protein: food.proteinG,
-                servingSize: food.servingSize,
-                servingUnit: food.servingUnit ?? 'grams',
-                quantity: 1,
-                unit: 'serving',
+    Widget picker(BuildContext ctx) => _FoodPickerSheet(
+          excludedIds: mealFoods.map((e) => e.foodId).toSet(),
+          onPicked: (food) {
+            if (mealFoods.any((e) => e.foodId == food.id)) return;
+            setState(
+              () => mealFoods.add(
+                _MealFoodEntry(
+                  foodId: food.id,
+                  foodName: food.name,
+                  calories: food.calories,
+                  protein: food.proteinG,
+                  servingSize: food.servingSize,
+                  servingUnit: food.servingUnit ?? 'grams',
+                  quantity: 1,
+                  unit: 'serving',
+                ),
               ),
+            );
+          },
+        );
+    if (usesSideNavigation(context)) {
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => Dialog(
+          child: SizedBox(
+            width: 640,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: picker(ctx),
             ),
-          );
-        },
-      ),
-    );
+          ),
+        ),
+      );
+    } else {
+      await showModalBottomSheet<void>(
+        context: context,
+        useRootNavigator: true,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: picker,
+      );
+    }
   }
 
   double _entryCalories(_MealFoodEntry e) {

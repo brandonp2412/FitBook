@@ -136,14 +136,20 @@ class _ChartSettingsPageState extends State<ChartSettingsPage> {
                   max: 1,
                   divisions: 20,
                   value: smoothness.clamp(0, 1),
-                  onChanged: (value) =>
-                      setState(() => _draggedSmoothness = value),
-                  onChangeEnd: (value) async {
-                    await db.settings.update().write(
-                          SettingsCompanion(curveSmoothness: Value(value)),
-                        );
-                    if (mounted) setState(() => _draggedSmoothness = null);
-                  },
+                  onChanged: settings.curveLines
+                      ? (value) => setState(() => _draggedSmoothness = value)
+                      : null,
+                  onChangeEnd: settings.curveLines
+                      ? (value) async {
+                          await db.settings.update().write(
+                                SettingsCompanion(
+                                  curveSmoothness: Value(value),
+                                ),
+                              );
+                          if (mounted)
+                            setState(() => _draggedSmoothness = null);
+                        }
+                      : null,
                 ),
               ],
             ),

@@ -150,7 +150,8 @@ void main() async {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('75,5'), findsOneWidget);
-    expect(find.text('▲1,5'), findsOneWidget);
+    expect(find.text('1,5'), findsOneWidget);
+    expect(find.byIcon(Icons.arrow_drop_up), findsOneWidget);
 
     await db.close();
   });

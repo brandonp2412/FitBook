@@ -51,8 +51,6 @@ void main() {
         );
     await legacy.close();
 
-    // Reconstruct an existing v57 database by removing only the three new
-    // columns and restoring the old user_version. All other data survives.
     final sqlite = sqlite3.open(file.path);
     try {
       sqlite.execute(
@@ -61,6 +59,7 @@ void main() {
       sqlite.execute('ALTER TABLE settings DROP COLUMN lunch_reminder_minutes');
       sqlite
           .execute('ALTER TABLE settings DROP COLUMN dinner_reminder_minutes');
+      sqlite.execute('DROP TABLE barcode_cache');
       sqlite.execute('PRAGMA user_version = 57');
     } finally {
       sqlite.close();
@@ -77,7 +76,7 @@ void main() {
       expect(
         (await upgraded.customSelect('PRAGMA user_version').getSingle())
             .read<int>('user_version'),
-        58,
+        upgraded.schemaVersion,
       );
     } finally {
       await upgraded.close();

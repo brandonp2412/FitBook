@@ -441,16 +441,10 @@ class DiaryPageState extends State<DiaryPage> {
                     SpeedDialAction(
                       icon: Icons.barcode_reader,
                       label: context.l10n.scanBarcode,
-                      onSelected: () async {
-                        final barcode = await captureBarcode(context);
-                        if (barcode == null || !context.mounted) return;
-                        navigatorKey.currentState!.push(
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                EditDiaryPage(scannedBarcode: barcode),
-                          ),
-                        );
-                      },
+                      onSelected: () => scanBarcodeToPage(
+                        context,
+                        (barcode) => EditDiaryPage(scannedBarcode: barcode),
+                      ),
                     ),
                 ],
               ),

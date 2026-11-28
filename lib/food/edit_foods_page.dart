@@ -110,30 +110,37 @@ class _EditFoodsPageState extends State<EditFoodsPage> {
                 hintText: oldNames,
               ),
             ),
+            const SizedBox(height: 8),
             TextField(
               controller: foodGroupController,
               decoration: InputDecoration(labelText: context.l10n.foodGroup),
             ),
+            const SizedBox(height: 8),
             TextField(
               controller: caloriesController,
               decoration: InputDecoration(labelText: context.l10n.calories),
             ),
+            const SizedBox(height: 8),
             TextField(
               controller: kilojoulesController,
               decoration: InputDecoration(labelText: context.l10n.kilojoules),
             ),
+            const SizedBox(height: 8),
             TextField(
               controller: fatGController,
               decoration: InputDecoration(labelText: context.l10n.fat),
             ),
+            const SizedBox(height: 8),
             TextField(
               controller: proteinGController,
               decoration: InputDecoration(labelText: context.l10n.protein),
             ),
+            const SizedBox(height: 8),
             TextField(
               controller: servingSizeController,
               decoration: InputDecoration(labelText: context.l10n.servingSize),
             ),
+            const SizedBox(height: 8),
             DropdownButtonFormField<String>(
               initialValue: servingUnit,
               decoration: InputDecoration(labelText: context.l10n.unit),

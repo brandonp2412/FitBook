@@ -352,6 +352,17 @@ GROUP BY meal_foods.meal
                   label: Text(l10n.createMeal),
                 ),
               ),
+              if (supportsBarcodeCamera) ...[
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => _scanFood(context),
+                    icon: const Icon(Icons.barcode_reader),
+                    label: Text(l10n.scanBarcode),
+                  ),
+                ),
+              ],
             ],
           ),
         ),
@@ -645,61 +656,71 @@ GROUP BY meal_foods.meal
           );
         },
       ),
-      floatingActionButton: Padding(
-        padding: EdgeInsets.only(bottom: navigationBottomClearance(context)),
-        child: SpeedDialFab(
-          onTap: () {
-            navKey.currentState!.push(
-              MaterialPageRoute(
-                builder: (context) => EditFoodPage(
-                  onSavedNew: () => scrollCtrl.animateTo(
-                    0,
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeOut,
-                  ),
-                ),
-              ),
-            );
-          },
-          label: context.l10n.add,
-          icon: Icons.add,
-          scroll: scrollCtrl,
-          actions: [
-            SpeedDialAction(
-              icon: Icons.restaurant,
-              label: context.l10n.addMeal,
-              onSelected: () {
-                navKey.currentState!.push(
-                  MaterialPageRoute(builder: (context) => const EditMealPage()),
-                );
-              },
-            ),
-            if (supportsBarcodeCamera)
-              SpeedDialAction(
-                icon: Icons.barcode_reader,
-                label: context.l10n.scanBarcode,
-                onSelected: () async {
-                  final result = await performBarcodeScan(context);
-                  if (result.food != null) {
-                    navKey.currentState!.push(
-                      MaterialPageRoute(
-                        builder: (context) => EditFoodPage(id: result.food!.id),
+      floatingActionButton: usesSideNavigation(context)
+          ? null
+          : Padding(
+              padding:
+                  EdgeInsets.only(bottom: navigationBottomClearance(context)),
+              child: SpeedDialFab(
+                onTap: () {
+                  navKey.currentState!.push(
+                    MaterialPageRoute(
+                      builder: (context) => EditFoodPage(
+                        onSavedNew: () => scrollCtrl.animateTo(
+                          0,
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeOut,
+                        ),
                       ),
-                    );
-                  } else if (result.barcode != null) {
-                    navKey.currentState!.push(
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            EditFoodPage(initialBarcode: result.barcode),
-                      ),
-                    );
-                  }
+                    ),
+                  );
                 },
+                label: context.l10n.add,
+                icon: Icons.add,
+                scroll: scrollCtrl,
+                actions: [
+                  SpeedDialAction(
+                    icon: Icons.restaurant,
+                    label: context.l10n.addMeal,
+                    onSelected: () {
+                      navKey.currentState!.push(
+                        MaterialPageRoute(
+                          builder: (context) => const EditMealPage(),
+                        ),
+                      );
+                    },
+                  ),
+                  if (supportsBarcodeCamera)
+                    SpeedDialAction(
+                      icon: Icons.barcode_reader,
+                      label: context.l10n.scanBarcode,
+                      onSelected: () => _scanFood(context),
+                    ),
+                ],
               ),
-          ],
-        ),
-      ),
+            ),
     );
+  }
+
+  Future<void> _scanFood(BuildContext context) async {
+    final result = await performBarcodeScan(context);
+    if (!context.mounted) return;
+    if (result.food != null) {
+      navKey.currentState!.push(
+        MaterialPageRoute(
+          builder: (context) => EditFoodPage(id: result.food!.id),
+        ),
+      );
+    } else if (result.draft != null || result.barcode != null) {
+      navKey.currentState!.push(
+        MaterialPageRoute(
+          builder: (context) => EditFoodPage(
+            initialFoodDraft: result.draft,
+            initialBarcode: result.barcode,
+          ),
+        ),
+      );
+    }
   }
 
   @override

@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:fit_book/database/database.dart';
+import 'package:fit_book/bottom_nav.dart';
 import 'package:fit_book/l10n/l10n.dart';
 import 'package:fit_book/main.dart';
 import 'package:flutter/material.dart';
@@ -161,10 +162,17 @@ class _RepeatEntryPageState extends State<RepeatEntryPage> {
             ],
           ],
         ),
-        floatingActionButton: FloatingActionButton.extended(
-          onPressed: !_everyDay && _weekdays.isEmpty ? null : _save,
-          icon: const Icon(Icons.repeat),
-          label: Text(context.l10n.schedule),
+        floatingActionButton: Padding(
+          padding: EdgeInsets.only(
+            bottom: usesSideNavigation(context)
+                ? 0
+                : navigationBottomClearance(context),
+          ),
+          child: FloatingActionButton.extended(
+            onPressed: !_everyDay && _weekdays.isEmpty ? null : _save,
+            icon: const Icon(Icons.repeat),
+            label: Text(context.l10n.schedule),
+          ),
         ),
       );
 }

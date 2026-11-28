@@ -5,6 +5,7 @@ import 'package:archive/archive.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/internal/versioned_schema.dart';
 import 'package:fit_book/constants.dart';
+import 'package:fit_book/database/barcode_cache.dart';
 import 'package:fit_book/database/database.steps.dart';
 import 'package:fit_book/database/diaries.dart';
 import 'package:fit_book/database/foods.dart';
@@ -24,7 +25,16 @@ import 'database_connection_web.dart'
 part 'database.g.dart';
 
 @DriftDatabase(
-  tables: [Foods, Diaries, Weights, Settings, Metadata, Meals, MealFoods],
+  tables: [
+    Foods,
+    Diaries,
+    Weights,
+    Settings,
+    Metadata,
+    Meals,
+    MealFoods,
+    BarcodeCache,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase({QueryExecutor? executor, bool? dontLog})
@@ -112,6 +122,9 @@ class AppDatabase extends _$AppDatabase {
               'ALTER TABLE settings ADD COLUMN dinner_reminder_minutes '
               'INTEGER NOT NULL DEFAULT 1200',
             );
+          }
+          if (from < 59 && to >= 59) {
+            await m.createTable(barcodeCache);
           }
         });
 
@@ -597,5 +610,5 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 58;
+  int get schemaVersion => 59;
 }

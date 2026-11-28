@@ -90,6 +90,14 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
   bool _creatingFood = false;
   late bool _lookingUpBarcode = widget.scannedBarcode != null;
   Food? selectedFood;
+  FoodsCompanion? _scannedFoodDraft;
+
+  double get _foodServingSize =>
+      selectedFood?.servingSize ?? _scannedFoodDraft?.servingSize.value ?? 100;
+  String get _foodServingUnit =>
+      selectedFood?.servingUnit ??
+      _scannedFoodDraft?.servingUnit.value ??
+      settings.foodUnit;
   int? _selectedMealId;
   String? imageFile;
   String? bigImage;
@@ -113,7 +121,7 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
   double get _entryServings {
     final q = _num(quantity);
     if (q == 0) return 0;
-    final s = (selectedFood?.servingSize ?? 100).toDouble();
+    final s = _foodServingSize;
     if (s == 0) return 0;
     if (unit == 'serving') return q;
     return q / s;
@@ -132,7 +140,7 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
         labelText: label,
         border: const OutlineInputBorder(),
       ),
-      child: Text(value),
+      child: Text(_lookingUpBarcode ? '…' : value),
     );
   }
 
@@ -164,9 +172,7 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
 
     final scannedBarcode = widget.scannedBarcode;
     if (scannedBarcode != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _loadScannedFood(scannedBarcode);
-      });
+      _scheduleScannedFoodLookup(scannedBarcode);
       return;
     }
 
@@ -360,6 +366,7 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
       _creatingFood = false;
       _selectedMealId = meal.id;
       selectedFood = null;
+      _scannedFoodDraft = null;
       nameController.text = meal.name;
       imageFile = meal.imageFile;
       unit = 'serving';
@@ -390,50 +397,103 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
   }
 
   Future<void> _loadScannedFood(String scannedBarcode) async {
-    Food? food;
+    BarcodeScanResult? result;
     try {
-      final result = await resolveScannedBarcode(context, scannedBarcode);
-      food = result.food;
+      result = await resolveScannedBarcode(context, scannedBarcode);
     } catch (error, stackTrace) {
       talker.handle(error, stackTrace, 'Diary barcode lookup failed');
     }
     if (!mounted || ModalRoute.of(context)?.isActive == false) return;
 
     setState(() => _lookingUpBarcode = false);
-    barcode.text = food?.barcode ?? scannedBarcode;
+    _applyBarcodeResult(result ?? BarcodeScanResult.barcode(scannedBarcode));
+  }
+
+  void _applyBarcodeResult(BarcodeScanResult result) {
+    final food = result.food;
+    final draft = result.draft;
+    final scannedBarcode = result.barcode;
     if (food != null) {
+      barcode.text = food.barcode ?? '';
       _applyFood(food);
-    } else {
+    } else if (draft != null) {
+      _applyFoodDraft(draft);
+    } else if (scannedBarcode != null) {
+      barcode.text = scannedBarcode;
+      selectedFood = null;
+      _scannedFoodDraft = null;
+      for (final controller in _nutritionControllers) {
+        controller.text = '0';
+      }
       _startCreatingFood();
       toast(context, context.l10n.barcodeNotFoundSaveToInsert);
     }
   }
 
+  Future<void> _scanFood() async {
+    final scannedBarcode = await captureBarcode(context);
+    if (!mounted || scannedBarcode == null) return;
+    setState(() => _lookingUpBarcode = true);
+    _scheduleScannedFoodLookup(scannedBarcode);
+  }
+
+  List<TextEditingController> get _nutritionControllers =>
+      [calories, kilojoules, protein, carb, fat, fiber];
+
+  void _scheduleScannedFoodLookup(String scannedBarcode) {
+    barcode.text = scannedBarcode;
+    for (final controller in _nutritionControllers) {
+      controller.clear();
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _loadScannedFood(scannedBarcode);
+    });
+  }
+
   void _applyFood(Food food, {double? lastQuantity, String? lastUnit}) {
+    _applyFoodValues(
+      food.toCompanion(false),
+      savedFood: food,
+      lastQuantity: lastQuantity,
+      lastUnit: lastUnit,
+    );
+  }
+
+  void _applyFoodDraft(FoodsCompanion draft) {
+    barcode.text = draft.barcode.value ?? '';
+    _applyFoodValues(draft);
+  }
+
+  void _applyFoodValues(
+    FoodsCompanion values, {
+    Food? savedFood,
+    double? lastQuantity,
+    String? lastUnit,
+  }) {
+    String format(double? value) => formatter.format(value ?? 0);
+
     setState(() {
-      _creatingFood = false;
-      foodDirty = false;
-      selectedFood = food;
-      imageFile = food.imageFile;
-      bigImage = food.bigImage;
-      nameController.text = food.name;
-      calories.text =
-          food.calories != null ? formatter.format(food.calories!) : "0";
-      protein.text =
-          food.proteinG != null ? formatter.format(food.proteinG!) : "0";
-      carb.text = food.carbohydrateG != null
-          ? formatter.format(food.carbohydrateG!)
-          : "0";
-      fat.text = food.fatG != null ? formatter.format(food.fatG!) : "0";
-      fiber.text = food.fiberG != null ? formatter.format(food.fiberG!) : "0";
-      kilojoules.text = food.calories != null
-          ? formatter.format(food.calories! * 4.184)
-          : "0";
+      _creatingFood = savedFood == null;
+      foodDirty = _creatingFood;
+      selectedFood = savedFood;
+      _scannedFoodDraft = _creatingFood ? values : null;
+      imageFile = values.imageFile.value;
+      bigImage = values.bigImage.value;
+      nameController.text = values.name.value;
+      calories.text = format(values.calories.value);
+      protein.text = format(values.proteinG.value);
+      carb.text = format(values.carbohydrateG.value);
+      fat.text = format(values.fatG.value);
+      fiber.text = format(values.fiberG.value);
+      kilojoules.text = format((values.calories.value ?? 0) * 4.184);
       if (lastQuantity != null) quantity.text = formatter.format(lastQuantity);
       if (lastUnit != null) unit = lastUnit;
     });
-    quantityNode.requestFocus();
-    selectAll(quantity);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      quantityNode.requestFocus();
+      selectAll(quantity);
+    });
   }
 
   void _startCreatingFood() {
@@ -447,6 +507,7 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
   void _clearSelection() {
     setState(() {
       selectedFood = null;
+      _scannedFoodDraft = null;
       _selectedMealId = null;
       _creatingFood = false;
       foodDirty = false;
@@ -458,14 +519,7 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
         unit = settings.entryUnit;
         quantity.text = unit == 'serving' ? '1' : '100';
       }
-      for (final controller in [
-        calories,
-        kilojoules,
-        protein,
-        carb,
-        fat,
-        fiber,
-      ]) {
+      for (final controller in _nutritionControllers) {
         controller.text = '0';
       }
     });
@@ -474,13 +528,13 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
 
   Future<void> _onResultTap(_SearchResult result) async {
     if (result.type == _ResultType.openFoodFacts) {
-      final Food? food = await Navigator.of(context).push(
+      final selection = await Navigator.of(context).push<BarcodeScanResult>(
         MaterialPageRoute(
           builder: (context) => SearchOpenFoodFacts(terms: result.name),
         ),
       );
-      if (food == null) return;
-      _applyFood(food);
+      if (!mounted || selection == null) return;
+      _applyBarcodeResult(selection);
       return;
     }
 
@@ -508,56 +562,40 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
     );
   }
 
-  Future<void> saveFood() async {
-    final parsedCalories = formatter.tryParse(calories.text)?.toDouble();
-    final parsedProtein = formatter.tryParse(protein.text)?.toDouble();
-    final parsedCarb = formatter.tryParse(carb.text)?.toDouble();
-    final parsedFat = formatter.tryParse(fat.text)?.toDouble();
-    final parsedFiber = formatter.tryParse(fiber.text)?.toDouble();
+  Future<int> _saveFood() async {
+    final draft = _scannedFoodDraft;
+    double? readNutrient(TextEditingController controller, double? original) {
+      if (draft != null && controller.text == formatter.format(original ?? 0)) {
+        return original;
+      }
+      return formatter.tryParse(controller.text)?.toDouble();
+    }
+
+    final food = (draft ?? const FoodsCompanion()).copyWith(
+      calories: Value(readNutrient(calories, draft?.calories.value)),
+      proteinG: Value(readNutrient(protein, draft?.proteinG.value)),
+      carbohydrateG: Value(readNutrient(carb, draft?.carbohydrateG.value)),
+      fatG: Value(readNutrient(fat, draft?.fatG.value)),
+      fiberG: Value(readNutrient(fiber, draft?.fiberG.value)),
+      barcode: Value(normalizeBarcode(barcode.text)),
+      imageFile: Value(imageFile),
+    );
 
     if (selectedFood?.name != nameController.text) {
-      final foodId = await (db.foods.insertOne(
-        FoodsCompanion.insert(
-          name: nameController.text,
-          calories: Value(parsedCalories),
-          proteinG: Value(parsedProtein),
-          carbohydrateG: Value(parsedCarb),
-          fatG: Value(parsedFat),
-          fiberG: Value(parsedFiber),
+      return db.foods.insertOne(
+        food.copyWith(
+          name: Value(nameController.text),
           favorite: Value(settings.favoriteNew),
-          servingSize: Value(selectedFood?.servingSize ?? 100.0),
-          servingUnit: Value(selectedFood?.servingUnit ?? settings.foodUnit),
+          servingSize: Value(_foodServingSize),
+          servingUnit: Value(_foodServingUnit),
           created: Value(DateTime.now()),
-          barcode: Value(normalizeBarcode(barcode.text)),
-          imageFile: Value(imageFile),
-        ),
-      ));
-      final food = await (db.foods.select()..where((u) => u.id.equals(foodId)))
-          .getSingle();
-      setState(() {
-        selectedFood = food;
-      });
-    } else {
-      await (db.foods.update()
-            ..where((u) => u.id.equals(selectedFood?.id ?? -1)))
-          .write(
-        FoodsCompanion(
-          calories: Value(parsedCalories),
-          proteinG: Value(parsedProtein),
-          carbohydrateG: Value(parsedCarb),
-          fatG: Value(parsedFat),
-          fiberG: Value(parsedFiber),
-          imageFile: Value(imageFile),
-          barcode: Value(normalizeBarcode(barcode.text)),
         ),
       );
-      final food = await (db.foods.select()
-            ..where((u) => u.id.equals(selectedFood!.id)))
-          .getSingle();
-      setState(() {
-        selectedFood = food;
-      });
     }
+
+    final id = selectedFood!.id;
+    await (db.foods.update()..where((u) => u.id.equals(id))).write(food);
+    return id;
   }
 
   Future<void> pickDate() async {
@@ -594,7 +632,19 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
     }
   }
 
+  bool _saving = false;
+
   Future<void> save() async {
+    if (_saving || _lookingUpBarcode) return;
+    _saving = true;
+    try {
+      await _save();
+    } finally {
+      _saving = false;
+    }
+  }
+
+  Future<void> _save() async {
     final qty = formatter.tryParse(quantity.text)?.toDouble() ?? 1.0;
     final date = created ?? DateTime.now();
 
@@ -639,31 +689,31 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
 
     if (_creatingFood && nameController.text.trim().isEmpty) return;
     if (_creatingFood) nameController.text = nameController.text.trim();
-    if (foodDirty) await saveFood();
-    final food = selectedFood!;
-
-    if (widget.id == null)
-      await db.into(db.diaries).insert(
-            DiariesCompanion.insert(
-              food: Value(food.id),
-              created: date,
-              quantity: qty,
-              unit: unit,
-            ),
-          );
-    else
-      await (db.update(
-        db.diaries,
-      )..where((u) => u.id.equals(widget.id!)))
-          .write(
-        DiariesCompanion(
-          food: Value(food.id),
-          meal: const Value(null),
-          created: Value(date),
-          quantity: Value(qty),
-          unit: Value(unit),
-        ),
-      );
+    await db.transaction(() async {
+      final foodId = foodDirty ? await _saveFood() : selectedFood!.id;
+      if (widget.id == null)
+        await db.into(db.diaries).insert(
+              DiariesCompanion.insert(
+                food: Value(foodId),
+                created: date,
+                quantity: qty,
+                unit: unit,
+              ),
+            );
+      else
+        await (db.update(
+          db.diaries,
+        )..where((u) => u.id.equals(widget.id!)))
+            .write(
+          DiariesCompanion(
+            food: Value(foodId),
+            meal: const Value(null),
+            created: Value(date),
+            quantity: Value(qty),
+            unit: Value(unit),
+          ),
+        );
+    });
     talker.info(
       widget.id == null
           ? 'Created food diary entry'
@@ -762,30 +812,50 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
     settings = context.watch<SettingsState>().value;
     final l10n = context.l10n;
 
-    if (_lookingUpBarcode) {
-      return Scaffold(
-        appBar: AppBar(title: Text(l10n.addDiaryEntry)),
-        body: AdaptiveFormSurface(
-          desktopActions: const [],
-          child: _ScannedFoodLoading(showImage: settings.showImages && !kIsWeb),
-        ),
-      );
-    }
-
     final shortUnit = getShortUnit(
-      selectedFood?.servingUnit ?? settings.foodUnit,
+      _foodServingUnit,
     );
-    final servingSize = selectedFood?.servingSize ?? 100;
-    final showList =
-        selectedFood == null && _selectedMealId == null && !_creatingFood;
+    final servingSize = _foodServingSize;
+    final showList = !_lookingUpBarcode &&
+        selectedFood == null &&
+        _selectedMealId == null &&
+        !_creatingFood;
     final desktop = usesSideNavigation(context);
-    final canSave = selectedFood != null ||
-        _selectedMealId != null ||
-        (_creatingFood && nameController.text.trim().isNotEmpty);
+    final hasBottomNav = !desktop &&
+        Navigator.of(context) != Navigator.of(context, rootNavigator: true);
+    final canSave = !_lookingUpBarcode &&
+        (selectedFood != null ||
+            _selectedMealId != null ||
+            (_creatingFood && nameController.text.trim().isNotEmpty));
+    final showSave = canSave ||
+        (!_lookingUpBarcode && _creatingFood && barcode.text.isNotEmpty);
     final hasEditableImage =
         bigImage?.isNotEmpty == true || imageFile?.isNotEmpty == true;
 
+    InputDecoration nutritionDecoration(String label) => InputDecoration(
+          floatingLabelBehavior:
+              _lookingUpBarcode ? FloatingLabelBehavior.always : null,
+          labelText: _lookingUpBarcode
+              ? label
+              : l10n.nutritionPerAmountUnit(
+                  label,
+                  formatter.format(servingSize),
+                  shortUnit,
+                ),
+          hintText: _lookingUpBarcode ? '…' : null,
+        );
+
     Widget imagePreview() {
+      if (_lookingUpBarcode) {
+        return SizedBox(
+          height: desktop ? 220 : 200,
+          width: double.infinity,
+          child: const ClipRRect(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
+            child: _FoodImageLoading(),
+          ),
+        );
+      }
       return InkWell(
         onTap: () => showImageOptionsSheet(
           context: context,
@@ -825,7 +895,7 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                             MediaQuery.devicePixelRatioOf(context))
                         .round(),
                     fit: BoxFit.cover,
-                    placeholder: (_, __) => const _FoodImagePlaceholder(),
+                    placeholder: (_, __) => const _FoodImageLoading(),
                     errorWidget: (_, __, ___) => const SizedBox.expand(),
                   ),
           ),
@@ -888,12 +958,19 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
       ),
       body: AdaptiveFormSurface(
         maxWidth: 980,
-        desktopActions: const [],
+        desktopActions: [
+          if (showSave)
+            FilledButton.icon(
+              onPressed: canSave ? save : null,
+              icon: const Icon(Icons.save_outlined),
+              label: Text(l10n.save),
+            ),
+        ],
         child: ListView(
           controller: scrollCtrl,
           children: [
             if (settings.showImages && !kIsWeb) ...[
-              hasEditableImage
+              (_lookingUpBarcode || hasEditableImage)
                   ? desktop
                       ? Align(
                           alignment: Alignment.centerLeft,
@@ -919,43 +996,45 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                       ],
                     ),
               const SizedBox(height: 8),
+            ] else if (_lookingUpBarcode) ...[
+              const SizedBox(
+                height: 96,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                  child: _FoodImageLoading(),
+                ),
+              ),
+              const SizedBox(height: 8),
             ],
             TextField(
               key: const Key('name_field'),
               controller: nameController,
-              autofocus: widget.id == null,
+              enabled: !_lookingUpBarcode,
+              autofocus: !_lookingUpBarcode && widget.id == null,
               decoration: InputDecoration(
                 floatingLabelBehavior: FloatingLabelBehavior.always,
                 labelText: l10n.name,
-                hintText: showList ? l10n.searchFoodsAndMeals : null,
-                suffixIcon: (selectedFood != null ||
-                        _selectedMealId != null ||
-                        _creatingFood)
-                    ? IconButton(
-                        tooltip: l10n.clearSelection,
-                        icon: const Icon(Icons.close),
-                        onPressed: _clearSelection,
-                      )
-                    : supportsBarcodeCamera
-                        ? IconButton(
-                            icon: const Icon(Icons.barcode_reader),
-                            onPressed: () async {
-                              final result = await performBarcodeScan(context);
-                              if (!context.mounted) return;
-                              if (result.food != null) {
-                                barcode.text = result.food!.barcode ?? '';
-                                _applyFood(result.food!);
-                              } else if (result.barcode != null) {
-                                barcode.text = result.barcode!;
-                                _startCreatingFood();
-                                toast(
-                                  context,
-                                  l10n.barcodeNotFoundSaveToInsert,
-                                );
-                              }
-                            },
-                          )
+                hintText: _lookingUpBarcode
+                    ? '…'
+                    : showList
+                        ? l10n.searchFoodsAndMeals
                         : null,
+                suffixIcon: _lookingUpBarcode
+                    ? null
+                    : (selectedFood != null ||
+                            _selectedMealId != null ||
+                            _creatingFood)
+                        ? IconButton(
+                            tooltip: l10n.clearSelection,
+                            icon: const Icon(Icons.close),
+                            onPressed: _clearSelection,
+                          )
+                        : supportsBarcodeCamera
+                            ? IconButton(
+                                icon: const Icon(Icons.barcode_reader),
+                                onPressed: _scanFood,
+                              )
+                            : null,
               ),
               textCapitalization: TextCapitalization.sentences,
               onChanged: (value) {
@@ -999,12 +1078,15 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
             ] else ...[
               TextField(
                 controller: quantity,
+                enabled: !_lookingUpBarcode,
                 focusNode: quantityNode,
                 decoration: InputDecoration(
                   label: Text(l10n.quantity),
-                  suffixText: _selectedMealId != null
-                      ? '${formatter.format(_mealCalsPerServing * _num(quantity))} kcal'
-                      : '${formatter.format(entryCalories)} kcal',
+                  suffixText: _lookingUpBarcode
+                      ? null
+                      : _selectedMealId != null
+                          ? '${formatter.format(_mealCalsPerServing * _num(quantity))} kcal'
+                          : '${formatter.format(entryCalories)} kcal',
                 ),
                 keyboardType: TextInputType.numberWithOptions(decimal: true),
                 onTap: () => quantity.selection = TextSelection(
@@ -1022,7 +1104,8 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                 initialValue: unit,
                 decoration: InputDecoration(labelText: l10n.unit),
                 items: unitOptions.map((String value) {
-                  if (value == 'serving' && selectedFood != null) {
+                  if (value == 'serving' &&
+                      (selectedFood != null || _scannedFoodDraft != null)) {
                     return DropdownMenuItem<String>(
                       value: value,
                       child: Text(
@@ -1038,11 +1121,13 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                     child: Text(localizedUnit(l10n, value)),
                   );
                 }).toList(),
-                onChanged: (String? newValue) {
-                  setState(() {
-                    unit = newValue!;
-                  });
-                },
+                onChanged: _lookingUpBarcode
+                    ? null
+                    : (String? newValue) {
+                        setState(() {
+                          unit = newValue!;
+                        });
+                      },
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -1061,26 +1146,30 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
               if (_selectedMealId == null && !kIsWeb)
                 TextField(
                   controller: barcode,
+                  enabled: !_lookingUpBarcode,
                   textInputAction: TextInputAction.next,
                   onChanged: (_) => setState(() => foodDirty = true),
                   decoration: InputDecoration(
                     floatingLabelBehavior: FloatingLabelBehavior.always,
                     labelText: l10n.barcode,
-                    suffixIcon: ScanBarcode(
-                      text: true,
-                      value: barcode.text,
-                      barcodeOnly: selectedFood != null || _creatingFood,
-                      onBarcode: (value) {
-                        barcode.text = value;
-                        setState(() => foodDirty = true);
-                      },
-                      onFood: (food) {
-                        // Only resolve a scanned food when selecting a food,
-                        // never when editing an existing/manual food's barcode.
-                        barcode.text = food.barcode ?? '';
-                        _applyFood(food);
-                      },
-                    ),
+                    suffixIcon: _lookingUpBarcode
+                        ? null
+                        : ScanBarcode(
+                            text: true,
+                            value: barcode.text,
+                            barcodeOnly: selectedFood != null || _creatingFood,
+                            onBarcode: (value) {
+                              barcode.text = value;
+                              setState(() => foodDirty = true);
+                            },
+                            onDraft: _applyFoodDraft,
+                            onFood: (food) {
+                              // Only resolve a scanned food when selecting a food,
+                              // never when editing an existing/manual food's barcode.
+                              barcode.text = food.barcode ?? '';
+                              _applyFood(food);
+                            },
+                          ),
                   ),
                 ),
               if (_selectedMealId == null) ...[
@@ -1090,14 +1179,9 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                     Expanded(
                       child: TextField(
                         controller: calories,
+                        enabled: !_lookingUpBarcode,
                         focusNode: caloriesNode,
-                        decoration: InputDecoration(
-                          labelText: l10n.nutritionPerAmountUnit(
-                            l10n.calories,
-                            formatter.format(servingSize),
-                            shortUnit,
-                          ),
-                        ),
+                        decoration: nutritionDecoration(l10n.calories),
                         onTap: () => selectAll(calories),
                         keyboardType: const TextInputType.numberWithOptions(
                           decimal: true,
@@ -1119,13 +1203,8 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                       Expanded(
                         child: TextField(
                           controller: kilojoules,
-                          decoration: InputDecoration(
-                            labelText: l10n.nutritionPerAmountUnit(
-                              l10n.kilojoules,
-                              formatter.format(servingSize),
-                              shortUnit,
-                            ),
-                          ),
+                          enabled: !_lookingUpBarcode,
+                          decoration: nutritionDecoration(l10n.kilojoules),
                           keyboardType: const TextInputType.numberWithOptions(
                             decimal: true,
                           ),
@@ -1151,13 +1230,8 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                     Expanded(
                       child: TextField(
                         controller: protein,
-                        decoration: InputDecoration(
-                          labelText: l10n.nutritionPerAmountUnit(
-                            l10n.protein,
-                            formatter.format(servingSize),
-                            shortUnit,
-                          ),
-                        ),
+                        enabled: !_lookingUpBarcode,
+                        decoration: nutritionDecoration(l10n.protein),
                         onTap: () => selectAll(protein),
                         keyboardType: const TextInputType.numberWithOptions(
                           decimal: true,
@@ -1175,13 +1249,8 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                     Expanded(
                       child: TextField(
                         controller: carb,
-                        decoration: InputDecoration(
-                          labelText: l10n.nutritionPerAmountUnit(
-                            l10n.carbs,
-                            formatter.format(servingSize),
-                            shortUnit,
-                          ),
-                        ),
+                        enabled: !_lookingUpBarcode,
+                        decoration: nutritionDecoration(l10n.carbs),
                         onTap: () => selectAll(carb),
                         keyboardType: const TextInputType.numberWithOptions(
                           decimal: true,
@@ -1203,13 +1272,8 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                     Expanded(
                       child: TextField(
                         controller: fat,
-                        decoration: InputDecoration(
-                          labelText: l10n.nutritionPerAmountUnit(
-                            l10n.fat,
-                            formatter.format(servingSize),
-                            shortUnit,
-                          ),
-                        ),
+                        enabled: !_lookingUpBarcode,
+                        decoration: nutritionDecoration(l10n.fat),
                         onTap: () => selectAll(fat),
                         keyboardType: const TextInputType.numberWithOptions(
                           decimal: true,
@@ -1227,13 +1291,8 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                     Expanded(
                       child: TextField(
                         controller: fiber,
-                        decoration: InputDecoration(
-                          labelText: l10n.nutritionPerAmountUnit(
-                            l10n.fiber,
-                            formatter.format(servingSize),
-                            shortUnit,
-                          ),
-                        ),
+                        enabled: !_lookingUpBarcode,
+                        decoration: nutritionDecoration(l10n.fiber),
                         onTap: () => selectAll(fiber),
                         keyboardType: const TextInputType.numberWithOptions(
                           decimal: true,
@@ -1375,91 +1434,101 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                 ),
               ],
             ],
-            SizedBox(height: desktop ? 96 : navigationBottomClearance(context)),
+            if (!desktop)
+              SizedBox(height: navigationBottomClearance(context) + 64),
           ],
         ),
       ),
-      floatingActionButton: !canSave
+      floatingActionButton: !showSave || desktop
           ? null
-          : desktop
-              ? Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: FloatingActionButton.extended(
-                    heroTag: 'diary-desktop-save',
-                    onPressed: save,
-                    icon: const Icon(Icons.save_outlined),
-                    label: Text(l10n.save),
-                  ),
-                )
-              : Padding(
-                  padding: EdgeInsets.only(
-                    bottom: navigationBottomClearance(context),
-                  ),
-                  child: AnimatedFab(
-                    onTap: save,
-                    label: l10n.save,
-                    icon: Icons.save,
-                    scroll: scrollCtrl,
-                  ),
-                ),
-    );
-  }
-}
-
-class _ScannedFoodLoading extends StatelessWidget {
-  const _ScannedFoodLoading({required this.showImage});
-
-  final bool showImage;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return ListView(
-      children: [
-        if (showImage) ...[
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: SizedBox(
-              height: usesSideNavigation(context) ? 220 : 200,
-              child: const _FoodImagePlaceholder(),
-            ),
-          ),
-          const SizedBox(height: 16),
-        ],
-        for (final width in [240.0, 140.0]) ...[
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Container(
-              width: width,
-              height: 20,
-              decoration: BoxDecoration(
-                color: colors.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(6),
+          : Padding(
+              padding: EdgeInsets.only(
+                bottom: hasBottomNav ? BottomNav.totalOverlayHeight : 0,
+              ),
+              child: AnimatedFab(
+                onTap: canSave ? save : null,
+                label: l10n.save,
+                icon: Icons.save,
+                scroll: scrollCtrl,
               ),
             ),
-          ),
-          const SizedBox(height: 12),
-        ],
-        const LinearProgressIndicator(),
-      ],
     );
   }
 }
 
-class _FoodImagePlaceholder extends StatelessWidget {
-  const _FoodImagePlaceholder();
+class _FoodImageLoading extends StatefulWidget {
+  const _FoodImageLoading();
+
+  @override
+  State<_FoodImageLoading> createState() => _FoodImageLoadingState();
+}
+
+class _FoodImageLoadingState extends State<_FoodImageLoading>
+    with SingleTickerProviderStateMixin {
+  late final _steam = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1500),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _steam.stop();
+      _steam.value = 0.5;
+    } else if (!_steam.isAnimating) {
+      _steam.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _steam.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return ColoredBox(
-      color: colors.surfaceContainerHighest,
+      color: colors.surfaceContainer,
       child: Center(
-        child: Icon(
-          Icons.restaurant_rounded,
-          size: 48,
-          color: colors.onSurfaceVariant,
+        child: SizedBox(
+          width: 80,
+          height: 80,
+          child: Stack(
+            alignment: Alignment.bottomCenter,
+            children: [
+              Icon(Icons.ramen_dining_rounded, size: 58, color: colors.primary),
+              Positioned.fill(
+                child: AnimatedBuilder(
+                  animation: _steam,
+                  builder: (context, child) => Stack(
+                    children: [
+                      for (var trail = 0; trail < 3; trail++)
+                        _steamTrail(trail, colors.primary),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
+      ),
+    );
+  }
+
+  Widget _steamTrail(int trail, Color color) {
+    final phase = (_steam.value + trail / 3) % 1;
+    return Positioned(
+      left: 26.0 + trail * 12,
+      bottom: 47.0 + phase * 18,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 2.4 * phase * (1 - phase)),
+          borderRadius: BorderRadius.circular(2),
+        ),
+        child: const SizedBox(width: 3, height: 9),
       ),
     );
   }

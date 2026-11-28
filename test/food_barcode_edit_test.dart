@@ -8,11 +8,75 @@ import 'package:fit_book/settings/settings_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:openfoodfacts/openfoodfacts.dart';
 
 import 'mock_tests.dart';
 import 'test_utils.dart';
 
 void main() {
+  testWidgets('a barcode lookup caches the product before saving food',
+      (tester) async {
+    await mockTests();
+    const barcode = '9423456789012';
+    final settings = await db.settings.select().getSingle();
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => SettingsState(settings),
+        child: localizedApp(home: const EditFoodPage()),
+      ),
+    );
+    final context = tester.element(find.byType(EditFoodPage));
+    var networkLookups = 0;
+    final previousAgent = OpenFoodAPIConfiguration.userAgent;
+    OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'FitBook test');
+    addTearDown(() => OpenFoodAPIConfiguration.userAgent = previousAgent);
+
+    final draft = await http.runWithClient(
+      () async {
+        final first = await resolveScannedBarcode(context, barcode);
+        final second = await resolveScannedBarcode(context, barcode);
+        expect(first.draft?.name.value, 'Scanned bar');
+        expect(second.draft?.proteinG.value, 12);
+        return second.draft!;
+      },
+      () => MockClient((request) async {
+        networkLookups++;
+        expect(request.url.path, endsWith('/$barcode/'));
+        return http.Response(
+          '{"status":"success","product":{"code":"$barcode",'
+          '"product_name":"Scanned bar","nutriments":{"proteins_100g":12}}}',
+          200,
+        );
+      }),
+    );
+
+    expect(networkLookups, 1);
+    expect((await db.barcodeCache.select().getSingle()).barcode, barcode);
+    final foods = db.foods.select()
+      ..where((food) => food.barcode.equals(barcode));
+    expect(await foods.get(), isEmpty);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => SettingsState(settings),
+        child: localizedApp(home: EditFoodPage(initialFoodDraft: draft)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextField, 'Scanned bar'), findsOneWidget);
+    expect(await foods.get(), isEmpty);
+
+    await tester.tap(find.byTooltip('Save'));
+    await tester.pumpAndSettle();
+    final food = await foods.getSingle();
+    expect(food.name, 'Scanned bar');
+    expect(food.proteinG, 12);
+    await db.close();
+  });
+
   testWidgets('scanning in an existing food edits only its barcode',
       (tester) async {
     await mockTests();

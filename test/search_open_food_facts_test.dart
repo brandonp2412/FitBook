@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:drift/drift.dart';
+import 'package:fit_book/database/database.dart';
 import 'package:fit_book/diary/diary_state.dart';
 import 'package:fit_book/empty_state.dart';
 import 'package:fit_book/main.dart';
 import 'package:fit_book/search_open_food_facts.dart';
+import 'package:fit_book/scan_barcode.dart';
 import 'package:fit_book/off_search_client.dart';
 import 'package:flutter/material.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
@@ -145,6 +147,69 @@ void main() {
     expect(food.barcode, '001');
     expect(food.calories, closeTo(2252 / 4.184, 0.01));
     expect(food.proteinG, 6.3);
+    await db.close();
+  });
+
+  testWidgets('Open Food Facts returns scanned drafts and manual barcodes',
+      (tester) async {
+    await mockTests();
+    const barcode = '9423456789012';
+    await db.barcodeCache.insertOne(
+      BarcodeCacheCompanion.insert(
+        barcode: barcode,
+        productJson: '{"product_name":"Cached snack"}',
+      ),
+    );
+    final settings = await db.settings.select().getSingle();
+    var nextScan =
+        (BuildContext context) => resolveScannedBarcode(context, barcode);
+    BarcodeScanResult? selection;
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => SettingsState(settings),
+        child: localizedApp(
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async {
+                selection = await Navigator.of(context).push<BarcodeScanResult>(
+                  MaterialPageRoute(
+                    builder: (_) => SearchOpenFoodFacts(scanBarcode: nextScan),
+                  ),
+                );
+              },
+              child: const Text('Open search'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    Future<void> openSearchAndScan() async {
+      await tester.tap(find.text('Open search'));
+      await tester.pumpAndSettle();
+      final dynamic state = tester.state(find.byType(SearchOpenFoodFacts));
+      await state.scan();
+      await tester.pumpAndSettle();
+    }
+
+    await openSearchAndScan();
+    expect(selection?.draft?.name.value, 'Cached snack');
+    expect(find.byType(SearchOpenFoodFacts), findsNothing);
+    final foods = db.foods.select()
+      ..where((food) => food.barcode.equals(barcode));
+    expect(await foods.get(), isEmpty);
+
+    nextScan = (_) async => const BarcodeScanResult.barcode(barcode);
+    await openSearchAndScan();
+    expect(selection?.barcode, barcode);
+    expect(find.byType(SearchOpenFoodFacts), findsNothing);
+
+    nextScan = (_) async => const BarcodeScanResult.cancelled();
+    await openSearchAndScan();
+    expect(find.byType(SearchOpenFoodFacts), findsOneWidget);
+    expect(await foods.get(), isEmpty);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
     await db.close();
   });
 

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart' hide Column;
@@ -27,13 +28,22 @@ String? normalizeBarcode(String value) {
 
 class BarcodeScanResult {
   final Food? food;
+  final FoodsCompanion? draft;
   final String? barcode;
 
-  const BarcodeScanResult.food(Food this.food) : barcode = null;
-  const BarcodeScanResult.barcode(String this.barcode) : food = null;
-  const BarcodeScanResult.cancelled()
+  const BarcodeScanResult.food(Food this.food)
+      : barcode = null,
+        draft = null;
+  const BarcodeScanResult.draft(FoodsCompanion this.draft)
       : food = null,
         barcode = null;
+  const BarcodeScanResult.barcode(String this.barcode)
+      : food = null,
+        draft = null;
+  const BarcodeScanResult.cancelled()
+      : food = null,
+        barcode = null,
+        draft = null;
 }
 
 Future<BarcodeScanResult> performBarcodeScan(
@@ -47,7 +57,20 @@ Future<BarcodeScanResult> performBarcodeScan(
   return resolveScannedBarcode(context, barcode, barcodeOnly: barcodeOnly);
 }
 
-Future<String?> captureBarcode(BuildContext context) async {
+Future<String?> captureBarcode(BuildContext context) =>
+    _openBarcodeScanner(context);
+
+Future<void> scanBarcodeToPage(
+  BuildContext context,
+  Widget Function(String barcode) pageBuilder,
+) async {
+  await _openBarcodeScanner(context, pageBuilder: pageBuilder);
+}
+
+Future<String?> _openBarcodeScanner(
+  BuildContext context, {
+  Widget Function(String barcode)? pageBuilder,
+}) async {
   if (!supportsBarcodeCamera) return null;
 
   final status = await Permission.camera.request();
@@ -63,13 +86,16 @@ Future<String?> captureBarcode(BuildContext context) async {
 
   if (!context.mounted) return null;
   final barcode = await Navigator.of(context, rootNavigator: true).push<String>(
-    MaterialPageRoute(builder: (_) => const _BarcodeScannerPage()),
+    PageRouteBuilder<String>(
+      transitionDuration: Duration.zero,
+      reverseTransitionDuration: Duration.zero,
+      pageBuilder: (_, __, ___) =>
+          _BarcodeScannerPage(pageBuilder: pageBuilder),
+    ),
   );
-  if (barcode == null || barcode.isEmpty) {
+  if (barcode == null && pageBuilder == null) {
     talker.debug('Barcode scan cancelled');
-    return null;
   }
-  talker.info('Scanned barcode');
   return barcode;
 }
 
@@ -82,7 +108,7 @@ Future<BarcodeScanResult> resolveScannedBarcode(
 }) async {
   if (barcodeOnly) return BarcodeScanResult.barcode(barcode);
 
-  var food = await (db.foods.select()
+  final food = await (db.foods.select()
         ..where((tbl) => tbl.barcode.equals(barcode))
         ..limit(1))
       .getSingleOrNull();
@@ -91,18 +117,44 @@ Future<BarcodeScanResult> resolveScannedBarcode(
     return BarcodeScanResult.food(food);
   }
 
+  final cached = await (db.barcodeCache.select()
+        ..where((entry) => entry.barcode.equals(barcode)))
+      .getSingleOrNull();
   Product? product;
-  try {
-    final result = await OpenFoodAPIClient.getProductV3(
-      ProductQueryConfiguration(
-        barcode,
-        version: ProductQueryVersion.v3,
-      ),
-    ).timeout(const Duration(seconds: 10));
-    product = result.product;
-  } catch (error, stackTrace) {
-    talker.handle(error, stackTrace, 'Open Food Facts barcode lookup failed');
-    // A failed lookup should still return the scanned barcode for manual entry.
+  if (cached != null) {
+    try {
+      product = Product.fromJson(
+        jsonDecode(cached.productJson) as Map<String, dynamic>,
+      );
+    } catch (error, stackTrace) {
+      talker.handle(error, stackTrace, 'Could not read cached barcode product');
+    }
+  }
+  if (product == null) {
+    try {
+      final result = await OpenFoodAPIClient.getProductV3(
+        ProductQueryConfiguration(
+          barcode,
+          version: ProductQueryVersion.v3,
+        ),
+      ).timeout(const Duration(seconds: 10));
+      product = result.product;
+    } catch (error, stackTrace) {
+      talker.handle(error, stackTrace, 'Open Food Facts barcode lookup failed');
+    }
+
+    if (product != null) {
+      try {
+        await db.barcodeCache.insertOnConflictUpdate(
+          BarcodeCacheCompanion.insert(
+            barcode: barcode,
+            productJson: jsonEncode(product.toJson()),
+          ),
+        );
+      } catch (error, stackTrace) {
+        talker.handle(error, stackTrace, 'Could not cache barcode product');
+      }
+    }
   }
 
   if (product == null) {
@@ -112,21 +164,18 @@ Future<BarcodeScanResult> resolveScannedBarcode(
 
   if (!context.mounted) return const BarcodeScanResult.cancelled();
   final settings = context.read<SettingsState>().value;
-  var companion = mapOpenFoodFacts(product, settings.foodUnit);
-  companion = companion.copyWith(
-    favorite: Value(settings.favoriteNew),
-    created: Value(DateTime.now()),
-    barcode: Value(barcode),
+  return BarcodeScanResult.draft(
+    mapOpenFoodFacts(product, settings.foodUnit).copyWith(
+      favorite: Value(settings.favoriteNew),
+      barcode: Value(barcode),
+    ),
   );
-
-  final id = await db.foods.insertOne(companion);
-  talker.info('Saved scanned Open Food Facts product to local database');
-  food = await (db.foods.select()..where((u) => u.id.equals(id))).getSingle();
-  return BarcodeScanResult.food(food);
 }
 
 class _BarcodeScannerPage extends StatefulWidget {
-  const _BarcodeScannerPage();
+  const _BarcodeScannerPage({this.pageBuilder});
+
+  final Widget Function(String barcode)? pageBuilder;
 
   @override
   State<_BarcodeScannerPage> createState() => _BarcodeScannerPageState();
@@ -138,13 +187,43 @@ class _BarcodeScannerPageState extends State<_BarcodeScannerPage> {
 
   bool _handled = false;
   bool _cameraFailed = false;
+  final _cameraReady = Stopwatch();
 
   void _onScan(Code code) {
     final barcode = code.text?.trim();
-    if (_handled || barcode == null || barcode.isEmpty) return;
+    if (_handled ||
+        barcode == null ||
+        barcode.isEmpty ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
     _handled = true;
+    final handoff = Stopwatch()..start();
+    _cameraReady.stop();
+    talker.info(
+      'Scanned barcode ${_cameraReady.elapsedMilliseconds} ms after camera initialization',
+    );
+    final navigator = Navigator.of(context);
+    final pageBuilder = widget.pageBuilder;
+    if (pageBuilder == null) {
+      navigator.pop(barcode);
+    } else {
+      navigator.pushReplacement<void, String>(
+        PageRouteBuilder<void>(
+          transitionDuration: Duration.zero,
+          reverseTransitionDuration: Duration.zero,
+          pageBuilder: (_, __, ___) => pageBuilder(barcode),
+        ),
+        result: barcode,
+      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        handoff.stop();
+        talker.info(
+          'Diary editor first frame after ${handoff.elapsedMilliseconds} ms',
+        );
+      });
+    }
     HapticFeedback.mediumImpact();
-    Navigator.of(context).pop(barcode);
   }
 
   @override
@@ -160,7 +239,7 @@ class _BarcodeScannerPageState extends State<_BarcodeScannerPage> {
             codeFormat: _foodBarcodeFormats,
             cropPercent: 0.72,
             resolution: ResolutionPreset.medium,
-            scanDelay: const Duration(milliseconds: 100),
+            scanDelay: const Duration(milliseconds: 35),
             scanDelaySuccess: Duration.zero,
             showGallery: false,
             showToggleCamera: false,
@@ -180,7 +259,12 @@ class _BarcodeScannerPageState extends State<_BarcodeScannerPage> {
               overlayColor: Colors.black54,
             ),
             onControllerCreated: (_, error) {
-              if (error != null && mounted) {
+              if (!mounted) return;
+              if (error == null) {
+                _cameraReady
+                  ..reset()
+                  ..start();
+              } else {
                 talker.handle(error, null, 'Unable to start barcode camera');
                 setState(() => _cameraFailed = true);
               }
@@ -263,6 +347,7 @@ class _BarcodeScannerPageState extends State<_BarcodeScannerPage> {
 class ScanBarcode extends StatefulWidget {
   final ValueChanged<Food> onFood;
   final ValueChanged<String> onBarcode;
+  final ValueChanged<FoodsCompanion>? onDraft;
   final bool? text;
   final String? value;
   final bool barcodeOnly;
@@ -271,6 +356,7 @@ class ScanBarcode extends StatefulWidget {
     super.key,
     required this.onFood,
     required this.onBarcode,
+    this.onDraft,
     this.text,
     this.value,
     this.barcodeOnly = false,
@@ -297,6 +383,8 @@ class _ScanBarcodeState extends State<ScanBarcode> {
     });
     if (result.food != null) {
       widget.onFood(result.food!);
+    } else if (result.draft != null) {
+      widget.onDraft?.call(result.draft!);
     } else if (result.barcode != null) {
       widget.onBarcode(result.barcode!);
     }

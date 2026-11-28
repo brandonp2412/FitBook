@@ -113,6 +113,7 @@ class _EditWeightPageState extends State<EditWeightPage> {
   String? image;
   DateTime created = DateTime.now();
   bool _valueInitialized = false;
+  Weight? _lastWeight;
 
   @override
   void initState() {
@@ -122,6 +123,13 @@ class _EditWeightPageState extends State<EditWeightPage> {
     convertTo = widget.weight.unit.value;
     created = widget.weight.created.value;
     image = widget.weight.image.value;
+    (db.weights.select()
+          ..orderBy([(w) => drift.OrderingTerm.desc(w.created)])
+          ..limit(1))
+        .getSingleOrNull()
+        .then((weight) {
+      if (mounted) setState(() => _lastWeight = weight);
+    });
   }
 
   @override
@@ -231,8 +239,10 @@ class _EditWeightPageState extends State<EditWeightPage> {
     );
 
     final previousWeightField = TextFormField(
-      initialValue:
-          '${formatDisplayNumber(context, widget.weight.amount.value, minimumFractionDigits: 2, maximumFractionDigits: 2)} ${widget.weight.unit.value}',
+      key: ValueKey(_lastWeight?.id),
+      initialValue: _lastWeight == null
+          ? null
+          : '${formatDisplayNumber(context, _lastWeight!.amount, minimumFractionDigits: 2, maximumFractionDigits: 2)} ${_lastWeight!.unit}',
       decoration: InputDecoration(labelText: l10n.lastWeight),
       enabled: false,
     );

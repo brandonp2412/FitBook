@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AnimatedFab extends StatefulWidget {
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final String label;
   final ScrollController scroll;
   final IconData icon;
