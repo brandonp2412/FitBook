@@ -47,8 +47,11 @@ class _SearchResult {
         meal = null;
 }
 
+typedef DiaryEditorEntry = ({Diary entry, Food? food, Meal? meal});
+
 class EditDiaryPage extends StatefulWidget {
   final int? id;
+  final DiaryEditorEntry? initialEntry;
   final Food? initialFood;
   final String? initialBarcode;
   final String? initialName;
@@ -57,11 +60,26 @@ class EditDiaryPage extends StatefulWidget {
   const EditDiaryPage({
     super.key,
     this.id,
+    this.initialEntry,
     this.initialFood,
     this.initialBarcode,
     this.initialName,
     this.scannedBarcode,
   });
+
+  static Future<DiaryEditorEntry> loadEntry(int id) async {
+    final row = await (db.diaries.select().join([
+      leftOuterJoin(db.foods, db.diaries.food.equalsExp(db.foods.id)),
+      leftOuterJoin(db.meals, db.diaries.meal.equalsExp(db.meals.id)),
+    ])
+          ..where(db.diaries.id.equals(id)))
+        .getSingle();
+    return (
+      entry: row.readTable(db.diaries),
+      food: row.readTableOrNull(db.foods),
+      meal: row.readTableOrNull(db.meals),
+    );
+  }
 
   @override
   State<EditDiaryPage> createState() => _EditDiaryPageState();
@@ -88,6 +106,7 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
   DateTime? created;
   bool foodDirty = false;
   bool _creatingFood = false;
+  late bool _loadingEntry = widget.id != null && widget.initialEntry == null;
   late bool _lookingUpBarcode = widget.scannedBarcode != null;
   Food? selectedFood;
   FoodsCompanion? _scannedFoodDraft;
@@ -184,7 +203,7 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
       _creatingFood = true;
       foodDirty = true;
     }
-    _performSearch('');
+    if (widget.id == null) _performSearch('');
 
     if (widget.initialFood != null) {
       barcode.text = widget.initialFood!.barcode ?? '';
@@ -200,55 +219,53 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
 
     if (widget.id == null) return;
 
-    (db.diaries.select()..where((u) => u.id.equals(widget.id!)))
-        .getSingle()
-        .then((entry) async {
-      setState(() {
-        quantity.text = formatter.format(entry.quantity);
-        created = entry.created;
-        unit = entry.unit;
-      });
-
-      if (entry.meal != null) {
-        final meal = await (db.meals.select()
-              ..where((u) => u.id.equals(entry.meal!)))
-            .getSingleOrNull();
-        if (meal == null || !mounted) return;
+    final initialEntry = widget.initialEntry;
+    if (initialEntry != null) {
+      _initializeEntry(initialEntry);
+    } else {
+      EditDiaryPage.loadEntry(widget.id!).then((entry) {
+        if (!mounted) return;
         setState(() {
-          _selectedMealId = meal.id;
-          nameController.text = meal.name;
-          imageFile = meal.imageFile;
+          _initializeEntry(entry);
+          _loadingEntry = false;
         });
-        _loadMealNutrients(meal.id);
-        return;
-      }
-
-      if (entry.food == null) return;
-      final food = await (db.foods.select()
-            ..where((u) => u.id.equals(entry.food!)))
-          .getSingleOrNull();
-      if (food == null) return;
-
-      setState(() {
-        imageFile = food.imageFile;
-        bigImage = food.bigImage;
-        barcode.text = food.barcode ?? "";
-        nameController.text = food.name;
-        selectedFood = food;
-        calories.text =
-            food.calories != null ? formatter.format(food.calories!) : "0";
-        protein.text =
-            food.proteinG != null ? formatter.format(food.proteinG!) : "0";
-        carb.text = food.carbohydrateG != null
-            ? formatter.format(food.carbohydrateG!)
-            : "0";
-        fat.text = food.fatG != null ? formatter.format(food.fatG!) : "0";
-        fiber.text = food.fiberG != null ? formatter.format(food.fiberG!) : "0";
-        kilojoules.text = food.calories != null
-            ? formatter.format(food.calories! * 4.184)
-            : "0";
       });
-    });
+    }
+  }
+
+  void _initializeEntry(DiaryEditorEntry data) {
+    final entry = data.entry;
+    quantity.text = formatter.format(entry.quantity);
+    created = entry.created;
+    unit = entry.unit;
+
+    final meal = data.meal;
+    if (meal != null) {
+      _selectedMealId = meal.id;
+      nameController.text = meal.name;
+      imageFile = meal.imageFile;
+      _loadMealNutrients(meal.id);
+      return;
+    }
+
+    final food = data.food;
+    if (food == null) return;
+    imageFile = food.imageFile;
+    bigImage = food.bigImage;
+    barcode.text = food.barcode ?? "";
+    nameController.text = food.name;
+    selectedFood = food;
+    calories.text =
+        food.calories != null ? formatter.format(food.calories!) : "0";
+    protein.text =
+        food.proteinG != null ? formatter.format(food.proteinG!) : "0";
+    carb.text = food.carbohydrateG != null
+        ? formatter.format(food.carbohydrateG!)
+        : "0";
+    fat.text = food.fatG != null ? formatter.format(food.fatG!) : "0";
+    fiber.text = food.fiberG != null ? formatter.format(food.fiberG!) : "0";
+    kilojoules.text =
+        food.calories != null ? formatter.format(food.calories! * 4.184) : "0";
   }
 
   @override
@@ -811,6 +828,12 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
   Widget build(BuildContext context) {
     settings = context.watch<SettingsState>().value;
     final l10n = context.l10n;
+    if (_loadingEntry) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.editDiaryEntry)),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
 
     final shortUnit = getShortUnit(
       _foodServingUnit,

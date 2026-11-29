@@ -32,6 +32,60 @@ Finder _fieldStarting(String label) => find.byWidgetPredicate(
     );
 
 void main() async {
+  for (final isMeal in [false, true]) {
+    testWidgets(
+        'Existing ${isMeal ? 'meal' : 'food'} image reserves space on first frame',
+        (tester) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await mockTests();
+      await db.settings.update().write(
+            const SettingsCompanion(showImages: Value(true)),
+          );
+      final settingsState =
+          SettingsState(await db.settings.select().getSingle());
+      const image = Value('/tmp/diary-preview-test.jpg');
+      final foodId = isMeal
+          ? null
+          : await db.foods.insertOne(
+              FoodsCompanion.insert(name: 'Image food', imageFile: image),
+            );
+      final mealId = isMeal
+          ? await db.meals.insertOne(
+              MealsCompanion.insert(
+                name: 'Image meal',
+                created: DateTime.now(),
+                imageFile: image,
+              ),
+            )
+          : null;
+      final id = await db.diaries.insertOne(
+        DiariesCompanion.insert(
+          food: Value(foodId),
+          meal: Value(mealId),
+          created: DateTime.now(),
+          quantity: 2,
+          unit: 'serving',
+        ),
+      );
+
+      final initial = await EditDiaryPage.loadEntry(id);
+      await tester.pumpWidget(
+        _wrap(EditDiaryPage(id: id, initialEntry: initial), settingsState),
+      );
+      final name = find.byKey(const Key('name_field'));
+      final initialRect = tester.getRect(name);
+      expect(initialRect.top, greaterThan(250));
+      expect(find.text(isMeal ? 'Image meal' : 'Image food'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(tester.getRect(name), initialRect);
+      await db.close();
+    });
+  }
+
   testWidgets('EditDiary centers image action buttons',
       (WidgetTester tester) async {
     await mockTests();
