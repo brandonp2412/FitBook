@@ -269,7 +269,7 @@ if __name__=="__main__":
     if args.full and args.web_camera_test:
         parser.error("--full is incompatible with --web-camera-test")
     if args.web_camera_test:
-        EXPECTED_NAMES = {f"{n}_en-US.png" for n in range(1, 4)}
+        EXPECTED_NAMES = {f"{n}_en-US.png" for n in range(1, 5)}
         PROFILES = {"phoneScreenshots": (1200, 900, 1)}
         args.profiles = ["phoneScreenshots"]
     if any(name not in PROFILES for name in args.profiles):

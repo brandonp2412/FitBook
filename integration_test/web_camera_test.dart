@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart' hide Column;
 import 'package:fit_book/database/database.dart';
 import 'package:fit_book/food/edit_food_page.dart';
+import 'package:fit_book/diary/edit_diary_page.dart';
 import 'package:fit_book/image_capture.dart';
 import 'package:fit_book/l10n/l10n.dart';
 import 'package:fit_book/main.dart' as app;
@@ -80,6 +81,31 @@ void main() {
     expect(find.byType(Image), findsWidgets);
     expect(find.text('Image error'), findsNothing);
     await binding.takeScreenshot('3_en-US');
+    final diaryId = await app.db.diaries.insertOne(
+      DiariesCompanion.insert(
+        food: Value(id),
+        created: DateTime.now(),
+        quantity: 1,
+        unit: 'serving',
+      ),
+    );
+    final entry = await EditDiaryPage.loadEntry(diaryId);
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: settings,
+        child: MaterialApp(
+          key: const ValueKey('diary-editor-app'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('en'),
+          home: EditDiaryPage(id: diaryId, initialEntry: entry),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.text('Image error'), findsNothing);
+    await binding.takeScreenshot('4_en-US');
     await tester.pumpWidget(const SizedBox.shrink());
     settings.dispose();
   });

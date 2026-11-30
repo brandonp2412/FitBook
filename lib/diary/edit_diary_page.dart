@@ -992,7 +992,7 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
         child: ListView(
           controller: scrollCtrl,
           children: [
-            if (settings.showImages && !kIsWeb) ...[
+            if (settings.showImages) ...[
               (_lookingUpBarcode || hasEditableImage)
                   ? desktop
                       ? Align(
