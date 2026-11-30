@@ -70,14 +70,8 @@ Widget storedImage(
   ImageErrorWidgetBuilder? errorBuilder,
 }) {
   if (isEmbeddedImage(path) || kIsWeb) {
-    Uint8List? bytes;
-    try {
-      bytes = decodeStoredImage(path);
-    } on FormatException {
-      bytes = null;
-    }
-    return Image.memory(
-      bytes ?? Uint8List(0),
+    return _EmbeddedStoredImage(
+      path: path,
       fit: fit,
       cacheWidth: cacheWidth,
       width: width,
@@ -93,4 +87,55 @@ Widget storedImage(
     height: height,
     errorBuilder: errorBuilder,
   );
+}
+
+class _EmbeddedStoredImage extends StatefulWidget {
+  const _EmbeddedStoredImage({
+    required this.path,
+    this.fit,
+    this.cacheWidth,
+    this.width,
+    this.height,
+    this.errorBuilder,
+  });
+
+  final String path;
+  final BoxFit? fit;
+  final int? cacheWidth;
+  final double? width;
+  final double? height;
+  final ImageErrorWidgetBuilder? errorBuilder;
+
+  @override
+  State<_EmbeddedStoredImage> createState() => _EmbeddedStoredImageState();
+}
+
+class _EmbeddedStoredImageState extends State<_EmbeddedStoredImage> {
+  late Uint8List _bytes = _decode(widget.path);
+
+  Uint8List _decode(String path) {
+    try {
+      return decodeStoredImage(path) ?? Uint8List(0);
+    } on FormatException {
+      return Uint8List(0);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant _EmbeddedStoredImage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.path != widget.path) {
+      _bytes = _decode(widget.path);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Image.memory(
+        _bytes,
+        fit: widget.fit,
+        cacheWidth: widget.cacheWidth,
+        width: widget.width,
+        height: widget.height,
+        errorBuilder: widget.errorBuilder,
+      );
 }
