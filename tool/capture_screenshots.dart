@@ -12,38 +12,33 @@ Future<void> main(List<String> arguments) async {
   final parser = ArgParser()
     ..addOption('web', defaultsTo: 'build/web')
     ..addOption('output', mandatory: true)
-    ..addOption('gallery')
-    ..addFlag('full', negatable: false)
-    ..addFlag('web-camera-test', negatable: false)
-    ..addOption('locale', defaultsTo: 'en', allowed: locales.keys)
-    ..addOption('theme', defaultsTo: 'dark')
-    ..addOption('states')
     ..addOption('chromedriver', defaultsTo: 'chromedriver')
     ..addOption('chrome-binary')
     ..addOption('jobs', defaultsTo: '4')
-    ..addMultiOption(
-      'profiles',
-      allowed: profiles.keys,
-    )
-    ..addMultiOption(
-      'themes',
-      allowed: ['store', ...themes.keys],
-    )
-    ..addFlag('gallery-only', negatable: false);
+    ..addMultiOption('profiles', allowed: profiles.keys)
+    ..addOption('gallery')
+    ..addFlag('gallery-only', negatable: false)
+    ..addFlag('full', negatable: false)
+    ..addMultiOption('themes', allowed: ['store', ...themes.keys])
+    ..addFlag('web-camera-test', negatable: false);
   final args = parser.parse(arguments);
   final output = Directory(args.option('output')!);
   final gallery = args.option('gallery');
   final camera = args.flag('web-camera-test');
-  final locale = args.option('locale')!;
-  final states = args.option('states')?.split(',') ?? <String>[];
+  if (camera &&
+      (args.flag('full') ||
+          gallery != null ||
+          args.multiOption('themes').any((theme) => theme != 'store'))) {
+    throw ArgumentError(
+      'Camera captures cannot be combined with gallery captures.',
+    );
+  }
+  final effectiveProfiles =
+      camera ? {'phoneScreenshots': cameraProfile} : profiles;
   final selectedThemes = args.multiOption('themes').isNotEmpty
       ? args.multiOption('themes')
       : args.flag('full')
-          ? (localized
-              ? [args.option('theme')!]
-              : catalogue
-                  ? ['dark']
-                  : themes.keys.toList())
+          ? themes.keys.toList()
           : ['store'];
   final selectedProfiles = args.rest.isNotEmpty
       ? args.rest
@@ -51,21 +46,12 @@ Future<void> main(List<String> arguments) async {
           ? args.multiOption('profiles')
           : camera
               ? ['phoneScreenshots']
-              : args.flag('full')
+              : (args.flag('full') || args.flag('gallery-only'))
                   ? profiles.keys.toList()
                   : storeProfiles;
-  if (camera && !cameraSupported) {
-    throw ArgumentError('Camera fixture not supported');
-  }
-  if (states.any((state) => !fullFiles.contains('full-$state.png'))) {
-    throw ArgumentError('Unknown state');
-  }
-  if (selectedProfiles.any((name) => !profiles.containsKey(name))) {
+  if (selectedProfiles.any((name) => !effectiveProfiles.containsKey(name))) {
     throw ArgumentError('Unknown profile');
   }
-  final effectiveProfiles = camera
-      ? {'phoneScreenshots': const Profile(1200, 900, 1, 'Phone')}
-      : profiles;
 
   if (!args.flag('gallery-only')) {
     final web = Directory(args.option('web')!);
@@ -122,7 +108,7 @@ Future<void> main(List<String> arguments) async {
           while (tasks.isNotEmpty) {
             final (theme, name) = tasks.removeAt(0);
             final profile = effectiveProfiles[name]!;
-            final expected = expectedNames(theme, name, locale, states, camera);
+            final expected = expectedNames(theme, camera);
             final session = await wd.createDriver(
               uri: uri,
               desired: {
@@ -147,10 +133,10 @@ Future<void> main(List<String> arguments) async {
                       'width': profile.width,
                       'height': profile.appHeight,
                       'pixelRatio': profile.scale,
-                      'mobile': name == 'phoneScreenshots',
-                      'touch': name == 'phoneScreenshots',
+                      'mobile': name == 'phoneScreenshots' && !camera,
+                      'touch': name == 'phoneScreenshots' && !camera,
                     },
-                    if (name == 'phoneScreenshots')
+                    if (name == 'phoneScreenshots' && !camera)
                       'userAgent':
                           'Mozilla/5.0 (Linux; Android 15; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
                   },
@@ -163,15 +149,7 @@ Future<void> main(List<String> arguments) async {
               final url = Uri.http(
                 '127.0.0.1:${server.port}',
                 '/',
-                {
-                  if (localized) 'locale': locale,
-                  if (theme != 'store' && !catalogue) ...{
-                    'gallery': 'full',
-                    'theme': theme,
-                    if (localized) 'profile': name,
-                  },
-                  if (states.isNotEmpty) 'states': states.join(','),
-                },
+                theme == 'store' ? null : {'gallery': 'full', 'theme': theme},
               );
               final process = await Process.start(
                 Platform.resolvedExecutable,
