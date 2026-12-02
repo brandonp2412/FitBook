@@ -57,3 +57,4 @@ fastlane/report.xml
 
 # Local Serena agent state
 .serena/
+/AGENTS.md
