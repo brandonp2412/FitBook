@@ -140,13 +140,13 @@ class AppLineChart extends StatelessWidget {
     final target = span / 4;
     final magnitude = pow(10, (log(target) / ln10).floor()).toDouble();
     final scaled = target / magnitude;
-    final nice = scaled < 1.5
-        ? 1.0
-        : scaled < 2.25
-            ? 2.0
-            : scaled < 7.5
-                ? 5.0
-                : 10.0;
+    final nice = switch (true) {
+      _ when scaled < 1.5 => 1.0,
+      _ => switch (true) {
+          _ when scaled < 2.25 => 2.0,
+          _ => scaled < 7.5 ? 5.0 : 10.0
+        }
+    };
     final step = nice * magnitude;
     return span >= 1 && step < 1 ? 1 : step;
   }

@@ -433,33 +433,33 @@ class _DesktopNavItem extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(14),
-        child: compact
-            ? SizedBox(
-                height: 48,
-                child: Center(child: Icon(icon, size: 22, color: foreground)),
-              )
-            : Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-                child: Row(
-                  children: [
-                    Icon(icon, size: 22, color: foreground),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                              color: foreground,
-                              fontWeight:
-                                  selected ? FontWeight.w700 : FontWeight.w500,
-                            ),
-                      ),
+        child: switch (true) {
+          _ when compact => SizedBox(
+              height: 48,
+              child: Center(child: Icon(icon, size: 22, color: foreground)),
+            ),
+          _ => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+              child: Row(
+                children: [
+                  Icon(icon, size: 22, color: foreground),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            color: foreground,
+                            fontWeight:
+                                selected ? FontWeight.w700 : FontWeight.w500,
+                          ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
+            )
+        },
       ),
     );
 

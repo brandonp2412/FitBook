@@ -35,20 +35,23 @@ Future<void> main(List<String> arguments) async {
   }
   final effectiveProfiles =
       camera ? {'phoneScreenshots': cameraProfile} : profiles;
-  final selectedThemes = args.multiOption('themes').isNotEmpty
-      ? args.multiOption('themes')
-      : args.flag('full')
-          ? themes.keys.toList()
-          : ['store'];
-  final selectedProfiles = args.rest.isNotEmpty
-      ? args.rest
-      : args.multiOption('profiles').isNotEmpty
-          ? args.multiOption('profiles')
-          : camera
-              ? ['phoneScreenshots']
-              : (args.flag('full') || args.flag('gallery-only'))
-                  ? profiles.keys.toList()
-                  : storeProfiles;
+  final selectedThemes = switch (true) {
+    _ when args.multiOption('themes').isNotEmpty => args.multiOption('themes'),
+    _ => args.flag('full') ? themes.keys.toList() : ['store']
+  };
+  final selectedProfiles = switch (true) {
+    _ when args.rest.isNotEmpty => args.rest,
+    _ => switch (true) {
+        _ when args.multiOption('profiles').isNotEmpty =>
+          args.multiOption('profiles'),
+        _ => switch (true) {
+            _ when camera => ['phoneScreenshots'],
+            _ => (args.flag('full') || args.flag('gallery-only'))
+                ? profiles.keys.toList()
+                : storeProfiles
+          }
+      }
+  };
   if (selectedProfiles.any((name) => !effectiveProfiles.containsKey(name))) {
     throw ArgumentError('Unknown profile');
   }

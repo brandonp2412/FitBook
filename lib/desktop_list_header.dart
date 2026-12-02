@@ -15,11 +15,10 @@ class DesktopListHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final selection = selectedCount == 0
-        ? false
-        : selectedCount == totalCount
-            ? true
-            : null;
+    final selection = switch (true) {
+      _ when selectedCount == 0 => false,
+      _ => selectedCount == totalCount ? true : null
+    };
     return Column(
       children: [
         SizedBox(

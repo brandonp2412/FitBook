@@ -368,11 +368,12 @@ class _HomePageState extends State<HomePage> {
           builder: (context, generation, child) => PageView.builder(
             key: ValueKey(generation),
             controller: _pageController,
-            physics: desktop
-                ? const NeverScrollableScrollPhysics()
-                : scrollableTabs
-                    ? const AlwaysScrollableScrollPhysics()
-                    : const NeverScrollableScrollPhysics(),
+            physics: switch (true) {
+              _ when desktop => const NeverScrollableScrollPhysics(),
+              _ => scrollableTabs
+                  ? const AlwaysScrollableScrollPhysics()
+                  : const NeverScrollableScrollPhysics()
+            },
             itemCount: tabs.length,
             onPageChanged: (i) => setState(() => _currentIndex = i),
             itemBuilder: (context, index) => _buildTabPage(tabs[index], index),

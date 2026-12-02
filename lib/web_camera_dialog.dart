@@ -76,17 +76,18 @@ class _WebCameraDialogState extends State<WebCameraDialog> {
       title: Text(l10n.takePhoto),
       content: SizedBox(
         width: 480,
-        child: _failed
-            ? Text(l10n.cameraStartFailed)
-            : ready
-                ? AspectRatio(
-                    aspectRatio: controller!.value.aspectRatio,
-                    child: CameraPreview(controller),
-                  )
-                : const Center(
-                    heightFactor: 3,
-                    child: CircularProgressIndicator(),
-                  ),
+        child: switch (true) {
+          _ when _failed => Text(l10n.cameraStartFailed),
+          _ => ready
+              ? AspectRatio(
+                  aspectRatio: controller!.value.aspectRatio,
+                  child: CameraPreview(controller),
+                )
+              : const Center(
+                  heightFactor: 3,
+                  child: CircularProgressIndicator(),
+                )
+        },
       ),
       actions: [
         TextButton(

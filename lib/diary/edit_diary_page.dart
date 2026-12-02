@@ -929,11 +929,10 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          widget.id != null
-              ? l10n.editDiaryEntry
-              : _creatingFood
-                  ? l10n.addFoodToDiary
-                  : l10n.addDiaryEntry,
+          switch (true) {
+            _ when widget.id != null => l10n.editDiaryEntry,
+            _ => _creatingFood ? l10n.addFoodToDiary : l10n.addDiaryEntry
+          },
         ),
         actions: [
           if (widget.id != null)
@@ -993,31 +992,31 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
           controller: scrollCtrl,
           children: [
             if (settings.showImages) ...[
-              (_lookingUpBarcode || hasEditableImage)
-                  ? desktop
-                      ? Align(
-                          alignment: Alignment.centerLeft,
-                          child: SizedBox(width: 380, child: imagePreview()),
-                        )
-                      : imagePreview()
-                  : Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 8,
-                      children: [
+              switch (true) {
+                _ when (_lookingUpBarcode || hasEditableImage) => desktop
+                    ? Align(
+                        alignment: Alignment.centerLeft,
+                        child: SizedBox(width: 380, child: imagePreview()),
+                      )
+                    : imagePreview(),
+                _ => Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 8,
+                    children: [
+                      TextButton.icon(
+                        icon: const Icon(Icons.image),
+                        label: Text(l10n.setImage),
+                        onPressed: setImage,
+                      ),
+                      if (supportsCameraCapture)
                         TextButton.icon(
-                          icon: const Icon(Icons.image),
-                          label: Text(l10n.setImage),
-                          onPressed: setImage,
+                          icon: const Icon(Icons.camera_alt),
+                          label: Text(l10n.takePhoto),
+                          onPressed: () => setImage(source: ImageSource.camera),
                         ),
-                        if (supportsCameraCapture)
-                          TextButton.icon(
-                            icon: const Icon(Icons.camera_alt),
-                            label: Text(l10n.takePhoto),
-                            onPressed: () =>
-                                setImage(source: ImageSource.camera),
-                          ),
-                      ],
-                    ),
+                    ],
+                  )
+              },
               const SizedBox(height: 8),
             ] else if (_lookingUpBarcode) ...[
               const SizedBox(
@@ -1037,27 +1036,30 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
               decoration: InputDecoration(
                 floatingLabelBehavior: FloatingLabelBehavior.always,
                 labelText: l10n.name,
-                hintText: _lookingUpBarcode
-                    ? '…'
-                    : showList
-                        ? l10n.searchFoodsAndMeals
-                        : null,
-                suffixIcon: _lookingUpBarcode
-                    ? null
-                    : (selectedFood != null ||
-                            _selectedMealId != null ||
-                            _creatingFood)
-                        ? IconButton(
-                            tooltip: l10n.clearSelection,
-                            icon: const Icon(Icons.close),
-                            onPressed: _clearSelection,
-                          )
-                        : supportsBarcodeCamera
-                            ? IconButton(
-                                icon: const Icon(Icons.barcode_reader),
-                                onPressed: _scanFood,
-                              )
-                            : null,
+                hintText: switch (true) {
+                  _ when _lookingUpBarcode => '…',
+                  _ => showList ? l10n.searchFoodsAndMeals : null
+                },
+                suffixIcon: switch (true) {
+                  _ when _lookingUpBarcode => null,
+                  _ => switch (true) {
+                      _
+                          when (selectedFood != null ||
+                              _selectedMealId != null ||
+                              _creatingFood) =>
+                        IconButton(
+                          tooltip: l10n.clearSelection,
+                          icon: const Icon(Icons.close),
+                          onPressed: _clearSelection,
+                        ),
+                      _ => supportsBarcodeCamera
+                          ? IconButton(
+                              icon: const Icon(Icons.barcode_reader),
+                              onPressed: _scanFood,
+                            )
+                          : null
+                    }
+                },
               ),
               textCapitalization: TextCapitalization.sentences,
               onChanged: (value) {
@@ -1089,13 +1091,14 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                         ? l10n.searchOpenFoodFactsFor(result.name)
                         : result.name,
                   ),
-                  subtitle: result.type == _ResultType.meal
-                      ? Text(l10n.meal)
-                      : result.food?.calories != null
-                          ? Text(
-                              '${formatter.format(result.food!.calories!)} kcal',
-                            )
-                          : null,
+                  subtitle: switch (true) {
+                    _ when result.type == _ResultType.meal => Text(l10n.meal),
+                    _ => result.food?.calories != null
+                        ? Text(
+                            '${formatter.format(result.food!.calories!)} kcal',
+                          )
+                        : null
+                  },
                   onTap: () => _onResultTap(result),
                 ),
             ] else ...[
@@ -1105,11 +1108,12 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                 focusNode: quantityNode,
                 decoration: InputDecoration(
                   label: Text(l10n.quantity),
-                  suffixText: _lookingUpBarcode
-                      ? null
-                      : _selectedMealId != null
-                          ? '${formatter.format(_mealCalsPerServing * _num(quantity))} kcal'
-                          : '${formatter.format(entryCalories)} kcal',
+                  suffixText: switch (true) {
+                    _ when _lookingUpBarcode => null,
+                    _ => _selectedMealId != null
+                        ? '${formatter.format(_mealCalsPerServing * _num(quantity))} kcal'
+                        : '${formatter.format(entryCalories)} kcal'
+                  },
                 ),
                 keyboardType: TextInputType.numberWithOptions(decimal: true),
                 onTap: () => quantity.selection = TextSelection(
@@ -1462,19 +1466,20 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
           ],
         ),
       ),
-      floatingActionButton: !showSave || desktop
-          ? null
-          : Padding(
-              padding: EdgeInsets.only(
-                bottom: hasBottomNav ? BottomNav.totalOverlayHeight : 0,
-              ),
-              child: AnimatedFab(
-                onTap: canSave ? save : null,
-                label: l10n.save,
-                icon: Icons.save,
-                scroll: scrollCtrl,
-              ),
+      floatingActionButton: switch (true) {
+        _ when !showSave || desktop => null,
+        _ => Padding(
+            padding: EdgeInsets.only(
+              bottom: hasBottomNav ? BottomNav.totalOverlayHeight : 0,
             ),
+            child: AnimatedFab(
+              onTap: canSave ? save : null,
+              label: l10n.save,
+              icon: Icons.save,
+              scroll: scrollCtrl,
+            ),
+          )
+      },
     );
   }
 }

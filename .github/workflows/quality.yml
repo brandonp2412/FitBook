@@ -49,6 +49,8 @@ jobs:
 
       - name: Analyze
         run: flutter/bin/flutter analyze --no-fatal-infos
+      - name: Reject nested ternaries
+        run: flutter/bin/dart run dart_code_linter:metrics analyze --fatal-style lib test integration_test tool
 
       - name: Test
         run: flutter/bin/flutter test

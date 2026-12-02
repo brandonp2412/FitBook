@@ -104,20 +104,18 @@ const List<String> storeNames = [
 ];
 const Map<String, String> themes = {"dark": "Dark"};
 const cameraProfile = Profile(1200, 900, 1, 'Camera', statusBar: false);
-Set<String> expectedNames(String theme, bool camera) => camera
-    ? {for (var i = 1; i <= 4; i++) '${i}_en-US.png'}
-    : theme == 'store'
-        ? storeFiles.toSet()
-        : fullFiles.toSet();
+Set<String> expectedNames(String theme, bool camera) => switch (true) {
+      _ when camera => {for (var i = 1; i <= 4; i++) '${i}_en-US.png'},
+      _ => theme == 'store' ? storeFiles.toSet() : fullFiles.toSet()
+    };
 Directory captureDirectory(Directory root, String theme, String profile) =>
     Directory(
       p.join(
         root.path,
-        theme == 'store'
-            ? ''
-            : theme == 'dark'
-                ? 'full'
-                : p.join('full', theme),
+        switch (true) {
+          _ when theme == 'store' => '',
+          _ => theme == 'dark' ? 'full' : p.join('full', theme)
+        },
         profile,
       ),
     );

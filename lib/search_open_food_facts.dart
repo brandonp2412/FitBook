@@ -154,11 +154,12 @@ class _SearchOpenFoodFactsState extends State<SearchOpenFoodFacts> {
           icon: hasSearched
               ? Icons.search_off_rounded
               : Icons.manage_search_rounded,
-          title: failed
-              ? context.l10n.loadDataFailed
-              : hasSearched
-                  ? context.l10n.noMatchingProducts
-                  : context.l10n.searchOpenFoodFacts,
+          title: switch (true) {
+            _ when failed => context.l10n.loadDataFailed,
+            _ => hasSearched
+                ? context.l10n.noMatchingProducts
+                : context.l10n.searchOpenFoodFacts
+          },
           message: hasSearched
               ? context.l10n.tryAnotherNameOrScanBarcode
               : context.l10n.enterFoodNameToSearch,
@@ -232,22 +233,23 @@ class _SearchOpenFoodFactsState extends State<SearchOpenFoodFacts> {
               ),
               controller: searchCtrl,
               textCapitalization: TextCapitalization.sentences,
-              leading: searchCtrl.text.isEmpty == true
-                  ? const Padding(
-                      padding: EdgeInsets.only(left: 16.0, right: 8.0),
-                      child: Icon(Icons.search),
-                    )
-                  : IconButton(
-                      onPressed: selecting
-                          ? null
-                          : () {
-                              searchCtrl.text = '';
-                              search('');
-                            },
-                      icon: const Icon(Icons.clear),
-                      tooltip: context.l10n.clear,
-                      padding: const EdgeInsets.only(left: 16.0, right: 8.0),
-                    ),
+              leading: switch (true) {
+                _ when searchCtrl.text.isEmpty == true => const Padding(
+                    padding: EdgeInsets.only(left: 16.0, right: 8.0),
+                    child: Icon(Icons.search),
+                  ),
+                _ => IconButton(
+                    onPressed: selecting
+                        ? null
+                        : () {
+                            searchCtrl.text = '';
+                            search('');
+                          },
+                    icon: const Icon(Icons.clear),
+                    tooltip: context.l10n.clear,
+                    padding: const EdgeInsets.only(left: 16.0, right: 8.0),
+                  )
+              },
               trailing: [
                 cards
                     ? IconButton(
@@ -272,18 +274,19 @@ class _SearchOpenFoodFactsState extends State<SearchOpenFoodFacts> {
           Builder(builder: (context) => productsBuilder(context)),
         ],
       ),
-      floatingActionButton: supportsBarcodeCamera
-          ? Padding(
-              padding: EdgeInsets.only(
-                bottom: navigationBottomClearance(context),
-              ),
-              child: FloatingActionButton.extended(
-                label: Text(context.l10n.scanBarcode),
-                onPressed: selecting ? null : scan,
-                icon: const Icon(Icons.barcode_reader),
-              ),
-            )
-          : null,
+      floatingActionButton: switch (true) {
+        _ when supportsBarcodeCamera => Padding(
+            padding: EdgeInsets.only(
+              bottom: navigationBottomClearance(context),
+            ),
+            child: FloatingActionButton.extended(
+              label: Text(context.l10n.scanBarcode),
+              onPressed: selecting ? null : scan,
+              icon: const Icon(Icons.barcode_reader),
+            ),
+          ),
+        _ => null
+      },
     );
   }
 

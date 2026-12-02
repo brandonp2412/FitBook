@@ -94,19 +94,20 @@ class MealRow extends StatelessWidget {
             : null,
         leading: leading,
         title: Text(meal.name),
-        subtitle: totals == null
-            ? Text(context.l10n.meal)
-            : Text(
-                totals!.protein > 0
-                    ? '${context.l10n.kcalValue(formatDisplayNumber(context, totals!.calories, maximumFractionDigits: 0))} · ${context.l10n.proteinGramsValue(formatDisplayNumber(context, totals!.protein, maximumFractionDigits: 0))}'
-                    : context.l10n.kcalValue(
-                        formatDisplayNumber(
-                          context,
-                          totals!.calories,
-                          maximumFractionDigits: 0,
-                        ),
+        subtitle: switch (true) {
+          _ when totals == null => Text(context.l10n.meal),
+          _ => Text(
+              totals!.protein > 0
+                  ? '${context.l10n.kcalValue(formatDisplayNumber(context, totals!.calories, maximumFractionDigits: 0))} · ${context.l10n.proteinGramsValue(formatDisplayNumber(context, totals!.protein, maximumFractionDigits: 0))}'
+                  : context.l10n.kcalValue(
+                      formatDisplayNumber(
+                        context,
+                        totals!.calories,
+                        maximumFractionDigits: 0,
                       ),
-              ),
+                    ),
+            )
+        },
         trailing: usesDesktopInteractions(context)
             ? Checkbox(value: isSelected, onChanged: (_) => onLongPress())
             : null,
