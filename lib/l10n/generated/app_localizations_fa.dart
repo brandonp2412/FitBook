@@ -738,7 +738,117 @@ class AppLocalizationsFa extends AppLocalizations {
   String get showFilters => 'نمایش فیلترها';
 
   @override
+  String get offPhotos => 'عکس‌ها (اختیاری)';
+
+  @override
+  String get offPhotoFront => 'نمای جلوی محصول';
+
+  @override
+  String get offPhotoNutrition => 'برچسب ارزش غذایی';
+
+  @override
+  String get offPhotoIngredients => 'برچسب ترکیبات';
+
+  @override
+  String get offPhotoPackaging => 'بسته‌بندی';
+
+  @override
+  String get offPhotosPartial => 'محصول ذخیره شد. برخی عکس‌ها بارگذاری نشدند.';
+
+  @override
+  String get offRetryPhotos => 'تلاش دوباره برای بارگذاری عکس‌ها';
+
+  @override
+  String get offSubmitFood => 'ارسال به Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'برای ارسال اطلاعات وارد حساب Open Food Facts شوید.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'بارکد معتبر محصول (EAN یا UPC) را وارد کنید.';
+
+  @override
+  String get offSubmitNameRequired => 'نام محصول را وارد کنید.';
+
+  @override
+  String get offSubmitNutritionBasis =>
+      'ارزش غذایی در هر ۱۰۰ گرم / ۱۰۰ میلی‌لیتر';
+
+  @override
+  String get offSubmitInvalidValue => 'یک عدد نامنفی معتبر وارد کنید.';
+
+  @override
+  String get offSubmitBrand => 'نام تجاری (اختیاری)';
+
+  @override
+  String get offSubmitQuantity => 'مقدار بسته (اختیاری)';
+
+  @override
+  String get offSubmitIngredients => 'ترکیبات (اختیاری)';
+
+  @override
+  String get offSubmitConfirmed => 'به Open Food Facts ارسال شد';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'محصول موجود مبنای ارزش غذایی متفاوت یا نامشخصی دارد. برای ارسال سایر اطلاعات، فیلدهای ارزش غذایی را خالی بگذارید یا جدول کامل ارزش غذایی را در Open Food Facts ویرایش کنید.';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts ارسال را تأیید نکرد. حساب و اتصال خود را بررسی کنید.';
+
+  @override
+  String get offSubmitReview => 'تأیید مشارکت عمومی';
+
+  @override
   String get repeatEntry => 'تکرار ورودی';
+
+  @override
+  String get repeatingEntries => 'ثبت‌های تکرارشونده';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'ثبت تکرارشونده · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'هر $days';
+  }
+
+  @override
+  String get editRepeat => 'ویرایش ثبت تکرارشونده';
+
+  @override
+  String get repeatSaved => 'ثبت تکرارشونده ذخیره شد';
+
+  @override
+  String get repeatStopped => 'تکرار متوقف شد';
+
+  @override
+  String get noRepeatingEntries => 'ثبت تکرارشونده‌ای وجود ندارد';
+
+  @override
+  String get stopRepeating => 'توقف تکرار';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'تکرارهای آینده متوقف شوند؟ ثبت‌های فعلی دفتر روزانه حفظ می‌شوند.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'ثبت بعدی: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'تکرار تا $date';
+  }
+
+  @override
+  String get repeatSaveFailed => 'ذخیره ثبت تکرارشونده ممکن نبود';
 
   @override
   String get timeOfDay => 'زمان روز';

@@ -739,7 +739,117 @@ class AppLocalizationsMs extends AppLocalizations {
   String get showFilters => 'Tunjukkan penapis';
 
   @override
+  String get offPhotos => 'Foto (pilihan)';
+
+  @override
+  String get offPhotoFront => 'Bahagian hadapan produk';
+
+  @override
+  String get offPhotoNutrition => 'Label pemakanan';
+
+  @override
+  String get offPhotoIngredients => 'Label ramuan';
+
+  @override
+  String get offPhotoPackaging => 'Pembungkusan';
+
+  @override
+  String get offPhotosPartial =>
+      'Produk disimpan. Beberapa foto gagal dimuat naik.';
+
+  @override
+  String get offRetryPhotos => 'Cuba muat naik foto semula';
+
+  @override
+  String get offSubmitFood => 'Hantar ke Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'Log masuk ke Open Food Facts untuk menghantar data.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Masukkan kod bar produk yang sah (EAN atau UPC).';
+
+  @override
+  String get offSubmitNameRequired => 'Masukkan nama produk.';
+
+  @override
+  String get offSubmitNutritionBasis => 'Nutrisi setiap 100 g / 100 ml';
+
+  @override
+  String get offSubmitInvalidValue => 'Masukkan nombor bukan negatif yang sah.';
+
+  @override
+  String get offSubmitBrand => 'Jenama (pilihan)';
+
+  @override
+  String get offSubmitQuantity => 'Kuantiti bungkusan (pilihan)';
+
+  @override
+  String get offSubmitIngredients => 'Ramuan (pilihan)';
+
+  @override
+  String get offSubmitConfirmed => 'Dihantar ke Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'Produk sedia ada menggunakan asas pemakanan yang berbeza atau tidak diketahui. Biarkan medan pemakanan kosong untuk menghantar butiran lain, atau edit jadual pemakanan penuh di Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts tidak mengesahkan penghantaran. Semak akaun dan sambungan anda.';
+
+  @override
+  String get offSubmitReview => 'Sahkan sumbangan awam';
+
+  @override
   String get repeatEntry => 'Ulang catatan';
+
+  @override
+  String get repeatingEntries => 'Entri berulang';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Entri berulang · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Setiap $days';
+  }
+
+  @override
+  String get editRepeat => 'Edit entri berulang';
+
+  @override
+  String get repeatSaved => 'Entri berulang disimpan';
+
+  @override
+  String get repeatStopped => 'Pengulangan dihentikan';
+
+  @override
+  String get noRepeatingEntries => 'Tiada entri berulang';
+
+  @override
+  String get stopRepeating => 'Hentikan pengulangan';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'Hentikan pengulangan akan datang? Entri diari sedia ada akan dikekalkan.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Entri seterusnya: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Berulang sehingga $date';
+  }
+
+  @override
+  String get repeatSaveFailed => 'Tidak dapat menyimpan entri berulang';
 
   @override
   String get timeOfDay => 'Masa dalam sehari';

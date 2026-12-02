@@ -739,7 +739,119 @@ class AppLocalizationsPt extends AppLocalizations {
   String get showFilters => 'Mostrar filtros';
 
   @override
+  String get offPhotos => 'Fotos (opcionais)';
+
+  @override
+  String get offPhotoFront => 'Frente do produto';
+
+  @override
+  String get offPhotoNutrition => 'Rótulo nutricional';
+
+  @override
+  String get offPhotoIngredients => 'Rótulo de ingredientes';
+
+  @override
+  String get offPhotoPackaging => 'Embalagem';
+
+  @override
+  String get offPhotosPartial =>
+      'Produto salvo. Não foi possível enviar algumas fotos.';
+
+  @override
+  String get offRetryPhotos => 'Tentar enviar fotos novamente';
+
+  @override
+  String get offSubmitFood => 'Enviar ao Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'Entre no Open Food Facts para enviar dados.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Informe um código de barras válido (EAN ou UPC).';
+
+  @override
+  String get offSubmitNameRequired => 'Informe o nome do produto.';
+
+  @override
+  String get offSubmitNutritionBasis =>
+      'Informação nutricional por 100 g / 100 ml';
+
+  @override
+  String get offSubmitInvalidValue => 'Informe um número válido não negativo.';
+
+  @override
+  String get offSubmitBrand => 'Marca (opcional)';
+
+  @override
+  String get offSubmitQuantity => 'Quantidade da embalagem (opcional)';
+
+  @override
+  String get offSubmitIngredients => 'Ingredientes (opcionais)';
+
+  @override
+  String get offSubmitConfirmed => 'Enviado ao Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'O produto existente utiliza uma base nutricional diferente ou desconhecida. Deixe os campos nutricionais em branco para enviar outros dados ou edite a tabela nutricional completa no Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'O Open Food Facts não confirmou o envio. Verifique sua conta e conexão.';
+
+  @override
+  String get offSubmitReview => 'Confirmar contribuição pública';
+
+  @override
   String get repeatEntry => 'Repetir registo';
+
+  @override
+  String get repeatingEntries => 'Registros recorrentes';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Registro recorrente · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Todo $days';
+  }
+
+  @override
+  String get editRepeat => 'Editar registro recorrente';
+
+  @override
+  String get repeatSaved => 'Registro recorrente salvo';
+
+  @override
+  String get repeatStopped => 'Repetição interrompida';
+
+  @override
+  String get noRepeatingEntries => 'Nenhum registro recorrente';
+
+  @override
+  String get stopRepeating => 'Interromper repetição';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'Interromper futuras repetições? Os registros existentes no diário serão mantidos.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Próximo registro: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Repete até $date';
+  }
+
+  @override
+  String get repeatSaveFailed =>
+      'Não foi possível salvar o registro recorrente';
 
   @override
   String get timeOfDay => 'Hora do dia';
@@ -2267,7 +2379,119 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get showFilters => 'Mostrar filtros';
 
   @override
+  String get offPhotos => 'Fotos (opcionais)';
+
+  @override
+  String get offPhotoFront => 'Frente do produto';
+
+  @override
+  String get offPhotoNutrition => 'Rótulo nutricional';
+
+  @override
+  String get offPhotoIngredients => 'Rótulo de ingredientes';
+
+  @override
+  String get offPhotoPackaging => 'Embalagem';
+
+  @override
+  String get offPhotosPartial =>
+      'Produto salvo. Não foi possível enviar algumas fotos.';
+
+  @override
+  String get offRetryPhotos => 'Tentar enviar fotos novamente';
+
+  @override
+  String get offSubmitFood => 'Enviar ao Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'Entre no Open Food Facts para enviar dados.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Informe um código de barras válido (EAN ou UPC).';
+
+  @override
+  String get offSubmitNameRequired => 'Informe o nome do produto.';
+
+  @override
+  String get offSubmitNutritionBasis =>
+      'Informação nutricional por 100 g / 100 ml';
+
+  @override
+  String get offSubmitInvalidValue => 'Informe um número válido não negativo.';
+
+  @override
+  String get offSubmitBrand => 'Marca (opcional)';
+
+  @override
+  String get offSubmitQuantity => 'Quantidade da embalagem (opcional)';
+
+  @override
+  String get offSubmitIngredients => 'Ingredientes (opcionais)';
+
+  @override
+  String get offSubmitConfirmed => 'Enviado ao Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'O produto existente utiliza uma base nutricional diferente ou desconhecida. Deixe os campos nutricionais em branco para enviar outros dados ou edite a tabela nutricional completa no Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'O Open Food Facts não confirmou o envio. Verifique sua conta e conexão.';
+
+  @override
+  String get offSubmitReview => 'Confirmar contribuição pública';
+
+  @override
   String get repeatEntry => 'Repetir registro';
+
+  @override
+  String get repeatingEntries => 'Registros recorrentes';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Registro recorrente · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Todo $days';
+  }
+
+  @override
+  String get editRepeat => 'Editar registro recorrente';
+
+  @override
+  String get repeatSaved => 'Registro recorrente salvo';
+
+  @override
+  String get repeatStopped => 'Repetição interrompida';
+
+  @override
+  String get noRepeatingEntries => 'Nenhum registro recorrente';
+
+  @override
+  String get stopRepeating => 'Interromper repetição';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'Interromper futuras repetições? Os registros existentes no diário serão mantidos.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Próximo registro: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Repete até $date';
+  }
+
+  @override
+  String get repeatSaveFailed =>
+      'Não foi possível salvar o registro recorrente';
 
   @override
   String get timeOfDay => 'Horário';
@@ -3796,7 +4020,120 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get showFilters => 'Mostrar filtros';
 
   @override
+  String get offPhotos => 'Fotografias (opcionais)';
+
+  @override
+  String get offPhotoFront => 'Frente do produto';
+
+  @override
+  String get offPhotoNutrition => 'Rótulo nutricional';
+
+  @override
+  String get offPhotoIngredients => 'Lista de ingredientes';
+
+  @override
+  String get offPhotoPackaging => 'Embalagem';
+
+  @override
+  String get offPhotosPartial =>
+      'Produto guardado. Não foi possível carregar algumas fotografias.';
+
+  @override
+  String get offRetryPhotos => 'Tentar carregar fotografias novamente';
+
+  @override
+  String get offSubmitFood => 'Enviar para Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'Inicie sessão no Open Food Facts para enviar dados.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Introduza um código de barras válido (EAN ou UPC).';
+
+  @override
+  String get offSubmitNameRequired => 'Introduza o nome do produto.';
+
+  @override
+  String get offSubmitNutritionBasis =>
+      'Valores nutricionais por 100 g / 100 ml';
+
+  @override
+  String get offSubmitInvalidValue =>
+      'Introduza um número válido não negativo.';
+
+  @override
+  String get offSubmitBrand => 'Marca (opcional)';
+
+  @override
+  String get offSubmitQuantity => 'Quantidade da embalagem (opcional)';
+
+  @override
+  String get offSubmitIngredients => 'Ingredientes (opcionais)';
+
+  @override
+  String get offSubmitConfirmed => 'Enviado para Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'O produto existente utiliza uma base nutricional diferente ou desconhecida. Deixe os campos nutricionais em branco para enviar outros dados ou edite a tabela nutricional completa no Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'O Open Food Facts não confirmou o envio. Verifique a sua conta e ligação.';
+
+  @override
+  String get offSubmitReview => 'Confirmar contribuição pública';
+
+  @override
   String get repeatEntry => 'Repetir registo';
+
+  @override
+  String get repeatingEntries => 'Registos recorrentes';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Registo recorrente · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Cada $days';
+  }
+
+  @override
+  String get editRepeat => 'Editar registo recorrente';
+
+  @override
+  String get repeatSaved => 'Registo recorrente guardado';
+
+  @override
+  String get repeatStopped => 'Repetição interrompida';
+
+  @override
+  String get noRepeatingEntries => 'Sem registos recorrentes';
+
+  @override
+  String get stopRepeating => 'Interromper repetição';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'Interromper repetições futuras? Os registos existentes no diário serão mantidos.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Próximo registo: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Repete até $date';
+  }
+
+  @override
+  String get repeatSaveFailed =>
+      'Não foi possível guardar o registo recorrente';
 
   @override
   String get timeOfDay => 'Hora do dia';

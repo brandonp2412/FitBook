@@ -59,6 +59,8 @@ void main() {
       sqlite.execute('ALTER TABLE settings DROP COLUMN lunch_reminder_minutes');
       sqlite
           .execute('ALTER TABLE settings DROP COLUMN dinner_reminder_minutes');
+      sqlite.execute('ALTER TABLE diaries DROP COLUMN repeat_id');
+      sqlite.execute('DROP TABLE repeat_entries');
       sqlite.execute('DROP TABLE barcode_cache');
       sqlite.execute('PRAGMA user_version = 57');
     } finally {

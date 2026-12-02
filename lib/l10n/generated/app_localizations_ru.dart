@@ -756,7 +756,118 @@ class AppLocalizationsRu extends AppLocalizations {
   String get showFilters => 'Показать фильтры';
 
   @override
+  String get offPhotos => 'Фотографии (необязательно)';
+
+  @override
+  String get offPhotoFront => 'Лицевая сторона продукта';
+
+  @override
+  String get offPhotoNutrition => 'Этикетка пищевой ценности';
+
+  @override
+  String get offPhotoIngredients => 'Список ингредиентов';
+
+  @override
+  String get offPhotoPackaging => 'Упаковка';
+
+  @override
+  String get offPhotosPartial =>
+      'Продукт сохранён. Не удалось загрузить некоторые фотографии.';
+
+  @override
+  String get offRetryPhotos => 'Повторить загрузку фотографий';
+
+  @override
+  String get offSubmitFood => 'Отправить в Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'Войдите в Open Food Facts, чтобы отправить данные.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Введите действительный штрихкод продукта (EAN или UPC).';
+
+  @override
+  String get offSubmitNameRequired => 'Введите название продукта.';
+
+  @override
+  String get offSubmitNutritionBasis => 'Пищевая ценность на 100 г / 100 мл';
+
+  @override
+  String get offSubmitInvalidValue =>
+      'Введите действительное неотрицательное число.';
+
+  @override
+  String get offSubmitBrand => 'Бренд (необязательно)';
+
+  @override
+  String get offSubmitQuantity => 'Количество в упаковке (необязательно)';
+
+  @override
+  String get offSubmitIngredients => 'Ингредиенты (необязательно)';
+
+  @override
+  String get offSubmitConfirmed => 'Отправлено в Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'Для существующего продукта указана другая или неизвестная база расчёта пищевой ценности. Оставьте поля пищевой ценности пустыми, чтобы отправить другие данные, или измените всю таблицу в Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts не подтвердил отправку. Проверьте аккаунт и подключение.';
+
+  @override
+  String get offSubmitReview => 'Подтвердить публичный вклад';
+
+  @override
   String get repeatEntry => 'Повторять запись';
+
+  @override
+  String get repeatingEntries => 'Повторяющиеся записи';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Повторяющаяся запись · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Каждые $days';
+  }
+
+  @override
+  String get editRepeat => 'Изменить повторяющуюся запись';
+
+  @override
+  String get repeatSaved => 'Повторяющаяся запись сохранена';
+
+  @override
+  String get repeatStopped => 'Повторение остановлено';
+
+  @override
+  String get noRepeatingEntries => 'Нет повторяющихся записей';
+
+  @override
+  String get stopRepeating => 'Остановить повторение';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'Остановить будущие повторы? Существующие записи дневника будут сохранены.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Следующая запись: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Повторяется до $date';
+  }
+
+  @override
+  String get repeatSaveFailed => 'Не удалось сохранить повторяющуюся запись';
 
   @override
   String get timeOfDay => 'Время суток';

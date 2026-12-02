@@ -10,6 +10,7 @@ import 'package:fit_book/main.dart';
 import 'package:fit_book/logging.dart';
 import 'package:fit_book/l10n/l10n.dart';
 import 'package:fit_book/settings/settings_state.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
@@ -19,8 +20,17 @@ import 'package:provider/provider.dart';
 import 'backup_archive.dart';
 import 'import_validation.dart';
 
+Future<String> _readCsv(PlatformFile file) async {
+  final bytes = await file.readAsBytes();
+  try {
+    return utf8.decode(bytes);
+  } on FormatException {
+    return latin1.decode(bytes);
+  }
+}
+
 double? _parseDouble(dynamic val) =>
-    val is String ? double.tryParse(val) : val as double?;
+    val is String ? double.tryParse(val) : (val as num?)?.toDouble();
 
 void validateCsvImportRows(
   List<List<dynamic>> rows, {
@@ -60,21 +70,14 @@ class _ImportDataState extends State<ImportData> {
 
     try {
       final result = await FilePicker.pickFile();
-      final path = result?.path;
-      if (path == null) return;
+      if (result == null) return;
       if (mounted) {
         setState(() {
           importing = true;
         });
       }
 
-      final file = File(path);
-      String csv;
-      try {
-        csv = await file.readAsString(encoding: utf8);
-      } catch (error) {
-        csv = await file.readAsString(encoding: latin1);
-      }
+      final csv = await _readCsv(result);
 
       final codec = Csv(lineDelimiter: '\n');
       final rows = codec.decode(csv);
@@ -84,7 +87,7 @@ class _ImportDataState extends State<ImportData> {
       for (final row in rows.skip(1)) {
         foods.add(
           FoodsCompanion(
-            id: Value(row[0]),
+            id: Value(int.parse(row[0].toString())),
             name: Value(row[1]),
             foodGroup: Value(row[2]),
             calories: Value(_parseDouble(row[3])),
@@ -337,8 +340,7 @@ class _ImportDataState extends State<ImportData> {
   Future<void> _importEntries(BuildContext context) async {
     Navigator.pop(context);
     final result = await FilePicker.pickFile();
-    final path = result?.path;
-    if (path == null) return;
+    if (result == null) return;
     if (mounted) {
       setState(() {
         importing = true;
@@ -346,13 +348,7 @@ class _ImportDataState extends State<ImportData> {
     }
 
     try {
-      final file = File(path);
-      String csv;
-      try {
-        csv = await file.readAsString(encoding: utf8);
-      } catch (_) {
-        csv = await file.readAsString(encoding: latin1);
-      }
+      final csv = await _readCsv(result);
       final codec = Csv(lineDelimiter: '\n');
       final rows = codec.decode(csv);
       validateCsvImportRows(rows, minimumColumns: 5, label: 'Diary');
@@ -361,8 +357,12 @@ class _ImportDataState extends State<ImportData> {
       for (final row in rows.skip(1)) {
         diaries.add(
           DiariesCompanion(
-            id: Value(row[0]),
-            food: Value(row[1]),
+            id: Value(int.parse(row[0].toString())),
+            food: Value(
+              row[1] == null || row[1] == ''
+                  ? null
+                  : int.parse(row[1].toString()),
+            ),
             created: Value(DateTime.parse(row[2])),
             quantity: Value(_parseDouble(row[3]) ?? 1.0),
             unit: Value(row[4]),
@@ -425,11 +425,12 @@ class _ImportDataState extends State<ImportData> {
                     title: Text(context.l10n.foods),
                     onTap: () => _importFoods(context),
                   ),
-                  ListTile(
-                    leading: const Icon(Icons.storage),
-                    title: Text(context.l10n.backup),
-                    onTap: () => _importDatabase(context),
-                  ),
+                  if (!kIsWeb)
+                    ListTile(
+                      leading: const Icon(Icons.storage),
+                      title: Text(context.l10n.backup),
+                      onTap: () => _importDatabase(context),
+                    ),
                 ],
               ),
             );

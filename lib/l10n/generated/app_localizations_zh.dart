@@ -713,7 +713,112 @@ class AppLocalizationsZh extends AppLocalizations {
   String get showFilters => '显示筛选条件';
 
   @override
+  String get offPhotos => '照片（可选）';
+
+  @override
+  String get offPhotoFront => '产品正面';
+
+  @override
+  String get offPhotoNutrition => '营养成分表';
+
+  @override
+  String get offPhotoIngredients => '配料表';
+
+  @override
+  String get offPhotoPackaging => '包装';
+
+  @override
+  String get offPhotosPartial => '产品已保存。部分照片上传失败。';
+
+  @override
+  String get offRetryPhotos => '重试上传照片';
+
+  @override
+  String get offSubmitFood => '提交至 Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired => '请登录 Open Food Facts 后提交。';
+
+  @override
+  String get offSubmitBarcodeInvalid => '请输入有效的产品条形码（EAN 或 UPC）。';
+
+  @override
+  String get offSubmitNameRequired => '请输入产品名称。';
+
+  @override
+  String get offSubmitNutritionBasis => '每 100 克 / 100 毫升的营养成分';
+
+  @override
+  String get offSubmitInvalidValue => '请输入有效的非负数。';
+
+  @override
+  String get offSubmitBrand => '品牌（可选）';
+
+  @override
+  String get offSubmitQuantity => '包装净含量（可选）';
+
+  @override
+  String get offSubmitIngredients => '配料（可选）';
+
+  @override
+  String get offSubmitConfirmed => '已提交至 Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      '现有产品的营养成分计量基准不同或未知。若要提交其他信息，请将营养成分字段留空，或在 Open Food Facts 上编辑完整的营养成分表。';
+
+  @override
+  String get offSubmitFailed => 'Open Food Facts 未确认提交。请检查账户和网络连接。';
+
+  @override
+  String get offSubmitReview => '确认公开贡献';
+
+  @override
   String get repeatEntry => '重复记录';
+
+  @override
+  String get repeatingEntries => '重复记录';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return '重复记录 · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return '每周 $days';
+  }
+
+  @override
+  String get editRepeat => '编辑重复记录';
+
+  @override
+  String get repeatSaved => '重复记录已保存';
+
+  @override
+  String get repeatStopped => '已停止重复';
+
+  @override
+  String get noRepeatingEntries => '没有重复记录';
+
+  @override
+  String get stopRepeating => '停止重复';
+
+  @override
+  String get stopRepeatingConfirm => '停止今后的重复记录？已有日记记录将保留。';
+
+  @override
+  String repeatNextDate(String date) {
+    return '下一条记录：$date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return '重复至 $date';
+  }
+
+  @override
+  String get repeatSaveFailed => '无法保存重复记录';
 
   @override
   String get timeOfDay => '时间';
@@ -2188,7 +2293,112 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get showFilters => '显示筛选条件';
 
   @override
+  String get offPhotos => '照片（可选）';
+
+  @override
+  String get offPhotoFront => '产品正面';
+
+  @override
+  String get offPhotoNutrition => '营养成分表';
+
+  @override
+  String get offPhotoIngredients => '配料表';
+
+  @override
+  String get offPhotoPackaging => '包装';
+
+  @override
+  String get offPhotosPartial => '产品已保存。部分照片上传失败。';
+
+  @override
+  String get offRetryPhotos => '重试上传照片';
+
+  @override
+  String get offSubmitFood => '提交至 Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired => '请登录 Open Food Facts 后提交。';
+
+  @override
+  String get offSubmitBarcodeInvalid => '请输入有效的产品条形码（EAN 或 UPC）。';
+
+  @override
+  String get offSubmitNameRequired => '请输入产品名称。';
+
+  @override
+  String get offSubmitNutritionBasis => '每 100 克 / 100 毫升的营养成分';
+
+  @override
+  String get offSubmitInvalidValue => '请输入有效的非负数。';
+
+  @override
+  String get offSubmitBrand => '品牌（可选）';
+
+  @override
+  String get offSubmitQuantity => '包装净含量（可选）';
+
+  @override
+  String get offSubmitIngredients => '配料（可选）';
+
+  @override
+  String get offSubmitConfirmed => '已提交至 Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      '现有产品的营养成分计量基准不同或未知。若要提交其他信息，请将营养成分字段留空，或在 Open Food Facts 上编辑完整的营养成分表。';
+
+  @override
+  String get offSubmitFailed => 'Open Food Facts 未确认提交。请检查账户和网络连接。';
+
+  @override
+  String get offSubmitReview => '确认公开贡献';
+
+  @override
   String get repeatEntry => '重复记录';
+
+  @override
+  String get repeatingEntries => '重复记录';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return '重复记录 · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return '每周 $days';
+  }
+
+  @override
+  String get editRepeat => '编辑重复记录';
+
+  @override
+  String get repeatSaved => '重复记录已保存';
+
+  @override
+  String get repeatStopped => '已停止重复';
+
+  @override
+  String get noRepeatingEntries => '没有重复记录';
+
+  @override
+  String get stopRepeating => '停止重复';
+
+  @override
+  String get stopRepeatingConfirm => '停止今后的重复记录？已有日记记录将保留。';
+
+  @override
+  String repeatNextDate(String date) {
+    return '下一条记录：$date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return '重复至 $date';
+  }
+
+  @override
+  String get repeatSaveFailed => '无法保存重复记录';
 
   @override
   String get timeOfDay => '时间';
@@ -3663,7 +3873,112 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get showFilters => '顯示篩選條件';
 
   @override
+  String get offPhotos => '照片（選填）';
+
+  @override
+  String get offPhotoFront => '產品正面';
+
+  @override
+  String get offPhotoNutrition => '營養標示';
+
+  @override
+  String get offPhotoIngredients => '成分標示';
+
+  @override
+  String get offPhotoPackaging => '包裝';
+
+  @override
+  String get offPhotosPartial => '產品已儲存。部分照片上傳失敗。';
+
+  @override
+  String get offRetryPhotos => '重試上傳照片';
+
+  @override
+  String get offSubmitFood => '提交至 Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired => '請登入 Open Food Facts 後提交。';
+
+  @override
+  String get offSubmitBarcodeInvalid => '請輸入有效的產品條碼（EAN 或 UPC）。';
+
+  @override
+  String get offSubmitNameRequired => '請輸入產品名稱。';
+
+  @override
+  String get offSubmitNutritionBasis => '每 100 公克 / 100 毫升的營養成分';
+
+  @override
+  String get offSubmitInvalidValue => '請輸入有效的非負數。';
+
+  @override
+  String get offSubmitBrand => '品牌（選填）';
+
+  @override
+  String get offSubmitQuantity => '包裝容量（選填）';
+
+  @override
+  String get offSubmitIngredients => '成分（選填）';
+
+  @override
+  String get offSubmitConfirmed => '已提交至 Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      '現有產品的營養成分計量基準不同或未知。若要提交其他資訊，請將營養成分欄位留空，或在 Open Food Facts 上編輯完整的營養成分表。';
+
+  @override
+  String get offSubmitFailed => 'Open Food Facts 未確認提交。請檢查帳戶和網路連線。';
+
+  @override
+  String get offSubmitReview => '確認公開貢獻';
+
+  @override
   String get repeatEntry => '重複記錄';
+
+  @override
+  String get repeatingEntries => '重複紀錄';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return '重複紀錄 · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return '每週 $days';
+  }
+
+  @override
+  String get editRepeat => '編輯重複紀錄';
+
+  @override
+  String get repeatSaved => '重複紀錄已儲存';
+
+  @override
+  String get repeatStopped => '已停止重複';
+
+  @override
+  String get noRepeatingEntries => '沒有重複紀錄';
+
+  @override
+  String get stopRepeating => '停止重複';
+
+  @override
+  String get stopRepeatingConfirm => '停止未來的重複紀錄？現有日記紀錄將保留。';
+
+  @override
+  String repeatNextDate(String date) {
+    return '下一筆紀錄：$date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return '重複至 $date';
+  }
+
+  @override
+  String get repeatSaveFailed => '無法儲存重複紀錄';
 
   @override
   String get timeOfDay => '時間';

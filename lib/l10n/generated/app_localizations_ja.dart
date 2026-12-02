@@ -717,7 +717,113 @@ class AppLocalizationsJa extends AppLocalizations {
   String get showFilters => 'フィルターを表示';
 
   @override
+  String get offPhotos => '写真（任意）';
+
+  @override
+  String get offPhotoFront => '商品の正面';
+
+  @override
+  String get offPhotoNutrition => '栄養成分表示';
+
+  @override
+  String get offPhotoIngredients => '原材料表示';
+
+  @override
+  String get offPhotoPackaging => 'パッケージ';
+
+  @override
+  String get offPhotosPartial => '商品を保存しました。一部の写真をアップロードできませんでした。';
+
+  @override
+  String get offRetryPhotos => '写真のアップロードを再試行';
+
+  @override
+  String get offSubmitFood => 'Open Food Facts に送信';
+
+  @override
+  String get offSubmitLoginRequired => '送信するには Open Food Facts にログインしてください。';
+
+  @override
+  String get offSubmitBarcodeInvalid => '有効な商品バーコード（EAN または UPC）を入力してください。';
+
+  @override
+  String get offSubmitNameRequired => '商品名を入力してください。';
+
+  @override
+  String get offSubmitNutritionBasis => '100 g / 100 ml あたりの栄養成分';
+
+  @override
+  String get offSubmitInvalidValue => '0以上の有効な数値を入力してください。';
+
+  @override
+  String get offSubmitBrand => 'ブランド（任意）';
+
+  @override
+  String get offSubmitQuantity => '内容量（任意）';
+
+  @override
+  String get offSubmitIngredients => '原材料（任意）';
+
+  @override
+  String get offSubmitConfirmed => 'Open Food Facts に送信しました';
+
+  @override
+  String get offSubmitBasisConflict =>
+      '既存の商品は栄養成分の基準が異なるか不明です。他の情報のみ送信するには栄養成分欄を空にするか、Open Food Facts で栄養成分表全体を編集してください。';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts から送信の確認が得られませんでした。アカウントと接続を確認してください。';
+
+  @override
+  String get offSubmitReview => '公開投稿を確認';
+
+  @override
   String get repeatEntry => '記録を繰り返す';
+
+  @override
+  String get repeatingEntries => '繰り返し記録';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return '繰り返し記録 · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return '毎週 $days';
+  }
+
+  @override
+  String get editRepeat => '繰り返し記録を編集';
+
+  @override
+  String get repeatSaved => '繰り返し記録を保存しました';
+
+  @override
+  String get repeatStopped => '繰り返しを停止しました';
+
+  @override
+  String get noRepeatingEntries => '繰り返し記録はありません';
+
+  @override
+  String get stopRepeating => '繰り返しを停止';
+
+  @override
+  String get stopRepeatingConfirm => '今後の繰り返しを停止しますか？既存の日記の記録は保持されます。';
+
+  @override
+  String repeatNextDate(String date) {
+    return '次の記録：$date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return '$date まで繰り返す';
+  }
+
+  @override
+  String get repeatSaveFailed => '繰り返し記録を保存できませんでした';
 
   @override
   String get timeOfDay => '時刻';

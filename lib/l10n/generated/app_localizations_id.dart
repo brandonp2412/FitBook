@@ -738,7 +738,117 @@ class AppLocalizationsId extends AppLocalizations {
   String get showFilters => 'Tampilkan filter';
 
   @override
+  String get offPhotos => 'Foto (opsional)';
+
+  @override
+  String get offPhotoFront => 'Bagian depan produk';
+
+  @override
+  String get offPhotoNutrition => 'Label gizi';
+
+  @override
+  String get offPhotoIngredients => 'Label bahan';
+
+  @override
+  String get offPhotoPackaging => 'Kemasan';
+
+  @override
+  String get offPhotosPartial =>
+      'Produk disimpan. Beberapa foto gagal diunggah.';
+
+  @override
+  String get offRetryPhotos => 'Coba unggah foto lagi';
+
+  @override
+  String get offSubmitFood => 'Kirim ke Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'Masuk ke Open Food Facts untuk mengirim data.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Masukkan kode batang produk yang valid (EAN atau UPC).';
+
+  @override
+  String get offSubmitNameRequired => 'Masukkan nama produk.';
+
+  @override
+  String get offSubmitNutritionBasis => 'Nutrisi per 100 g / 100 ml';
+
+  @override
+  String get offSubmitInvalidValue => 'Masukkan angka nonnegatif yang valid.';
+
+  @override
+  String get offSubmitBrand => 'Merek (opsional)';
+
+  @override
+  String get offSubmitQuantity => 'Isi kemasan (opsional)';
+
+  @override
+  String get offSubmitIngredients => 'Bahan (opsional)';
+
+  @override
+  String get offSubmitConfirmed => 'Dikirim ke Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'Produk yang ada menggunakan dasar gizi yang berbeda atau tidak diketahui. Kosongkan kolom gizi untuk mengirim detail lain, atau edit tabel gizi lengkap di Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts tidak mengonfirmasi pengiriman. Periksa akun dan koneksi Anda.';
+
+  @override
+  String get offSubmitReview => 'Konfirmasi kontribusi publik';
+
+  @override
   String get repeatEntry => 'Ulangi entri';
+
+  @override
+  String get repeatingEntries => 'Entri berulang';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Entri berulang · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Setiap $days';
+  }
+
+  @override
+  String get editRepeat => 'Edit entri berulang';
+
+  @override
+  String get repeatSaved => 'Entri berulang disimpan';
+
+  @override
+  String get repeatStopped => 'Pengulangan dihentikan';
+
+  @override
+  String get noRepeatingEntries => 'Tidak ada entri berulang';
+
+  @override
+  String get stopRepeating => 'Hentikan pengulangan';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'Hentikan pengulangan berikutnya? Entri buku harian yang ada akan tetap disimpan.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Entri berikutnya: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Berulang hingga $date';
+  }
+
+  @override
+  String get repeatSaveFailed => 'Tidak dapat menyimpan entri berulang';
 
   @override
   String get timeOfDay => 'Waktu hari ini';

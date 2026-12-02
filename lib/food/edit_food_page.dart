@@ -1,3 +1,5 @@
+import 'package:openfoodfacts/openfoodfacts.dart' show Nutrient;
+import 'package:fit_book/food/off_submission_page.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:drift/drift.dart' hide Column;
 import 'package:fit_book/image_capture.dart';
@@ -673,6 +675,42 @@ class _EditFoodPageState extends State<EditFoodPage> {
                 ),
               );
             }),
+            Center(
+              child: TextButton.icon(
+                icon: const Icon(Icons.cloud_upload_outlined),
+                label: Text(l10n.offSubmitFood),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => OffSubmissionPage(
+                      frontImage: imgFile,
+                      name: nameCtrl.text,
+                      barcode: barcodeCtrl.text,
+                      servingSize: _parseNumber(sizeCtrl.text),
+                      servingUnit: unit,
+                      nutrients: {
+                        Nutrient.energyKCal: _parseNumber(calCtrl.text),
+                        for (final entry in {
+                          Nutrient.proteins: 'protein_g',
+                          Nutrient.fat: 'fat_g',
+                          Nutrient.carbohydrates: 'carbohydrate_g',
+                          Nutrient.fiber: 'fiber_g',
+                          Nutrient.saturatedFat: 'saturated_fats_g',
+                          Nutrient.sugars: 'sugars_g',
+                        }.entries)
+                          entry.key: _parseNumber(
+                            controllers[entry.value]?.text ?? '',
+                          ),
+                        Nutrient.sodium: (_parseNumber(
+                                  controllers['sodium_mg']?.text ?? '',
+                                ) ??
+                                0) /
+                            1000,
+                      },
+                    ),
+                  ),
+                ),
+              ),
+            ),
             SizedBox(height: navigationBottomClearance(context)),
           ],
         ),

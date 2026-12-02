@@ -107,7 +107,10 @@ class DeleteRecordsButton extends StatelessWidget {
               child: Text(dialogContext.l10n.delete),
               onPressed: () async {
                 Navigator.pop(dialogContext);
-                await db.diaries.deleteAll();
+                await db.transaction(() async {
+                  await db.repeatEntries.deleteAll();
+                  await db.diaries.deleteAll();
+                });
                 await db.foods.deleteAll();
                 if (pageContext.mounted) Navigator.pop(pageContext);
               },
@@ -187,7 +190,10 @@ class DeleteRecordsButton extends StatelessWidget {
               child: Text(dialogContext.l10n.delete),
               onPressed: () async {
                 Navigator.pop(dialogContext);
-                await db.diaries.deleteAll();
+                await db.transaction(() async {
+                  await db.repeatEntries.deleteAll();
+                  await db.diaries.deleteAll();
+                });
                 if (!pageContext.mounted) return;
                 Navigator.pop(pageContext);
               },

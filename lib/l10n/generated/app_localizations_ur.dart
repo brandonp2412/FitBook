@@ -739,7 +739,117 @@ class AppLocalizationsUr extends AppLocalizations {
   String get showFilters => 'فلٹرز دکھائیں';
 
   @override
+  String get offPhotos => 'تصاویر (اختیاری)';
+
+  @override
+  String get offPhotoFront => 'مصنوعات کا سامنے والا حصہ';
+
+  @override
+  String get offPhotoNutrition => 'غذائیت کا لیبل';
+
+  @override
+  String get offPhotoIngredients => 'اجزا کا لیبل';
+
+  @override
+  String get offPhotoPackaging => 'پیکنگ';
+
+  @override
+  String get offPhotosPartial =>
+      'مصنوعات محفوظ ہوگئی۔ کچھ تصاویر اپ لوڈ نہیں ہو سکیں۔';
+
+  @override
+  String get offRetryPhotos => 'تصاویر دوبارہ اپ لوڈ کریں';
+
+  @override
+  String get offSubmitFood => 'Open Food Facts کو بھیجیں';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'معلومات بھیجنے کے لیے Open Food Facts میں سائن ان کریں۔';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'درست مصنوعات کا بارکوڈ (EAN یا UPC) درج کریں۔';
+
+  @override
+  String get offSubmitNameRequired => 'مصنوعات کا نام درج کریں۔';
+
+  @override
+  String get offSubmitNutritionBasis => 'غذائیت فی 100 گرام / 100 ملی لیٹر';
+
+  @override
+  String get offSubmitInvalidValue => 'ایک درست غیر منفی عدد درج کریں۔';
+
+  @override
+  String get offSubmitBrand => 'برانڈ (اختیاری)';
+
+  @override
+  String get offSubmitQuantity => 'پیکٹ کی مقدار (اختیاری)';
+
+  @override
+  String get offSubmitIngredients => 'اجزا (اختیاری)';
+
+  @override
+  String get offSubmitConfirmed => 'Open Food Facts کو بھیج دیا گیا';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'موجودہ مصنوعات کی غذائیت کی بنیاد مختلف یا نامعلوم ہے۔ دیگر معلومات بھیجنے کے لیے غذائیت کے خانے خالی چھوڑیں یا Open Food Facts پر مکمل غذائی جدول میں ترمیم کریں۔';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts نے ارسال کی تصدیق نہیں کی۔ اپنا اکاؤنٹ اور کنکشن چیک کریں۔';
+
+  @override
+  String get offSubmitReview => 'عوامی تعاون کی تصدیق کریں';
+
+  @override
   String get repeatEntry => 'اندراج دہرائیں';
+
+  @override
+  String get repeatingEntries => 'دہرائے جانے والے اندراجات';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'دہرایا جانے والا اندراج · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'ہر $days';
+  }
+
+  @override
+  String get editRepeat => 'دہرائے جانے والے اندراج میں ترمیم کریں';
+
+  @override
+  String get repeatSaved => 'دہرایا جانے والا اندراج محفوظ ہوگیا';
+
+  @override
+  String get repeatStopped => 'تکرار روک دی گئی';
+
+  @override
+  String get noRepeatingEntries => 'کوئی دہرایا جانے والا اندراج نہیں';
+
+  @override
+  String get stopRepeating => 'تکرار روکیں';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'آئندہ تکرار روک دیں؟ ڈائری کے موجودہ اندراجات محفوظ رہیں گے۔';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'اگلا اندراج: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return '$date تک دہرایا جائے گا';
+  }
+
+  @override
+  String get repeatSaveFailed => 'دہرایا جانے والا اندراج محفوظ نہیں ہو سکا';
 
   @override
   String get timeOfDay => 'دن کا وقت';

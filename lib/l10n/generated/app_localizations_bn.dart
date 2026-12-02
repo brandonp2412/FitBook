@@ -739,7 +739,118 @@ class AppLocalizationsBn extends AppLocalizations {
   String get showFilters => 'ফিল্টার দেখান';
 
   @override
+  String get offPhotos => 'ছবি (ঐচ্ছিক)';
+
+  @override
+  String get offPhotoFront => 'পণ্যের সামনের অংশ';
+
+  @override
+  String get offPhotoNutrition => 'পুষ্টির লেবেল';
+
+  @override
+  String get offPhotoIngredients => 'উপাদানের লেবেল';
+
+  @override
+  String get offPhotoPackaging => 'প্যাকেজিং';
+
+  @override
+  String get offPhotosPartial =>
+      'পণ্য সংরক্ষিত হয়েছে। কিছু ছবি আপলোড করা যায়নি।';
+
+  @override
+  String get offRetryPhotos => 'ছবি আবার আপলোড করুন';
+
+  @override
+  String get offSubmitFood => 'Open Food Facts-এ পাঠান';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'তথ্য পাঠাতে Open Food Facts-এ সাইন ইন করুন।';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'একটি বৈধ পণ্যের বারকোড (EAN বা UPC) লিখুন।';
+
+  @override
+  String get offSubmitNameRequired => 'পণ্যের নাম লিখুন।';
+
+  @override
+  String get offSubmitNutritionBasis =>
+      'প্রতি ১০০ গ্রাম / ১০০ মিলিলিটারে পুষ্টি';
+
+  @override
+  String get offSubmitInvalidValue => 'একটি বৈধ অঋণাত্মক সংখ্যা লিখুন।';
+
+  @override
+  String get offSubmitBrand => 'ব্র্যান্ড (ঐচ্ছিক)';
+
+  @override
+  String get offSubmitQuantity => 'প্যাকেটের পরিমাণ (ঐচ্ছিক)';
+
+  @override
+  String get offSubmitIngredients => 'উপাদান (ঐচ্ছিক)';
+
+  @override
+  String get offSubmitConfirmed => 'Open Food Facts-এ পাঠানো হয়েছে';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'বিদ্যমান পণ্যের পুষ্টির হিসাবের ভিত্তি ভিন্ন বা অজানা। অন্য তথ্য পাঠাতে পুষ্টির ঘরগুলো খালি রাখুন অথবা Open Food Facts-এ সম্পূর্ণ পুষ্টির তালিকা সম্পাদনা করুন।';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts জমা দেওয়ার বিষয়টি নিশ্চিত করেনি। আপনার অ্যাকাউন্ট ও সংযোগ পরীক্ষা করুন।';
+
+  @override
+  String get offSubmitReview => 'সর্বজনীন অবদান নিশ্চিত করুন';
+
+  @override
   String get repeatEntry => 'এন্ট্রি পুনরাবৃত্তি করুন';
+
+  @override
+  String get repeatingEntries => 'পুনরাবৃত্ত এন্ট্রি';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'পুনরাবৃত্ত এন্ট্রি · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'প্রতি $days';
+  }
+
+  @override
+  String get editRepeat => 'পুনরাবৃত্ত এন্ট্রি সম্পাদনা করুন';
+
+  @override
+  String get repeatSaved => 'পুনরাবৃত্ত এন্ট্রি সংরক্ষিত হয়েছে';
+
+  @override
+  String get repeatStopped => 'পুনরাবৃত্তি বন্ধ হয়েছে';
+
+  @override
+  String get noRepeatingEntries => 'কোনো পুনরাবৃত্ত এন্ট্রি নেই';
+
+  @override
+  String get stopRepeating => 'পুনরাবৃত্তি বন্ধ করুন';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'ভবিষ্যতের পুনরাবৃত্তি বন্ধ করবেন? ডায়েরির বিদ্যমান এন্ট্রিগুলো রাখা হবে।';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'পরবর্তী এন্ট্রি: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return '$date পর্যন্ত পুনরাবৃত্তি';
+  }
+
+  @override
+  String get repeatSaveFailed => 'পুনরাবৃত্ত এন্ট্রি সংরক্ষণ করা যায়নি';
 
   @override
   String get timeOfDay => 'দিনের সময়';

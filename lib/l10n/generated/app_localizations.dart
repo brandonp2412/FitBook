@@ -1436,11 +1436,203 @@ abstract class AppLocalizations {
   /// **'Show filters'**
   String get showFilters;
 
+  /// No description provided for @offPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos (optional)'**
+  String get offPhotos;
+
+  /// No description provided for @offPhotoFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Product front'**
+  String get offPhotoFront;
+
+  /// No description provided for @offPhotoNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition label'**
+  String get offPhotoNutrition;
+
+  /// No description provided for @offPhotoIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients label'**
+  String get offPhotoIngredients;
+
+  /// No description provided for @offPhotoPackaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Packaging'**
+  String get offPhotoPackaging;
+
+  /// No description provided for @offPhotosPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Product saved. Some photos failed to upload.'**
+  String get offPhotosPartial;
+
+  /// No description provided for @offRetryPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry photos'**
+  String get offRetryPhotos;
+
+  /// No description provided for @offSubmitFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit to Open Food Facts'**
+  String get offSubmitFood;
+
+  /// No description provided for @offSubmitLoginRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to Open Food Facts to submit.'**
+  String get offSubmitLoginRequired;
+
+  /// No description provided for @offSubmitBarcodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid product barcode (EAN or UPC).'**
+  String get offSubmitBarcodeInvalid;
+
+  /// No description provided for @offSubmitNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the product name.'**
+  String get offSubmitNameRequired;
+
+  /// No description provided for @offSubmitNutritionBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition per 100 g / 100 ml'**
+  String get offSubmitNutritionBasis;
+
+  /// No description provided for @offSubmitInvalidValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid non-negative number.'**
+  String get offSubmitInvalidValue;
+
+  /// No description provided for @offSubmitBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand (optional)'**
+  String get offSubmitBrand;
+
+  /// No description provided for @offSubmitQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Package quantity (optional)'**
+  String get offSubmitQuantity;
+
+  /// No description provided for @offSubmitIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients (optional)'**
+  String get offSubmitIngredients;
+
+  /// No description provided for @offSubmitConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted to Open Food Facts'**
+  String get offSubmitConfirmed;
+
+  /// No description provided for @offSubmitBasisConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The existing product uses a different or unknown nutrition basis. Leave nutrition fields blank to submit other details, or edit the complete nutrition table on Open Food Facts.'**
+  String get offSubmitBasisConflict;
+
+  /// No description provided for @offSubmitFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Food Facts did not confirm submission. Check your account and connection.'**
+  String get offSubmitFailed;
+
+  /// No description provided for @offSubmitReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm public contribution'**
+  String get offSubmitReview;
+
   /// No description provided for @repeatEntry.
   ///
   /// In en, this message translates to:
   /// **'Repeat entry'**
   String get repeatEntry;
+
+  /// No description provided for @repeatingEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating entries'**
+  String get repeatingEntries;
+
+  /// No description provided for @repeatingEntryFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating entry · {frequency}'**
+  String repeatingEntryFrequency(String frequency);
+
+  /// No description provided for @repeatOnDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {days}'**
+  String repeatOnDays(String days);
+
+  /// No description provided for @editRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit repeating entry'**
+  String get editRepeat;
+
+  /// No description provided for @repeatSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating entry saved'**
+  String get repeatSaved;
+
+  /// No description provided for @repeatStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating entry stopped'**
+  String get repeatStopped;
+
+  /// No description provided for @noRepeatingEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'No repeating entries'**
+  String get noRepeatingEntries;
+
+  /// No description provided for @stopRepeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop repeating'**
+  String get stopRepeating;
+
+  /// No description provided for @stopRepeatingConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop future repeats? Existing diary entries will be kept.'**
+  String get stopRepeatingConfirm;
+
+  /// No description provided for @repeatNextDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Next entry: {date}'**
+  String repeatNextDate(String date);
+
+  /// No description provided for @repeatEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats until {date}'**
+  String repeatEndDate(String date);
+
+  /// No description provided for @repeatSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save repeating entry'**
+  String get repeatSaveFailed;
 
   /// No description provided for @timeOfDay.
   ///

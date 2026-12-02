@@ -730,7 +730,118 @@ class AppLocalizationsTh extends AppLocalizations {
   String get showFilters => 'แสดงตัวกรอง';
 
   @override
+  String get offPhotos => 'รูปภาพ (ไม่บังคับ)';
+
+  @override
+  String get offPhotoFront => 'ด้านหน้าผลิตภัณฑ์';
+
+  @override
+  String get offPhotoNutrition => 'ฉลากโภชนาการ';
+
+  @override
+  String get offPhotoIngredients => 'ฉลากส่วนประกอบ';
+
+  @override
+  String get offPhotoPackaging => 'บรรจุภัณฑ์';
+
+  @override
+  String get offPhotosPartial =>
+      'บันทึกผลิตภัณฑ์แล้ว อัปโหลดรูปภาพบางรูปไม่สำเร็จ';
+
+  @override
+  String get offRetryPhotos => 'ลองอัปโหลดรูปภาพอีกครั้ง';
+
+  @override
+  String get offSubmitFood => 'ส่งไปยัง Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'เข้าสู่ระบบ Open Food Facts เพื่อส่งข้อมูล';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'ป้อนบาร์โค้ดผลิตภัณฑ์ที่ถูกต้อง (EAN หรือ UPC)';
+
+  @override
+  String get offSubmitNameRequired => 'ป้อนชื่อผลิตภัณฑ์';
+
+  @override
+  String get offSubmitNutritionBasis =>
+      'คุณค่าทางโภชนาการต่อ 100 กรัม / 100 มล.';
+
+  @override
+  String get offSubmitInvalidValue => 'ป้อนตัวเลขที่ถูกต้องและไม่ติดลบ';
+
+  @override
+  String get offSubmitBrand => 'ยี่ห้อ (ไม่บังคับ)';
+
+  @override
+  String get offSubmitQuantity => 'ปริมาณในบรรจุภัณฑ์ (ไม่บังคับ)';
+
+  @override
+  String get offSubmitIngredients => 'ส่วนประกอบ (ไม่บังคับ)';
+
+  @override
+  String get offSubmitConfirmed => 'ส่งไปยัง Open Food Facts แล้ว';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'ผลิตภัณฑ์เดิมใช้เกณฑ์โภชนาการที่แตกต่างกันหรือไม่ทราบเกณฑ์ เว้นช่องโภชนาการไว้เพื่อส่งข้อมูลอื่น หรือแก้ไขตารางโภชนาการทั้งหมดบน Open Food Facts';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts ไม่ได้ยืนยันการส่ง ตรวจสอบบัญชีและการเชื่อมต่อ';
+
+  @override
+  String get offSubmitReview => 'ยืนยันการส่งข้อมูลสาธารณะ';
+
+  @override
   String get repeatEntry => 'ทำรายการซ้ำ';
+
+  @override
+  String get repeatingEntries => 'รายการที่ทำซ้ำ';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'รายการที่ทำซ้ำ · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'ทุก $days';
+  }
+
+  @override
+  String get editRepeat => 'แก้ไขรายการที่ทำซ้ำ';
+
+  @override
+  String get repeatSaved => 'บันทึกรายการที่ทำซ้ำแล้ว';
+
+  @override
+  String get repeatStopped => 'หยุดทำซ้ำแล้ว';
+
+  @override
+  String get noRepeatingEntries => 'ไม่มีรายการที่ทำซ้ำ';
+
+  @override
+  String get stopRepeating => 'หยุดทำซ้ำ';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'หยุดการทำซ้ำในอนาคตหรือไม่ รายการในไดอารีที่มีอยู่จะยังคงอยู่';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'รายการถัดไป: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'ทำซ้ำจนถึง $date';
+  }
+
+  @override
+  String get repeatSaveFailed => 'ไม่สามารถบันทึกรายการที่ทำซ้ำได้';
 
   @override
   String get timeOfDay => 'เวลาของวัน';

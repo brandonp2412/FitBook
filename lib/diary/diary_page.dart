@@ -5,6 +5,7 @@ import 'package:fit_book/diary/diary_filters.dart';
 import 'package:fit_book/diary/diary_list.dart';
 import 'package:fit_book/diary/nutrition_details_page.dart';
 import 'package:fit_book/diary/diary_state.dart';
+import 'package:fit_book/diary/repeat_entries_page.dart';
 import 'package:fit_book/diary/diary_stats_utils.dart';
 import 'package:fit_book/diary/edit_diaries_page.dart';
 import 'package:fit_book/diary/edit_diary_page.dart';
@@ -325,6 +326,11 @@ class DiaryPageState extends State<DiaryPage> {
                 right: 0,
                 child: AppSearch(
                   ctrl: searchController,
+                  onRepeats: () => navigatorKey.currentState!.push(
+                    MaterialPageRoute(
+                      builder: (_) => const RepeatEntriesPage(),
+                    ),
+                  ),
                   filter: const DiaryFilters(),
                   onChange: (value) {
                     entriesState.search = value;

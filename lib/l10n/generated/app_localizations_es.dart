@@ -739,7 +739,118 @@ class AppLocalizationsEs extends AppLocalizations {
   String get showFilters => 'Mostrar filtros';
 
   @override
+  String get offPhotos => 'Fotos (opcional)';
+
+  @override
+  String get offPhotoFront => 'Parte frontal del producto';
+
+  @override
+  String get offPhotoNutrition => 'Etiqueta nutricional';
+
+  @override
+  String get offPhotoIngredients => 'Etiqueta de ingredientes';
+
+  @override
+  String get offPhotoPackaging => 'Envase';
+
+  @override
+  String get offPhotosPartial =>
+      'Producto guardado. No se pudieron subir algunas fotos.';
+
+  @override
+  String get offRetryPhotos => 'Reintentar subida de fotos';
+
+  @override
+  String get offSubmitFood => 'Enviar a Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'Inicia sesión en Open Food Facts para enviar datos.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Introduce un código de barras de producto válido (EAN o UPC).';
+
+  @override
+  String get offSubmitNameRequired => 'Introduce el nombre del producto.';
+
+  @override
+  String get offSubmitNutritionBasis =>
+      'Valores nutricionales por 100 g / 100 ml';
+
+  @override
+  String get offSubmitInvalidValue => 'Introduce un número válido no negativo.';
+
+  @override
+  String get offSubmitBrand => 'Marca (opcional)';
+
+  @override
+  String get offSubmitQuantity => 'Cantidad del envase (opcional)';
+
+  @override
+  String get offSubmitIngredients => 'Ingredientes (opcional)';
+
+  @override
+  String get offSubmitConfirmed => 'Enviado a Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'El producto existente utiliza una base nutricional diferente o desconocida. Deja vacíos los campos nutricionales para enviar otros datos, o edita la tabla nutricional completa en Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts no confirmó el envío. Comprueba tu cuenta y conexión.';
+
+  @override
+  String get offSubmitReview => 'Confirmar contribución pública';
+
+  @override
   String get repeatEntry => 'Repetir entrada';
+
+  @override
+  String get repeatingEntries => 'Entradas recurrentes';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Entrada recurrente · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Cada $days';
+  }
+
+  @override
+  String get editRepeat => 'Editar entrada recurrente';
+
+  @override
+  String get repeatSaved => 'Entrada recurrente guardada';
+
+  @override
+  String get repeatStopped => 'Repetición detenida';
+
+  @override
+  String get noRepeatingEntries => 'No hay entradas recurrentes';
+
+  @override
+  String get stopRepeating => 'Detener repetición';
+
+  @override
+  String get stopRepeatingConfirm =>
+      '¿Detener futuras repeticiones? Se conservarán las entradas existentes del diario.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Próxima entrada: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Se repite hasta $date';
+  }
+
+  @override
+  String get repeatSaveFailed => 'No se pudo guardar la entrada recurrente';
 
   @override
   String get timeOfDay => 'Hora del día';

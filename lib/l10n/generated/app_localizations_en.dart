@@ -738,7 +738,115 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showFilters => 'Show filters';
 
   @override
+  String get offPhotos => 'Photos (optional)';
+
+  @override
+  String get offPhotoFront => 'Product front';
+
+  @override
+  String get offPhotoNutrition => 'Nutrition label';
+
+  @override
+  String get offPhotoIngredients => 'Ingredients label';
+
+  @override
+  String get offPhotoPackaging => 'Packaging';
+
+  @override
+  String get offPhotosPartial => 'Product saved. Some photos failed to upload.';
+
+  @override
+  String get offRetryPhotos => 'Retry photos';
+
+  @override
+  String get offSubmitFood => 'Submit to Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired => 'Sign in to Open Food Facts to submit.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Enter a valid product barcode (EAN or UPC).';
+
+  @override
+  String get offSubmitNameRequired => 'Enter the product name.';
+
+  @override
+  String get offSubmitNutritionBasis => 'Nutrition per 100 g / 100 ml';
+
+  @override
+  String get offSubmitInvalidValue => 'Enter a valid non-negative number.';
+
+  @override
+  String get offSubmitBrand => 'Brand (optional)';
+
+  @override
+  String get offSubmitQuantity => 'Package quantity (optional)';
+
+  @override
+  String get offSubmitIngredients => 'Ingredients (optional)';
+
+  @override
+  String get offSubmitConfirmed => 'Submitted to Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'The existing product uses a different or unknown nutrition basis. Leave nutrition fields blank to submit other details, or edit the complete nutrition table on Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts did not confirm submission. Check your account and connection.';
+
+  @override
+  String get offSubmitReview => 'Confirm public contribution';
+
+  @override
   String get repeatEntry => 'Repeat entry';
+
+  @override
+  String get repeatingEntries => 'Repeating entries';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Repeating entry · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Every $days';
+  }
+
+  @override
+  String get editRepeat => 'Edit repeating entry';
+
+  @override
+  String get repeatSaved => 'Repeating entry saved';
+
+  @override
+  String get repeatStopped => 'Repeating entry stopped';
+
+  @override
+  String get noRepeatingEntries => 'No repeating entries';
+
+  @override
+  String get stopRepeating => 'Stop repeating';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'Stop future repeats? Existing diary entries will be kept.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Next entry: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Repeats until $date';
+  }
+
+  @override
+  String get repeatSaveFailed => 'Could not save repeating entry';
 
   @override
   String get timeOfDay => 'Time of day';

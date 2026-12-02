@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:csv/csv.dart';
 import 'package:drift/drift.dart';
 import 'package:file_picker/file_picker.dart';
@@ -5,6 +7,7 @@ import 'package:fit_book/constants.dart';
 import 'package:fit_book/main.dart';
 import 'package:fit_book/logging.dart';
 import 'package:fit_book/l10n/l10n.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -68,7 +71,7 @@ class _ExportDataState extends State<ExportData> {
                         }
                         final codec = Csv(lineDelimiter: '\n');
                         final csv = codec.encode(csvData);
-                        final bytes = Uint8List.fromList(csv.codeUnits);
+                        final bytes = Uint8List.fromList(utf8.encode(csv));
                         await FilePicker.saveFile(
                           fileName: 'diary.csv',
                           bytes: bytes,
@@ -228,7 +231,7 @@ class _ExportDataState extends State<ExportData> {
 
                         final codec = Csv(lineDelimiter: '\n');
                         final csv = codec.encode(csvData);
-                        final bytes = Uint8List.fromList(csv.codeUnits);
+                        final bytes = Uint8List.fromList(utf8.encode(csv));
                         await FilePicker.saveFile(
                           fileName: 'foods.csv',
                           bytes: bytes,
@@ -242,35 +245,36 @@ class _ExportDataState extends State<ExportData> {
                       }
                     },
                   ),
-                  ListTile(
-                    leading: const Icon(Icons.storage),
-                    title: Text(context.l10n.backup),
-                    onTap: () async {
-                      Navigator.pop(context);
-                      setState(() => exporting = true);
-                      final tempDirectory = await getTemporaryDirectory();
-                      final workingDirectory = await tempDirectory.createTemp(
-                        'fitbook-export-',
-                      );
-                      try {
-                        final dbFolder =
-                            await getApplicationDocumentsDirectory();
-                        final archive = await createBackupArchive(
-                          databasePath:
-                              p.join(dbFolder.path, backupDatabaseName),
-                          workingDirectory: workingDirectory,
+                  if (!kIsWeb)
+                    ListTile(
+                      leading: const Icon(Icons.storage),
+                      title: Text(context.l10n.backup),
+                      onTap: () async {
+                        Navigator.pop(context);
+                        setState(() => exporting = true);
+                        final tempDirectory = await getTemporaryDirectory();
+                        final workingDirectory = await tempDirectory.createTemp(
+                          'fitbook-export-',
                         );
-                        await FilePicker.saveFile(
-                          fileName: 'fitbook-backup.zip',
-                          bytes: await archive.readAsBytes(),
-                        );
-                        talker.info('Exported FitBook database backup');
-                      } finally {
-                        await workingDirectory.delete(recursive: true);
-                        if (mounted) setState(() => exporting = false);
-                      }
-                    },
-                  ),
+                        try {
+                          final dbFolder =
+                              await getApplicationDocumentsDirectory();
+                          final archive = await createBackupArchive(
+                            databasePath:
+                                p.join(dbFolder.path, backupDatabaseName),
+                            workingDirectory: workingDirectory,
+                          );
+                          await FilePicker.saveFile(
+                            fileName: 'fitbook-backup.zip',
+                            bytes: await archive.readAsBytes(),
+                          );
+                          talker.info('Exported FitBook database backup');
+                        } finally {
+                          await workingDirectory.delete(recursive: true);
+                          if (mounted) setState(() => exporting = false);
+                        }
+                      },
+                    ),
                 ],
               ),
             );

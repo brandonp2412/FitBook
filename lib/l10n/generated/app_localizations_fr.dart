@@ -741,7 +741,119 @@ class AppLocalizationsFr extends AppLocalizations {
   String get showFilters => 'Afficher les filtres';
 
   @override
+  String get offPhotos => 'Photos (facultatif)';
+
+  @override
+  String get offPhotoFront => 'Face avant du produit';
+
+  @override
+  String get offPhotoNutrition => 'Étiquette nutritionnelle';
+
+  @override
+  String get offPhotoIngredients => 'Liste des ingrédients';
+
+  @override
+  String get offPhotoPackaging => 'Emballage';
+
+  @override
+  String get offPhotosPartial =>
+      'Produit enregistré. Certaines photos n’ont pas pu être envoyées.';
+
+  @override
+  String get offRetryPhotos => 'Réessayer l’envoi des photos';
+
+  @override
+  String get offSubmitFood => 'Envoyer à Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'Connectez-vous à Open Food Facts pour envoyer des données.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Saisissez un code-barres de produit valide (EAN ou UPC).';
+
+  @override
+  String get offSubmitNameRequired => 'Saisissez le nom du produit.';
+
+  @override
+  String get offSubmitNutritionBasis =>
+      'Valeurs nutritionnelles pour 100 g / 100 ml';
+
+  @override
+  String get offSubmitInvalidValue =>
+      'Saisissez un nombre positif ou nul valide.';
+
+  @override
+  String get offSubmitBrand => 'Marque (facultatif)';
+
+  @override
+  String get offSubmitQuantity => 'Quantité de l’emballage (facultatif)';
+
+  @override
+  String get offSubmitIngredients => 'Ingrédients (facultatif)';
+
+  @override
+  String get offSubmitConfirmed => 'Envoyé à Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'Le produit existant utilise une base nutritionnelle différente ou inconnue. Laissez les champs nutritionnels vides pour envoyer les autres données, ou modifiez le tableau nutritionnel complet sur Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts n’a pas confirmé l’envoi. Vérifiez votre compte et votre connexion.';
+
+  @override
+  String get offSubmitReview => 'Confirmer la contribution publique';
+
+  @override
   String get repeatEntry => 'Répéter l’entrée';
+
+  @override
+  String get repeatingEntries => 'Entrées récurrentes';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Entrée récurrente · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Tous les $days';
+  }
+
+  @override
+  String get editRepeat => 'Modifier l’entrée récurrente';
+
+  @override
+  String get repeatSaved => 'Entrée récurrente enregistrée';
+
+  @override
+  String get repeatStopped => 'Répétition arrêtée';
+
+  @override
+  String get noRepeatingEntries => 'Aucune entrée récurrente';
+
+  @override
+  String get stopRepeating => 'Arrêter la répétition';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'Arrêter les répétitions futures ? Les entrées existantes du journal seront conservées.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Prochaine entrée : $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Se répète jusqu’au $date';
+  }
+
+  @override
+  String get repeatSaveFailed => 'Impossible d’enregistrer l’entrée récurrente';
 
   @override
   String get timeOfDay => 'Heure de la journée';

@@ -742,7 +742,119 @@ class AppLocalizationsDe extends AppLocalizations {
   String get showFilters => 'Filter anzeigen';
 
   @override
+  String get offPhotos => 'Fotos (optional)';
+
+  @override
+  String get offPhotoFront => 'Produktvorderseite';
+
+  @override
+  String get offPhotoNutrition => 'Nährwerttabelle';
+
+  @override
+  String get offPhotoIngredients => 'Zutatenliste';
+
+  @override
+  String get offPhotoPackaging => 'Verpackung';
+
+  @override
+  String get offPhotosPartial =>
+      'Produkt gespeichert. Einige Fotos konnten nicht hochgeladen werden.';
+
+  @override
+  String get offRetryPhotos => 'Fotos erneut hochladen';
+
+  @override
+  String get offSubmitFood => 'An Open Food Facts senden';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'Melde dich bei Open Food Facts an, um Daten zu senden.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Gib einen gültigen Produktbarcode (EAN oder UPC) ein.';
+
+  @override
+  String get offSubmitNameRequired => 'Gib den Produktnamen ein.';
+
+  @override
+  String get offSubmitNutritionBasis => 'Nährwerte pro 100 g / 100 ml';
+
+  @override
+  String get offSubmitInvalidValue =>
+      'Gib eine gültige nichtnegative Zahl ein.';
+
+  @override
+  String get offSubmitBrand => 'Marke (optional)';
+
+  @override
+  String get offSubmitQuantity => 'Packungsmenge (optional)';
+
+  @override
+  String get offSubmitIngredients => 'Zutaten (optional)';
+
+  @override
+  String get offSubmitConfirmed => 'An Open Food Facts gesendet';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'Das vorhandene Produkt verwendet eine andere oder unbekannte Nährwertbasis. Lass die Nährwertfelder leer, um andere Angaben zu senden, oder bearbeite die vollständige Nährwerttabelle auf Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts hat das Senden nicht bestätigt. Prüfe dein Konto und deine Verbindung.';
+
+  @override
+  String get offSubmitReview => 'Öffentlichen Beitrag bestätigen';
+
+  @override
   String get repeatEntry => 'Eintrag wiederholen';
+
+  @override
+  String get repeatingEntries => 'Wiederkehrende Einträge';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Wiederkehrender Eintrag · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Jeden $days';
+  }
+
+  @override
+  String get editRepeat => 'Wiederkehrenden Eintrag bearbeiten';
+
+  @override
+  String get repeatSaved => 'Wiederkehrender Eintrag gespeichert';
+
+  @override
+  String get repeatStopped => 'Wiederholung beendet';
+
+  @override
+  String get noRepeatingEntries => 'Keine wiederkehrenden Einträge';
+
+  @override
+  String get stopRepeating => 'Wiederholung beenden';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'Künftige Wiederholungen beenden? Bestehende Tagebucheinträge bleiben erhalten.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Nächster Eintrag: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Wiederholt sich bis $date';
+  }
+
+  @override
+  String get repeatSaveFailed =>
+      'Wiederkehrender Eintrag konnte nicht gespeichert werden';
 
   @override
   String get timeOfDay => 'Uhrzeit';

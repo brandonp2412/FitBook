@@ -739,7 +739,118 @@ class AppLocalizationsNl extends AppLocalizations {
   String get showFilters => 'Filters tonen';
 
   @override
+  String get offPhotos => 'Foto\'s (optioneel)';
+
+  @override
+  String get offPhotoFront => 'Voorkant van het product';
+
+  @override
+  String get offPhotoNutrition => 'Voedingswaardelabel';
+
+  @override
+  String get offPhotoIngredients => 'Ingrediëntenlabel';
+
+  @override
+  String get offPhotoPackaging => 'Verpakking';
+
+  @override
+  String get offPhotosPartial =>
+      'Product opgeslagen. Sommige foto\'s konden niet worden geüpload.';
+
+  @override
+  String get offRetryPhotos => 'Foto\'s opnieuw uploaden';
+
+  @override
+  String get offSubmitFood => 'Versturen naar Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'Meld je aan bij Open Food Facts om gegevens te versturen.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Voer een geldige productbarcode in (EAN of UPC).';
+
+  @override
+  String get offSubmitNameRequired => 'Voer de productnaam in.';
+
+  @override
+  String get offSubmitNutritionBasis => 'Voedingswaarden per 100 g / 100 ml';
+
+  @override
+  String get offSubmitInvalidValue => 'Voer een geldig niet-negatief getal in.';
+
+  @override
+  String get offSubmitBrand => 'Merk (optioneel)';
+
+  @override
+  String get offSubmitQuantity => 'Hoeveelheid in verpakking (optioneel)';
+
+  @override
+  String get offSubmitIngredients => 'Ingrediënten (optioneel)';
+
+  @override
+  String get offSubmitConfirmed => 'Verstuurd naar Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'Het bestaande product gebruikt een andere of onbekende voedingswaardebasis. Laat de voedingswaardevelden leeg om andere gegevens te versturen, of bewerk de volledige voedingstabel op Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts heeft de inzending niet bevestigd. Controleer je account en verbinding.';
+
+  @override
+  String get offSubmitReview => 'Openbare bijdrage bevestigen';
+
+  @override
   String get repeatEntry => 'Invoer herhalen';
+
+  @override
+  String get repeatingEntries => 'Terugkerende vermeldingen';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Terugkerende vermelding · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Elke $days';
+  }
+
+  @override
+  String get editRepeat => 'Terugkerende vermelding bewerken';
+
+  @override
+  String get repeatSaved => 'Terugkerende vermelding opgeslagen';
+
+  @override
+  String get repeatStopped => 'Herhaling gestopt';
+
+  @override
+  String get noRepeatingEntries => 'Geen terugkerende vermeldingen';
+
+  @override
+  String get stopRepeating => 'Herhaling stoppen';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'Toekomstige herhalingen stoppen? Bestaande dagboekvermeldingen blijven behouden.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Volgende vermelding: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Herhaalt tot $date';
+  }
+
+  @override
+  String get repeatSaveFailed =>
+      'Terugkerende vermelding kon niet worden opgeslagen';
 
   @override
   String get timeOfDay => 'Tijdstip';

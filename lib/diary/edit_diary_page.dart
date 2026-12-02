@@ -1,3 +1,5 @@
+import 'package:openfoodfacts/openfoodfacts.dart' show Nutrient;
+import 'package:fit_book/food/off_submission_page.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:drift/drift.dart' hide Table;
 import 'package:fit_book/image_capture.dart';
@@ -6,6 +8,7 @@ import 'package:fit_book/bottom_nav.dart';
 import 'package:fit_book/constants.dart';
 import 'package:fit_book/main.dart';
 import 'package:fit_book/diary/repeat_entry_page.dart';
+import 'package:fit_book/diary/repeat_entries.dart';
 import 'package:fit_book/logging.dart';
 import 'package:fit_book/l10n/l10n.dart';
 import 'package:fit_book/scan_barcode.dart';
@@ -99,6 +102,8 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
   final barcode = TextEditingController();
   final scrollCtrl = ScrollController();
   bool _transitionListenerAdded = false;
+  late final Stream<RepeatEntry?>? _repeatStream =
+      widget.id == null ? null : watchEntryRepeat(db, widget.id!);
 
   late var settings = context.read<SettingsState>().value;
   late var unit = settings.entryUnit;
@@ -394,22 +399,27 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
     selectAll(quantity);
   }
 
-  Future<void> _openRepeatConfiguration() async {
+  Future<void> _openRepeatConfiguration(RepeatEntry? rule) async {
     if (_selectedMealId == null && selectedFood == null) return;
-    final count = await Navigator.of(context).push<int>(
+    ScaffoldMessenger.of(context).clearSnackBars();
+    final scheduled = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
         builder: (context) => RepeatEntryPage(
-          foodId: selectedFood?.id,
-          mealId: _selectedMealId,
-          quantity: formatter.tryParse(quantity.text)?.toDouble() ?? 1.0,
-          unit: unit,
+          foodId: rule?.food ?? selectedFood?.id,
+          mealId: rule?.meal ?? _selectedMealId,
+          quantity: rule?.quantity ??
+              formatter.tryParse(quantity.text)?.toDouble() ??
+              1.0,
+          unit: rule?.unit ?? unit,
+          entryName: nameController.text,
+          sourceDiaryId: widget.id,
+          rule: rule,
           initialDate: created ?? DateTime.now(),
         ),
       ),
     );
-    if (count != null && mounted) {
-      talker.info('Scheduled $count repeated diary entries');
-      Navigator.pop(context);
+    if (scheduled == true && mounted) {
+      talker.info('Scheduled recurring diary entry');
     }
   }
 
@@ -937,12 +947,6 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
         actions: [
           if (widget.id != null)
             IconButton(
-              icon: const Icon(Icons.repeat),
-              tooltip: l10n.repeatEntry,
-              onPressed: _openRepeatConfiguration,
-            ),
-          if (widget.id != null)
-            IconButton(
               icon: const Icon(Icons.delete),
               onPressed: () async {
                 await showDialog(
@@ -1076,7 +1080,7 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
             if (showList) ...[
               Align(
                 alignment: Alignment.centerLeft,
-                child: FilledButton.tonalIcon(
+                child: TextButton.icon(
                   onPressed: _startCreatingFood,
                   icon: const Icon(Icons.add),
                   label: Text(l10n.addFood),
@@ -1460,6 +1464,67 @@ class _EditDiaryPageState extends State<EditDiaryPage> {
                   ],
                 ),
               ],
+            ],
+            if (!showList &&
+                _selectedMealId == null &&
+                (_creatingFood || selectedFood != null))
+              Center(
+                child: TextButton.icon(
+                  icon: const Icon(Icons.cloud_upload_outlined),
+                  label: Text(l10n.offSubmitFood),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => OffSubmissionPage(
+                        frontImage: imageFile,
+                        name: nameController.text,
+                        barcode: barcode.text,
+                        servingSize: _foodServingSize,
+                        servingUnit: _foodServingUnit,
+                        nutrients: {
+                          Nutrient.energyKCal:
+                              formatter.tryParse(calories.text)?.toDouble(),
+                          Nutrient.proteins:
+                              formatter.tryParse(protein.text)?.toDouble(),
+                          Nutrient.fat:
+                              formatter.tryParse(fat.text)?.toDouble(),
+                          Nutrient.carbohydrates:
+                              formatter.tryParse(carb.text)?.toDouble(),
+                          Nutrient.fiber:
+                              formatter.tryParse(fiber.text)?.toDouble(),
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            if (widget.id != null &&
+                !showList &&
+                (selectedFood != null || _selectedMealId != null)) ...[
+              const SizedBox(height: 16),
+              Align(
+                alignment: Alignment.center,
+                child: StreamBuilder<RepeatEntry?>(
+                  stream: _repeatStream,
+                  builder: (context, snapshot) {
+                    final rule = snapshot.data;
+                    return TextButton.icon(
+                      icon: const Icon(Icons.repeat),
+                      label: Text(
+                        rule == null
+                            ? l10n.repeatEntry
+                            : l10n.repeatingEntryFrequency(
+                                repeatFrequency(l10n, rule.weekdayMask),
+                              ),
+                      ),
+                      onPressed: (snapshot.hasError ||
+                              snapshot.connectionState ==
+                                  ConnectionState.waiting)
+                          ? null
+                          : () => _openRepeatConfiguration(rule),
+                    );
+                  },
+                ),
+              ),
             ],
             if (!desktop)
               SizedBox(height: navigationBottomClearance(context) + 64),

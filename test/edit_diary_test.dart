@@ -2,6 +2,8 @@ import 'package:drift/drift.dart' hide isNull;
 import 'package:fit_book/database/database.dart';
 import 'package:fit_book/diary/diary_state.dart';
 import 'package:fit_book/diary/edit_diary_page.dart';
+import 'package:fit_book/diary/repeat_entries.dart';
+import 'package:fit_book/diary/repeat_entries_page.dart';
 import 'package:fit_book/l10n/l10n.dart';
 import 'package:fit_book/main.dart';
 import 'package:fit_book/settings/settings_state.dart';
@@ -32,6 +34,22 @@ Finder _fieldStarting(String label) => find.byWidgetPredicate(
     );
 
 void main() async {
+  testWidgets('Add food uses a text button and opens food creation',
+      (tester) async {
+    await mockTests();
+    final settings = SettingsState(await db.settings.select().getSingle());
+    await tester.pumpWidget(_wrap(const EditDiaryPage(), settings));
+    await tester.pumpAndSettle();
+    final button = find.widgetWithText(TextButton, 'Add food');
+    expect(button, findsOneWidget);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.text('Add food to diary'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await db.close();
+  });
+
   for (final isMeal in [false, true]) {
     testWidgets(
         'Existing ${isMeal ? 'meal' : 'food'} image reserves space on first frame',
@@ -552,19 +570,132 @@ void main() async {
 
     await tester.pumpWidget(_wrap(EditDiaryPage(id: entryId), settingsState));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Repeat entry'));
+    final repeat = find.widgetWithText(TextButton, 'Repeat entry');
+    expect(repeat, findsOneWidget);
+    expect(
+      find.descendant(of: find.byType(AppBar), matching: repeat),
+      findsNothing,
+    );
+    expect(
+      tester.getTopLeft(repeat).dy,
+      greaterThan(tester.getBottomLeft(find.text('Fiber')).dy),
+    );
+    await tester.tap(find.text('Repeat entry'));
     await tester.pumpAndSettle();
     expect(find.text('Repeat entry'), findsOneWidget);
     await tester.tap(find.text('Schedule'));
     await tester.pumpAndSettle();
 
+    expect(await db.diaries.select().get(), hasLength(1));
+    final rule = await db.repeatEntries.select().getSingle();
+    expect(rule.meal, mealId);
+    expect(find.text('Repeating entry saved'), findsOneWidget);
+    expect(find.text('Repeating entry · Every day'), findsOneWidget);
+    await tester.tap(find.text('Repeating entry · Every day'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit repeating entry'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FloatingActionButton, 'Save'));
+    await tester.pumpAndSettle();
+    expect((await db.repeatEntries.select().getSingle()).id, rule.id);
+    final now = DateTime.now();
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    await materializeRepeatEntries(db, now: tomorrow);
+    await materializeRepeatEntries(db, now: tomorrow);
     final entries = await db.diaries.select().get();
-    expect(entries.length, greaterThan(2));
+    expect(entries, hasLength(2));
     final repeated = entries.firstWhere((entry) => entry.id != entryId);
+    expect(repeatDayKey(repeated.created.toLocal()), repeatDayKey(tomorrow));
     expect(repeated.meal, mealId);
     expect(repeated.quantity, 2);
     expect(repeated.unit, 'serving');
-
+    expect(repeated.repeatId, rule.id);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Repeating entry · Every day'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    for (final day in ['Tue', 'Thu', 'Fri', 'Sat', 'Sun']) {
+      await tester.tap(find.widgetWithText(FilterChip, day));
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.widgetWithText(FloatingActionButton, 'Save'));
+    await tester.pumpAndSettle();
+    expect((await db.repeatEntries.select().getSingle()).id, rule.id);
+    expect(find.text('Repeating entry · Every Mon, Wed'), findsOneWidget);
+    final manualId = await db.diaries.insertOne(
+      DiariesCompanion.insert(
+        meal: Value(mealId),
+        created: DateTime(2020, 1, 2),
+        quantity: 2,
+        unit: 'serving',
+      ),
+    );
+    await tester.pumpWidget(
+      _wrap(
+        EditDiaryPage(key: ValueKey(manualId), id: manualId),
+        settingsState,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Repeat entry'), findsOneWidget);
+    await tester.pumpWidget(_wrap(const RepeatEntriesPage(), settingsState));
+    await tester.pumpAndSettle();
+    expect(find.text('Repeating entries'), findsOneWidget);
+    expect(find.text('Lunch'), findsOneWidget);
+    await tester.tap(find.text('Lunch'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit repeating entry'), findsOneWidget);
+    await tester.tap(find.text('Stop repeating'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Stop repeating').last);
+    await tester.pumpAndSettle();
+    expect(await db.repeatEntries.select().get(), isEmpty);
+    expect(await db.diaries.select().get(), hasLength(3));
+    expect(find.text('No repeating entries'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
     await db.close();
+  });
+  test(
+      'Food repeats catch up on selected weekdays without recreating deleted entries',
+      () async {
+    await mockTests();
+    addTearDown(db.close);
+    final foodId =
+        await db.foods.insertOne(FoodsCompanion.insert(name: 'Repeat food'));
+    final start = DateTime(2026, 11, 30); // Monday
+    await db.repeatEntries.insertOne(
+      RepeatEntriesCompanion.insert(
+        food: Value(foodId),
+        quantity: 100,
+        unit: 'grams',
+        weekdayMask: 1 | 4, // Monday and Wednesday
+        hour: 8,
+        minute: 30,
+        nextDay: repeatDayKey(start),
+        endDay: repeatDayKey(DateTime(2026, 12, 5)),
+      ),
+    );
+    await materializeRepeatEntries(db, now: DateTime(2026, 11, 29));
+    expect(await db.diaries.select().get(), isEmpty);
+    await materializeRepeatEntries(db, now: DateTime(2026, 12, 2));
+    final entries = await db.diaries.select().get();
+    expect(
+      entries.map((entry) => repeatDayKey(entry.created.toLocal())),
+      unorderedEquals([20261130, 20261202]),
+    );
+    expect(
+      entries.every(
+        (entry) =>
+            entry.food == foodId &&
+            entry.quantity == 100 &&
+            entry.unit == 'grams',
+      ),
+      isTrue,
+    );
+    await db.diaries.deleteWhere((row) => row.id.equals(entries.first.id));
+    await materializeRepeatEntries(db, now: DateTime(2026, 12, 6));
+    expect(await db.diaries.select().get(), hasLength(1));
+    expect(await db.repeatEntries.select().get(), isEmpty);
   });
 }

@@ -17,6 +17,8 @@ void main() {
     final id = await original.foods.insertOne(
       FoodsCompanion.insert(name: 'Saved food'),
     );
+    await original.customStatement('ALTER TABLE diaries DROP COLUMN repeat_id');
+    await original.customStatement('DROP TABLE repeat_entries');
     await original.customStatement('DROP TABLE barcode_cache');
     await original.customStatement('PRAGMA user_version = 58');
     await original.close();

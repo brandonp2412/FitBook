@@ -753,7 +753,117 @@ class AppLocalizationsPl extends AppLocalizations {
   String get showFilters => 'Pokaż filtry';
 
   @override
+  String get offPhotos => 'Zdjęcia (opcjonalne)';
+
+  @override
+  String get offPhotoFront => 'Przód produktu';
+
+  @override
+  String get offPhotoNutrition => 'Etykieta wartości odżywczych';
+
+  @override
+  String get offPhotoIngredients => 'Etykieta składników';
+
+  @override
+  String get offPhotoPackaging => 'Opakowanie';
+
+  @override
+  String get offPhotosPartial =>
+      'Produkt zapisany. Nie udało się przesłać niektórych zdjęć.';
+
+  @override
+  String get offRetryPhotos => 'Ponów przesyłanie zdjęć';
+
+  @override
+  String get offSubmitFood => 'Wyślij do Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'Zaloguj się do Open Food Facts, aby przesłać dane.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Wprowadź prawidłowy kod kreskowy produktu (EAN lub UPC).';
+
+  @override
+  String get offSubmitNameRequired => 'Wprowadź nazwę produktu.';
+
+  @override
+  String get offSubmitNutritionBasis => 'Wartości odżywcze na 100 g / 100 ml';
+
+  @override
+  String get offSubmitInvalidValue => 'Wprowadź prawidłową liczbę nieujemną.';
+
+  @override
+  String get offSubmitBrand => 'Marka (opcjonalnie)';
+
+  @override
+  String get offSubmitQuantity => 'Ilość w opakowaniu (opcjonalnie)';
+
+  @override
+  String get offSubmitIngredients => 'Składniki (opcjonalnie)';
+
+  @override
+  String get offSubmitConfirmed => 'Wysłano do Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'Istniejący produkt ma inną lub nieznaną podstawę wartości odżywczych. Pozostaw pola wartości odżywczych puste, aby przesłać pozostałe dane, lub edytuj pełną tabelę w Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts nie potwierdziło przesłania. Sprawdź konto i połączenie.';
+
+  @override
+  String get offSubmitReview => 'Potwierdź publiczny wkład';
+
+  @override
   String get repeatEntry => 'Powtórz wpis';
+
+  @override
+  String get repeatingEntries => 'Wpisy cykliczne';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Wpis cykliczny · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Co $days';
+  }
+
+  @override
+  String get editRepeat => 'Edytuj wpis cykliczny';
+
+  @override
+  String get repeatSaved => 'Zapisano wpis cykliczny';
+
+  @override
+  String get repeatStopped => 'Zatrzymano powtarzanie';
+
+  @override
+  String get noRepeatingEntries => 'Brak wpisów cyklicznych';
+
+  @override
+  String get stopRepeating => 'Zatrzymaj powtarzanie';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'Zatrzymać przyszłe powtórzenia? Istniejące wpisy w dzienniku zostaną zachowane.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Następny wpis: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Powtarzanie do $date';
+  }
+
+  @override
+  String get repeatSaveFailed => 'Nie udało się zapisać wpisu cyklicznego';
 
   @override
   String get timeOfDay => 'Pora dnia';

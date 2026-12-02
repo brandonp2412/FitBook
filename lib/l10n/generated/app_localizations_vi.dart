@@ -737,7 +737,117 @@ class AppLocalizationsVi extends AppLocalizations {
   String get showFilters => 'Hiển thị bộ lọc';
 
   @override
+  String get offPhotos => 'Ảnh (không bắt buộc)';
+
+  @override
+  String get offPhotoFront => 'Mặt trước sản phẩm';
+
+  @override
+  String get offPhotoNutrition => 'Nhãn dinh dưỡng';
+
+  @override
+  String get offPhotoIngredients => 'Nhãn thành phần';
+
+  @override
+  String get offPhotoPackaging => 'Bao bì';
+
+  @override
+  String get offPhotosPartial =>
+      'Đã lưu sản phẩm. Không tải lên được một số ảnh.';
+
+  @override
+  String get offRetryPhotos => 'Thử tải ảnh lên lại';
+
+  @override
+  String get offSubmitFood => 'Gửi tới Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'Đăng nhập vào Open Food Facts để gửi dữ liệu.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Nhập mã vạch sản phẩm hợp lệ (EAN hoặc UPC).';
+
+  @override
+  String get offSubmitNameRequired => 'Nhập tên sản phẩm.';
+
+  @override
+  String get offSubmitNutritionBasis => 'Dinh dưỡng trên 100 g / 100 ml';
+
+  @override
+  String get offSubmitInvalidValue => 'Nhập số không âm hợp lệ.';
+
+  @override
+  String get offSubmitBrand => 'Thương hiệu (không bắt buộc)';
+
+  @override
+  String get offSubmitQuantity => 'Khối lượng đóng gói (không bắt buộc)';
+
+  @override
+  String get offSubmitIngredients => 'Thành phần (không bắt buộc)';
+
+  @override
+  String get offSubmitConfirmed => 'Đã gửi tới Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'Sản phẩm hiện có sử dụng cơ sở tính dinh dưỡng khác hoặc chưa xác định. Để trống các trường dinh dưỡng để gửi thông tin khác, hoặc chỉnh sửa toàn bộ bảng dinh dưỡng trên Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts chưa xác nhận việc gửi. Hãy kiểm tra tài khoản và kết nối.';
+
+  @override
+  String get offSubmitReview => 'Xác nhận đóng góp công khai';
+
+  @override
   String get repeatEntry => 'Nhập lại';
+
+  @override
+  String get repeatingEntries => 'Các mục lặp lại';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Mục lặp lại · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Mỗi $days';
+  }
+
+  @override
+  String get editRepeat => 'Chỉnh sửa mục lặp lại';
+
+  @override
+  String get repeatSaved => 'Đã lưu mục lặp lại';
+
+  @override
+  String get repeatStopped => 'Đã dừng lặp lại';
+
+  @override
+  String get noRepeatingEntries => 'Không có mục lặp lại';
+
+  @override
+  String get stopRepeating => 'Dừng lặp lại';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'Dừng các lần lặp trong tương lai? Các mục nhật ký hiện có sẽ được giữ lại.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Mục tiếp theo: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Lặp lại đến $date';
+  }
+
+  @override
+  String get repeatSaveFailed => 'Không thể lưu mục lặp lại';
 
   @override
   String get timeOfDay => 'Thời gian trong ngày';

@@ -8,6 +8,7 @@ import 'package:fit_book/database/database.dart';
 import 'package:fit_book/database/failed_migrations_page.dart';
 import 'package:fit_book/diary/diary_page.dart';
 import 'package:fit_book/diary/diary_state.dart';
+import 'package:fit_book/diary/repeat_entries.dart';
 import 'package:fit_book/food/food_page.dart';
 import 'package:fit_book/graph_page.dart';
 import 'package:fit_book/l10n/l10n.dart';
@@ -223,7 +224,30 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
+  Timer? _repeatTimer;
+
+  void _refreshRepeats() {
+    _repeatTimer?.cancel();
+    unawaited(
+      materializeRepeatEntries(db).catchError((Object error, StackTrace stack) {
+        talker.handle(
+          error,
+          stack,
+          'Unable to materialize recurring diary entries',
+        );
+      }),
+    );
+    final now = DateTime.now();
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    _repeatTimer = Timer(tomorrow.difference(now), _refreshRepeats);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _refreshRepeats();
+  }
+
   final _pageController = PageController();
   final _diaryPageKey = GlobalKey<DiaryPageState>();
   var _currentIndex = 0;
@@ -287,6 +311,9 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    dbVersion.addListener(_refreshRepeats);
+    _refreshRepeats();
     openDiaryFromReminder.addListener(_onDiaryReminderTap);
     _onDiaryReminderTap();
 
@@ -333,6 +360,9 @@ class _HomePageState extends State<HomePage> {
   @override
   void dispose() {
     openDiaryFromReminder.removeListener(_onDiaryReminderTap);
+    _repeatTimer?.cancel();
+    dbVersion.removeListener(_refreshRepeats);
+    WidgetsBinding.instance.removeObserver(this);
     _pageController.dispose();
     super.dispose();
   }

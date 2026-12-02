@@ -5953,6 +5953,502 @@ class MealsCompanion extends UpdateCompanion<Meal> {
   }
 }
 
+class $RepeatEntriesTable extends RepeatEntries
+    with TableInfo<$RepeatEntriesTable, RepeatEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RepeatEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _foodMeta = const VerificationMeta('food');
+  @override
+  late final GeneratedColumn<int> food = GeneratedColumn<int>(
+      'food', aliasedName, true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES foods (id) ON DELETE CASCADE'));
+  static const VerificationMeta _mealMeta = const VerificationMeta('meal');
+  @override
+  late final GeneratedColumn<int> meal = GeneratedColumn<int>(
+      'meal', aliasedName, true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES meals (id) ON DELETE CASCADE'));
+  static const VerificationMeta _quantityMeta =
+      const VerificationMeta('quantity');
+  @override
+  late final GeneratedColumn<double> quantity = GeneratedColumn<double>(
+      'quantity', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
+  @override
+  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
+      'unit', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _weekdayMaskMeta =
+      const VerificationMeta('weekdayMask');
+  @override
+  late final GeneratedColumn<int> weekdayMask = GeneratedColumn<int>(
+      'weekday_mask', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _hourMeta = const VerificationMeta('hour');
+  @override
+  late final GeneratedColumn<int> hour = GeneratedColumn<int>(
+      'hour', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _minuteMeta = const VerificationMeta('minute');
+  @override
+  late final GeneratedColumn<int> minute = GeneratedColumn<int>(
+      'minute', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _nextDayMeta =
+      const VerificationMeta('nextDay');
+  @override
+  late final GeneratedColumn<int> nextDay = GeneratedColumn<int>(
+      'next_day', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _endDayMeta = const VerificationMeta('endDay');
+  @override
+  late final GeneratedColumn<int> endDay = GeneratedColumn<int>(
+      'end_day', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        food,
+        meal,
+        quantity,
+        unit,
+        weekdayMask,
+        hour,
+        minute,
+        nextDay,
+        endDay
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'repeat_entries';
+  @override
+  VerificationContext validateIntegrity(Insertable<RepeatEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('food')) {
+      context.handle(
+          _foodMeta, food.isAcceptableOrUnknown(data['food']!, _foodMeta));
+    }
+    if (data.containsKey('meal')) {
+      context.handle(
+          _mealMeta, meal.isAcceptableOrUnknown(data['meal']!, _mealMeta));
+    }
+    if (data.containsKey('quantity')) {
+      context.handle(_quantityMeta,
+          quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta));
+    } else if (isInserting) {
+      context.missing(_quantityMeta);
+    }
+    if (data.containsKey('unit')) {
+      context.handle(
+          _unitMeta, unit.isAcceptableOrUnknown(data['unit']!, _unitMeta));
+    } else if (isInserting) {
+      context.missing(_unitMeta);
+    }
+    if (data.containsKey('weekday_mask')) {
+      context.handle(
+          _weekdayMaskMeta,
+          weekdayMask.isAcceptableOrUnknown(
+              data['weekday_mask']!, _weekdayMaskMeta));
+    } else if (isInserting) {
+      context.missing(_weekdayMaskMeta);
+    }
+    if (data.containsKey('hour')) {
+      context.handle(
+          _hourMeta, hour.isAcceptableOrUnknown(data['hour']!, _hourMeta));
+    } else if (isInserting) {
+      context.missing(_hourMeta);
+    }
+    if (data.containsKey('minute')) {
+      context.handle(_minuteMeta,
+          minute.isAcceptableOrUnknown(data['minute']!, _minuteMeta));
+    } else if (isInserting) {
+      context.missing(_minuteMeta);
+    }
+    if (data.containsKey('next_day')) {
+      context.handle(_nextDayMeta,
+          nextDay.isAcceptableOrUnknown(data['next_day']!, _nextDayMeta));
+    } else if (isInserting) {
+      context.missing(_nextDayMeta);
+    }
+    if (data.containsKey('end_day')) {
+      context.handle(_endDayMeta,
+          endDay.isAcceptableOrUnknown(data['end_day']!, _endDayMeta));
+    } else if (isInserting) {
+      context.missing(_endDayMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RepeatEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RepeatEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      food: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}food']),
+      meal: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}meal']),
+      quantity: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}quantity'])!,
+      unit: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}unit'])!,
+      weekdayMask: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}weekday_mask'])!,
+      hour: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}hour'])!,
+      minute: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}minute'])!,
+      nextDay: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}next_day'])!,
+      endDay: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}end_day'])!,
+    );
+  }
+
+  @override
+  $RepeatEntriesTable createAlias(String alias) {
+    return $RepeatEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class RepeatEntry extends DataClass implements Insertable<RepeatEntry> {
+  final int id;
+  final int? food;
+  final int? meal;
+  final double quantity;
+  final String unit;
+  final int weekdayMask;
+  final int hour;
+  final int minute;
+  final int nextDay;
+  final int endDay;
+  const RepeatEntry(
+      {required this.id,
+      this.food,
+      this.meal,
+      required this.quantity,
+      required this.unit,
+      required this.weekdayMask,
+      required this.hour,
+      required this.minute,
+      required this.nextDay,
+      required this.endDay});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || food != null) {
+      map['food'] = Variable<int>(food);
+    }
+    if (!nullToAbsent || meal != null) {
+      map['meal'] = Variable<int>(meal);
+    }
+    map['quantity'] = Variable<double>(quantity);
+    map['unit'] = Variable<String>(unit);
+    map['weekday_mask'] = Variable<int>(weekdayMask);
+    map['hour'] = Variable<int>(hour);
+    map['minute'] = Variable<int>(minute);
+    map['next_day'] = Variable<int>(nextDay);
+    map['end_day'] = Variable<int>(endDay);
+    return map;
+  }
+
+  RepeatEntriesCompanion toCompanion(bool nullToAbsent) {
+    return RepeatEntriesCompanion(
+      id: Value(id),
+      food: food == null && nullToAbsent ? const Value.absent() : Value(food),
+      meal: meal == null && nullToAbsent ? const Value.absent() : Value(meal),
+      quantity: Value(quantity),
+      unit: Value(unit),
+      weekdayMask: Value(weekdayMask),
+      hour: Value(hour),
+      minute: Value(minute),
+      nextDay: Value(nextDay),
+      endDay: Value(endDay),
+    );
+  }
+
+  factory RepeatEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RepeatEntry(
+      id: serializer.fromJson<int>(json['id']),
+      food: serializer.fromJson<int?>(json['food']),
+      meal: serializer.fromJson<int?>(json['meal']),
+      quantity: serializer.fromJson<double>(json['quantity']),
+      unit: serializer.fromJson<String>(json['unit']),
+      weekdayMask: serializer.fromJson<int>(json['weekdayMask']),
+      hour: serializer.fromJson<int>(json['hour']),
+      minute: serializer.fromJson<int>(json['minute']),
+      nextDay: serializer.fromJson<int>(json['nextDay']),
+      endDay: serializer.fromJson<int>(json['endDay']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'food': serializer.toJson<int?>(food),
+      'meal': serializer.toJson<int?>(meal),
+      'quantity': serializer.toJson<double>(quantity),
+      'unit': serializer.toJson<String>(unit),
+      'weekdayMask': serializer.toJson<int>(weekdayMask),
+      'hour': serializer.toJson<int>(hour),
+      'minute': serializer.toJson<int>(minute),
+      'nextDay': serializer.toJson<int>(nextDay),
+      'endDay': serializer.toJson<int>(endDay),
+    };
+  }
+
+  RepeatEntry copyWith(
+          {int? id,
+          Value<int?> food = const Value.absent(),
+          Value<int?> meal = const Value.absent(),
+          double? quantity,
+          String? unit,
+          int? weekdayMask,
+          int? hour,
+          int? minute,
+          int? nextDay,
+          int? endDay}) =>
+      RepeatEntry(
+        id: id ?? this.id,
+        food: food.present ? food.value : this.food,
+        meal: meal.present ? meal.value : this.meal,
+        quantity: quantity ?? this.quantity,
+        unit: unit ?? this.unit,
+        weekdayMask: weekdayMask ?? this.weekdayMask,
+        hour: hour ?? this.hour,
+        minute: minute ?? this.minute,
+        nextDay: nextDay ?? this.nextDay,
+        endDay: endDay ?? this.endDay,
+      );
+  RepeatEntry copyWithCompanion(RepeatEntriesCompanion data) {
+    return RepeatEntry(
+      id: data.id.present ? data.id.value : this.id,
+      food: data.food.present ? data.food.value : this.food,
+      meal: data.meal.present ? data.meal.value : this.meal,
+      quantity: data.quantity.present ? data.quantity.value : this.quantity,
+      unit: data.unit.present ? data.unit.value : this.unit,
+      weekdayMask:
+          data.weekdayMask.present ? data.weekdayMask.value : this.weekdayMask,
+      hour: data.hour.present ? data.hour.value : this.hour,
+      minute: data.minute.present ? data.minute.value : this.minute,
+      nextDay: data.nextDay.present ? data.nextDay.value : this.nextDay,
+      endDay: data.endDay.present ? data.endDay.value : this.endDay,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RepeatEntry(')
+          ..write('id: $id, ')
+          ..write('food: $food, ')
+          ..write('meal: $meal, ')
+          ..write('quantity: $quantity, ')
+          ..write('unit: $unit, ')
+          ..write('weekdayMask: $weekdayMask, ')
+          ..write('hour: $hour, ')
+          ..write('minute: $minute, ')
+          ..write('nextDay: $nextDay, ')
+          ..write('endDay: $endDay')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, food, meal, quantity, unit, weekdayMask,
+      hour, minute, nextDay, endDay);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RepeatEntry &&
+          other.id == this.id &&
+          other.food == this.food &&
+          other.meal == this.meal &&
+          other.quantity == this.quantity &&
+          other.unit == this.unit &&
+          other.weekdayMask == this.weekdayMask &&
+          other.hour == this.hour &&
+          other.minute == this.minute &&
+          other.nextDay == this.nextDay &&
+          other.endDay == this.endDay);
+}
+
+class RepeatEntriesCompanion extends UpdateCompanion<RepeatEntry> {
+  final Value<int> id;
+  final Value<int?> food;
+  final Value<int?> meal;
+  final Value<double> quantity;
+  final Value<String> unit;
+  final Value<int> weekdayMask;
+  final Value<int> hour;
+  final Value<int> minute;
+  final Value<int> nextDay;
+  final Value<int> endDay;
+  const RepeatEntriesCompanion({
+    this.id = const Value.absent(),
+    this.food = const Value.absent(),
+    this.meal = const Value.absent(),
+    this.quantity = const Value.absent(),
+    this.unit = const Value.absent(),
+    this.weekdayMask = const Value.absent(),
+    this.hour = const Value.absent(),
+    this.minute = const Value.absent(),
+    this.nextDay = const Value.absent(),
+    this.endDay = const Value.absent(),
+  });
+  RepeatEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    this.food = const Value.absent(),
+    this.meal = const Value.absent(),
+    required double quantity,
+    required String unit,
+    required int weekdayMask,
+    required int hour,
+    required int minute,
+    required int nextDay,
+    required int endDay,
+  })  : quantity = Value(quantity),
+        unit = Value(unit),
+        weekdayMask = Value(weekdayMask),
+        hour = Value(hour),
+        minute = Value(minute),
+        nextDay = Value(nextDay),
+        endDay = Value(endDay);
+  static Insertable<RepeatEntry> custom({
+    Expression<int>? id,
+    Expression<int>? food,
+    Expression<int>? meal,
+    Expression<double>? quantity,
+    Expression<String>? unit,
+    Expression<int>? weekdayMask,
+    Expression<int>? hour,
+    Expression<int>? minute,
+    Expression<int>? nextDay,
+    Expression<int>? endDay,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (food != null) 'food': food,
+      if (meal != null) 'meal': meal,
+      if (quantity != null) 'quantity': quantity,
+      if (unit != null) 'unit': unit,
+      if (weekdayMask != null) 'weekday_mask': weekdayMask,
+      if (hour != null) 'hour': hour,
+      if (minute != null) 'minute': minute,
+      if (nextDay != null) 'next_day': nextDay,
+      if (endDay != null) 'end_day': endDay,
+    });
+  }
+
+  RepeatEntriesCompanion copyWith(
+      {Value<int>? id,
+      Value<int?>? food,
+      Value<int?>? meal,
+      Value<double>? quantity,
+      Value<String>? unit,
+      Value<int>? weekdayMask,
+      Value<int>? hour,
+      Value<int>? minute,
+      Value<int>? nextDay,
+      Value<int>? endDay}) {
+    return RepeatEntriesCompanion(
+      id: id ?? this.id,
+      food: food ?? this.food,
+      meal: meal ?? this.meal,
+      quantity: quantity ?? this.quantity,
+      unit: unit ?? this.unit,
+      weekdayMask: weekdayMask ?? this.weekdayMask,
+      hour: hour ?? this.hour,
+      minute: minute ?? this.minute,
+      nextDay: nextDay ?? this.nextDay,
+      endDay: endDay ?? this.endDay,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (food.present) {
+      map['food'] = Variable<int>(food.value);
+    }
+    if (meal.present) {
+      map['meal'] = Variable<int>(meal.value);
+    }
+    if (quantity.present) {
+      map['quantity'] = Variable<double>(quantity.value);
+    }
+    if (unit.present) {
+      map['unit'] = Variable<String>(unit.value);
+    }
+    if (weekdayMask.present) {
+      map['weekday_mask'] = Variable<int>(weekdayMask.value);
+    }
+    if (hour.present) {
+      map['hour'] = Variable<int>(hour.value);
+    }
+    if (minute.present) {
+      map['minute'] = Variable<int>(minute.value);
+    }
+    if (nextDay.present) {
+      map['next_day'] = Variable<int>(nextDay.value);
+    }
+    if (endDay.present) {
+      map['end_day'] = Variable<int>(endDay.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RepeatEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('food: $food, ')
+          ..write('meal: $meal, ')
+          ..write('quantity: $quantity, ')
+          ..write('unit: $unit, ')
+          ..write('weekdayMask: $weekdayMask, ')
+          ..write('hour: $hour, ')
+          ..write('minute: $minute, ')
+          ..write('nextDay: $nextDay, ')
+          ..write('endDay: $endDay')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $DiariesTable extends Diaries with TableInfo<$DiariesTable, Diary> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -5983,6 +6479,15 @@ class $DiariesTable extends Diaries with TableInfo<$DiariesTable, Diary> {
       requiredDuringInsert: false,
       defaultConstraints:
           GeneratedColumn.constraintIsAlways('REFERENCES meals (id)'));
+  static const VerificationMeta _repeatIdMeta =
+      const VerificationMeta('repeatId');
+  @override
+  late final GeneratedColumn<int> repeatId = GeneratedColumn<int>(
+      'repeat_id', aliasedName, true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES repeat_entries (id) ON DELETE SET NULL'));
   static const VerificationMeta _createdMeta =
       const VerificationMeta('created');
   @override
@@ -6002,7 +6507,7 @@ class $DiariesTable extends Diaries with TableInfo<$DiariesTable, Diary> {
       type: DriftSqlType.string, requiredDuringInsert: true);
   @override
   List<GeneratedColumn> get $columns =>
-      [id, food, meal, created, quantity, unit];
+      [id, food, meal, repeatId, created, quantity, unit];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -6023,6 +6528,10 @@ class $DiariesTable extends Diaries with TableInfo<$DiariesTable, Diary> {
     if (data.containsKey('meal')) {
       context.handle(
           _mealMeta, meal.isAcceptableOrUnknown(data['meal']!, _mealMeta));
+    }
+    if (data.containsKey('repeat_id')) {
+      context.handle(_repeatIdMeta,
+          repeatId.isAcceptableOrUnknown(data['repeat_id']!, _repeatIdMeta));
     }
     if (data.containsKey('created')) {
       context.handle(_createdMeta,
@@ -6057,6 +6566,8 @@ class $DiariesTable extends Diaries with TableInfo<$DiariesTable, Diary> {
           .read(DriftSqlType.int, data['${effectivePrefix}food']),
       meal: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}meal']),
+      repeatId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}repeat_id']),
       created: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created'])!,
       quantity: attachedDatabase.typeMapping
@@ -6076,6 +6587,7 @@ class Diary extends DataClass implements Insertable<Diary> {
   final int id;
   final int? food;
   final int? meal;
+  final int? repeatId;
   final DateTime created;
   final double quantity;
   final String unit;
@@ -6083,6 +6595,7 @@ class Diary extends DataClass implements Insertable<Diary> {
       {required this.id,
       this.food,
       this.meal,
+      this.repeatId,
       required this.created,
       required this.quantity,
       required this.unit});
@@ -6096,6 +6609,9 @@ class Diary extends DataClass implements Insertable<Diary> {
     if (!nullToAbsent || meal != null) {
       map['meal'] = Variable<int>(meal);
     }
+    if (!nullToAbsent || repeatId != null) {
+      map['repeat_id'] = Variable<int>(repeatId);
+    }
     map['created'] = Variable<DateTime>(created);
     map['quantity'] = Variable<double>(quantity);
     map['unit'] = Variable<String>(unit);
@@ -6107,6 +6623,9 @@ class Diary extends DataClass implements Insertable<Diary> {
       id: Value(id),
       food: food == null && nullToAbsent ? const Value.absent() : Value(food),
       meal: meal == null && nullToAbsent ? const Value.absent() : Value(meal),
+      repeatId: repeatId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(repeatId),
       created: Value(created),
       quantity: Value(quantity),
       unit: Value(unit),
@@ -6120,6 +6639,7 @@ class Diary extends DataClass implements Insertable<Diary> {
       id: serializer.fromJson<int>(json['id']),
       food: serializer.fromJson<int?>(json['food']),
       meal: serializer.fromJson<int?>(json['meal']),
+      repeatId: serializer.fromJson<int?>(json['repeatId']),
       created: serializer.fromJson<DateTime>(json['created']),
       quantity: serializer.fromJson<double>(json['quantity']),
       unit: serializer.fromJson<String>(json['unit']),
@@ -6132,6 +6652,7 @@ class Diary extends DataClass implements Insertable<Diary> {
       'id': serializer.toJson<int>(id),
       'food': serializer.toJson<int?>(food),
       'meal': serializer.toJson<int?>(meal),
+      'repeatId': serializer.toJson<int?>(repeatId),
       'created': serializer.toJson<DateTime>(created),
       'quantity': serializer.toJson<double>(quantity),
       'unit': serializer.toJson<String>(unit),
@@ -6142,6 +6663,7 @@ class Diary extends DataClass implements Insertable<Diary> {
           {int? id,
           Value<int?> food = const Value.absent(),
           Value<int?> meal = const Value.absent(),
+          Value<int?> repeatId = const Value.absent(),
           DateTime? created,
           double? quantity,
           String? unit}) =>
@@ -6149,6 +6671,7 @@ class Diary extends DataClass implements Insertable<Diary> {
         id: id ?? this.id,
         food: food.present ? food.value : this.food,
         meal: meal.present ? meal.value : this.meal,
+        repeatId: repeatId.present ? repeatId.value : this.repeatId,
         created: created ?? this.created,
         quantity: quantity ?? this.quantity,
         unit: unit ?? this.unit,
@@ -6158,6 +6681,7 @@ class Diary extends DataClass implements Insertable<Diary> {
       id: data.id.present ? data.id.value : this.id,
       food: data.food.present ? data.food.value : this.food,
       meal: data.meal.present ? data.meal.value : this.meal,
+      repeatId: data.repeatId.present ? data.repeatId.value : this.repeatId,
       created: data.created.present ? data.created.value : this.created,
       quantity: data.quantity.present ? data.quantity.value : this.quantity,
       unit: data.unit.present ? data.unit.value : this.unit,
@@ -6170,6 +6694,7 @@ class Diary extends DataClass implements Insertable<Diary> {
           ..write('id: $id, ')
           ..write('food: $food, ')
           ..write('meal: $meal, ')
+          ..write('repeatId: $repeatId, ')
           ..write('created: $created, ')
           ..write('quantity: $quantity, ')
           ..write('unit: $unit')
@@ -6178,7 +6703,8 @@ class Diary extends DataClass implements Insertable<Diary> {
   }
 
   @override
-  int get hashCode => Object.hash(id, food, meal, created, quantity, unit);
+  int get hashCode =>
+      Object.hash(id, food, meal, repeatId, created, quantity, unit);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -6186,6 +6712,7 @@ class Diary extends DataClass implements Insertable<Diary> {
           other.id == this.id &&
           other.food == this.food &&
           other.meal == this.meal &&
+          other.repeatId == this.repeatId &&
           other.created == this.created &&
           other.quantity == this.quantity &&
           other.unit == this.unit);
@@ -6195,6 +6722,7 @@ class DiariesCompanion extends UpdateCompanion<Diary> {
   final Value<int> id;
   final Value<int?> food;
   final Value<int?> meal;
+  final Value<int?> repeatId;
   final Value<DateTime> created;
   final Value<double> quantity;
   final Value<String> unit;
@@ -6202,6 +6730,7 @@ class DiariesCompanion extends UpdateCompanion<Diary> {
     this.id = const Value.absent(),
     this.food = const Value.absent(),
     this.meal = const Value.absent(),
+    this.repeatId = const Value.absent(),
     this.created = const Value.absent(),
     this.quantity = const Value.absent(),
     this.unit = const Value.absent(),
@@ -6210,6 +6739,7 @@ class DiariesCompanion extends UpdateCompanion<Diary> {
     this.id = const Value.absent(),
     this.food = const Value.absent(),
     this.meal = const Value.absent(),
+    this.repeatId = const Value.absent(),
     required DateTime created,
     required double quantity,
     required String unit,
@@ -6220,6 +6750,7 @@ class DiariesCompanion extends UpdateCompanion<Diary> {
     Expression<int>? id,
     Expression<int>? food,
     Expression<int>? meal,
+    Expression<int>? repeatId,
     Expression<DateTime>? created,
     Expression<double>? quantity,
     Expression<String>? unit,
@@ -6228,6 +6759,7 @@ class DiariesCompanion extends UpdateCompanion<Diary> {
       if (id != null) 'id': id,
       if (food != null) 'food': food,
       if (meal != null) 'meal': meal,
+      if (repeatId != null) 'repeat_id': repeatId,
       if (created != null) 'created': created,
       if (quantity != null) 'quantity': quantity,
       if (unit != null) 'unit': unit,
@@ -6238,6 +6770,7 @@ class DiariesCompanion extends UpdateCompanion<Diary> {
       {Value<int>? id,
       Value<int?>? food,
       Value<int?>? meal,
+      Value<int?>? repeatId,
       Value<DateTime>? created,
       Value<double>? quantity,
       Value<String>? unit}) {
@@ -6245,6 +6778,7 @@ class DiariesCompanion extends UpdateCompanion<Diary> {
       id: id ?? this.id,
       food: food ?? this.food,
       meal: meal ?? this.meal,
+      repeatId: repeatId ?? this.repeatId,
       created: created ?? this.created,
       quantity: quantity ?? this.quantity,
       unit: unit ?? this.unit,
@@ -6262,6 +6796,9 @@ class DiariesCompanion extends UpdateCompanion<Diary> {
     }
     if (meal.present) {
       map['meal'] = Variable<int>(meal.value);
+    }
+    if (repeatId.present) {
+      map['repeat_id'] = Variable<int>(repeatId.value);
     }
     if (created.present) {
       map['created'] = Variable<DateTime>(created.value);
@@ -6281,6 +6818,7 @@ class DiariesCompanion extends UpdateCompanion<Diary> {
           ..write('id: $id, ')
           ..write('food: $food, ')
           ..write('meal: $meal, ')
+          ..write('repeatId: $repeatId, ')
           ..write('created: $created, ')
           ..write('quantity: $quantity, ')
           ..write('unit: $unit')
@@ -9235,6 +9773,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $FoodsTable foods = $FoodsTable(this);
   late final $MealsTable meals = $MealsTable(this);
+  late final $RepeatEntriesTable repeatEntries = $RepeatEntriesTable(this);
   late final $DiariesTable diaries = $DiariesTable(this);
   late final $WeightsTable weights = $WeightsTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
@@ -9266,6 +9805,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
         foods,
         meals,
+        repeatEntries,
         diaries,
         weights,
         settings,
@@ -9282,6 +9822,32 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         mealFoodsMealIdx,
         mealFoodsFoodIdx
       ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
+        [
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('foods',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('repeat_entries', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('meals',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('repeat_entries', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('repeat_entries',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('diaries', kind: UpdateKind.update),
+            ],
+          ),
+        ],
+      );
 }
 
 typedef $$FoodsTableCreateCompanionBuilder = FoodsCompanion Function({
@@ -9542,6 +10108,20 @@ typedef $$FoodsTableUpdateCompanionBuilder = FoodsCompanion Function({
 final class $$FoodsTableReferences
     extends BaseReferences<_$AppDatabase, $FoodsTable, Food> {
   $$FoodsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$RepeatEntriesTable, List<RepeatEntry>>
+      _repeatEntriesRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.repeatEntries,
+              aliasName: 'foods__id__repeat_entries__food');
+
+  $$RepeatEntriesTableProcessedTableManager get repeatEntriesRefs {
+    final manager = $$RepeatEntriesTableTableManager($_db, $_db.repeatEntries)
+        .filter((f) => f.food.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_repeatEntriesRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
 
   static MultiTypedResultKey<$DiariesTable, List<Diary>> _diariesRefsTable(
           _$AppDatabase db) =>
@@ -9998,6 +10578,27 @@ class $$FoodsTableFilterComposer extends Composer<_$AppDatabase, $FoodsTable> {
 
   ColumnFilters<double> get zincZnMg => $composableBuilder(
       column: $table.zincZnMg, builder: (column) => ColumnFilters(column));
+
+  Expression<bool> repeatEntriesRefs(
+      Expression<bool> Function($$RepeatEntriesTableFilterComposer f) f) {
+    final $$RepeatEntriesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.repeatEntries,
+        getReferencedColumn: (t) => t.food,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$RepeatEntriesTableFilterComposer(
+              $db: $db,
+              $table: $db.repeatEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
 
   Expression<bool> diariesRefs(
       Expression<bool> Function($$DiariesTableFilterComposer f) f) {
@@ -10877,6 +11478,27 @@ class $$FoodsTableAnnotationComposer
   GeneratedColumn<double> get zincZnMg =>
       $composableBuilder(column: $table.zincZnMg, builder: (column) => column);
 
+  Expression<T> repeatEntriesRefs<T extends Object>(
+      Expression<T> Function($$RepeatEntriesTableAnnotationComposer a) f) {
+    final $$RepeatEntriesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.repeatEntries,
+        getReferencedColumn: (t) => t.food,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$RepeatEntriesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.repeatEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
   Expression<T> diariesRefs<T extends Object>(
       Expression<T> Function($$DiariesTableAnnotationComposer a) f) {
     final $$DiariesTableAnnotationComposer composer = $composerBuilder(
@@ -10931,7 +11553,8 @@ class $$FoodsTableTableManager extends RootTableManager<
     $$FoodsTableUpdateCompanionBuilder,
     (Food, $$FoodsTableReferences),
     Food,
-    PrefetchHooks Function({bool diariesRefs, bool mealFoodsRefs})> {
+    PrefetchHooks Function(
+        {bool repeatEntriesRefs, bool diariesRefs, bool mealFoodsRefs})> {
   $$FoodsTableTableManager(_$AppDatabase db, $FoodsTable table)
       : super(TableManagerState(
           db: db,
@@ -11461,16 +12084,31 @@ class $$FoodsTableTableManager extends RootTableManager<
                   ))
               .toList(),
           prefetchHooksCallback: (
-              {diariesRefs = false, mealFoodsRefs = false}) {
+              {repeatEntriesRefs = false,
+              diariesRefs = false,
+              mealFoodsRefs = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [
+                if (repeatEntriesRefs) db.repeatEntries,
                 if (diariesRefs) db.diaries,
                 if (mealFoodsRefs) db.mealFoods
               ],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
                 return [
+                  if (repeatEntriesRefs)
+                    await $_getPrefetchedDataByColumns<Food, $FoodsTable,
+                            RepeatEntry, $RepeatEntriesTable>(
+                        currentTable: table,
+                        referencedTable:
+                            $$FoodsTableReferences._repeatEntriesRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$FoodsTableReferences(db, table, p0)
+                                .repeatEntriesRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'food',
+                        typedResults: items),
                   if (diariesRefs)
                     await $_getPrefetchedDataByColumns<Food, $FoodsTable, Diary,
                             $DiariesTable>(
@@ -11511,7 +12149,8 @@ typedef $$FoodsTableProcessedTableManager = ProcessedTableManager<
     $$FoodsTableUpdateCompanionBuilder,
     (Food, $$FoodsTableReferences),
     Food,
-    PrefetchHooks Function({bool diariesRefs, bool mealFoodsRefs})>;
+    PrefetchHooks Function(
+        {bool repeatEntriesRefs, bool diariesRefs, bool mealFoodsRefs})>;
 typedef $$MealsTableCreateCompanionBuilder = MealsCompanion Function({
   Value<int> id,
   required String name,
@@ -11530,6 +12169,20 @@ typedef $$MealsTableUpdateCompanionBuilder = MealsCompanion Function({
 final class $$MealsTableReferences
     extends BaseReferences<_$AppDatabase, $MealsTable, Meal> {
   $$MealsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$RepeatEntriesTable, List<RepeatEntry>>
+      _repeatEntriesRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.repeatEntries,
+              aliasName: 'meals__id__repeat_entries__meal');
+
+  $$RepeatEntriesTableProcessedTableManager get repeatEntriesRefs {
+    final manager = $$RepeatEntriesTableTableManager($_db, $_db.repeatEntries)
+        .filter((f) => f.meal.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_repeatEntriesRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
 
   static MultiTypedResultKey<$DiariesTable, List<Diary>> _diariesRefsTable(
           _$AppDatabase db) =>
@@ -11582,6 +12235,27 @@ class $$MealsTableFilterComposer extends Composer<_$AppDatabase, $MealsTable> {
 
   ColumnFilters<String> get imageFile => $composableBuilder(
       column: $table.imageFile, builder: (column) => ColumnFilters(column));
+
+  Expression<bool> repeatEntriesRefs(
+      Expression<bool> Function($$RepeatEntriesTableFilterComposer f) f) {
+    final $$RepeatEntriesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.repeatEntries,
+        getReferencedColumn: (t) => t.meal,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$RepeatEntriesTableFilterComposer(
+              $db: $db,
+              $table: $db.repeatEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
 
   Expression<bool> diariesRefs(
       Expression<bool> Function($$DiariesTableFilterComposer f) f) {
@@ -11675,6 +12349,27 @@ class $$MealsTableAnnotationComposer
   GeneratedColumn<String> get imageFile =>
       $composableBuilder(column: $table.imageFile, builder: (column) => column);
 
+  Expression<T> repeatEntriesRefs<T extends Object>(
+      Expression<T> Function($$RepeatEntriesTableAnnotationComposer a) f) {
+    final $$RepeatEntriesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.repeatEntries,
+        getReferencedColumn: (t) => t.meal,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$RepeatEntriesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.repeatEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
   Expression<T> diariesRefs<T extends Object>(
       Expression<T> Function($$DiariesTableAnnotationComposer a) f) {
     final $$DiariesTableAnnotationComposer composer = $composerBuilder(
@@ -11729,7 +12424,8 @@ class $$MealsTableTableManager extends RootTableManager<
     $$MealsTableUpdateCompanionBuilder,
     (Meal, $$MealsTableReferences),
     Meal,
-    PrefetchHooks Function({bool diariesRefs, bool mealFoodsRefs})> {
+    PrefetchHooks Function(
+        {bool repeatEntriesRefs, bool diariesRefs, bool mealFoodsRefs})> {
   $$MealsTableTableManager(_$AppDatabase db, $MealsTable table)
       : super(TableManagerState(
           db: db,
@@ -11775,16 +12471,31 @@ class $$MealsTableTableManager extends RootTableManager<
                   ))
               .toList(),
           prefetchHooksCallback: (
-              {diariesRefs = false, mealFoodsRefs = false}) {
+              {repeatEntriesRefs = false,
+              diariesRefs = false,
+              mealFoodsRefs = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [
+                if (repeatEntriesRefs) db.repeatEntries,
                 if (diariesRefs) db.diaries,
                 if (mealFoodsRefs) db.mealFoods
               ],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
                 return [
+                  if (repeatEntriesRefs)
+                    await $_getPrefetchedDataByColumns<Meal, $MealsTable,
+                            RepeatEntry, $RepeatEntriesTable>(
+                        currentTable: table,
+                        referencedTable:
+                            $$MealsTableReferences._repeatEntriesRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$MealsTableReferences(db, table, p0)
+                                .repeatEntriesRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'meal',
+                        typedResults: items),
                   if (diariesRefs)
                     await $_getPrefetchedDataByColumns<Meal, $MealsTable, Diary,
                             $DiariesTable>(
@@ -11825,11 +12536,502 @@ typedef $$MealsTableProcessedTableManager = ProcessedTableManager<
     $$MealsTableUpdateCompanionBuilder,
     (Meal, $$MealsTableReferences),
     Meal,
-    PrefetchHooks Function({bool diariesRefs, bool mealFoodsRefs})>;
+    PrefetchHooks Function(
+        {bool repeatEntriesRefs, bool diariesRefs, bool mealFoodsRefs})>;
+typedef $$RepeatEntriesTableCreateCompanionBuilder = RepeatEntriesCompanion
+    Function({
+  Value<int> id,
+  Value<int?> food,
+  Value<int?> meal,
+  required double quantity,
+  required String unit,
+  required int weekdayMask,
+  required int hour,
+  required int minute,
+  required int nextDay,
+  required int endDay,
+});
+typedef $$RepeatEntriesTableUpdateCompanionBuilder = RepeatEntriesCompanion
+    Function({
+  Value<int> id,
+  Value<int?> food,
+  Value<int?> meal,
+  Value<double> quantity,
+  Value<String> unit,
+  Value<int> weekdayMask,
+  Value<int> hour,
+  Value<int> minute,
+  Value<int> nextDay,
+  Value<int> endDay,
+});
+
+final class $$RepeatEntriesTableReferences
+    extends BaseReferences<_$AppDatabase, $RepeatEntriesTable, RepeatEntry> {
+  $$RepeatEntriesTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $FoodsTable _foodTable(_$AppDatabase db) =>
+      db.foods.createAlias('repeat_entries__food__foods__id');
+
+  $$FoodsTableProcessedTableManager? get food {
+    final $_column = $_itemColumn<int>('food');
+    if ($_column == null) return null;
+    final manager = $$FoodsTableTableManager($_db, $_db.foods)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_foodTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $MealsTable _mealTable(_$AppDatabase db) =>
+      db.meals.createAlias('repeat_entries__meal__meals__id');
+
+  $$MealsTableProcessedTableManager? get meal {
+    final $_column = $_itemColumn<int>('meal');
+    if ($_column == null) return null;
+    final manager = $$MealsTableTableManager($_db, $_db.meals)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_mealTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$DiariesTable, List<Diary>> _diariesRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.diaries,
+          aliasName: 'repeat_entries__id__diaries__repeat_id');
+
+  $$DiariesTableProcessedTableManager get diariesRefs {
+    final manager = $$DiariesTableTableManager($_db, $_db.diaries)
+        .filter((f) => f.repeatId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_diariesRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$RepeatEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $RepeatEntriesTable> {
+  $$RepeatEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get quantity => $composableBuilder(
+      column: $table.quantity, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get unit => $composableBuilder(
+      column: $table.unit, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get weekdayMask => $composableBuilder(
+      column: $table.weekdayMask, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get hour => $composableBuilder(
+      column: $table.hour, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get minute => $composableBuilder(
+      column: $table.minute, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get nextDay => $composableBuilder(
+      column: $table.nextDay, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get endDay => $composableBuilder(
+      column: $table.endDay, builder: (column) => ColumnFilters(column));
+
+  $$FoodsTableFilterComposer get food {
+    final $$FoodsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.food,
+        referencedTable: $db.foods,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$FoodsTableFilterComposer(
+              $db: $db,
+              $table: $db.foods,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$MealsTableFilterComposer get meal {
+    final $$MealsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.meal,
+        referencedTable: $db.meals,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$MealsTableFilterComposer(
+              $db: $db,
+              $table: $db.meals,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<bool> diariesRefs(
+      Expression<bool> Function($$DiariesTableFilterComposer f) f) {
+    final $$DiariesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.diaries,
+        getReferencedColumn: (t) => t.repeatId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DiariesTableFilterComposer(
+              $db: $db,
+              $table: $db.diaries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$RepeatEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $RepeatEntriesTable> {
+  $$RepeatEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get quantity => $composableBuilder(
+      column: $table.quantity, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get unit => $composableBuilder(
+      column: $table.unit, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get weekdayMask => $composableBuilder(
+      column: $table.weekdayMask, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get hour => $composableBuilder(
+      column: $table.hour, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get minute => $composableBuilder(
+      column: $table.minute, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get nextDay => $composableBuilder(
+      column: $table.nextDay, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get endDay => $composableBuilder(
+      column: $table.endDay, builder: (column) => ColumnOrderings(column));
+
+  $$FoodsTableOrderingComposer get food {
+    final $$FoodsTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.food,
+        referencedTable: $db.foods,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$FoodsTableOrderingComposer(
+              $db: $db,
+              $table: $db.foods,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$MealsTableOrderingComposer get meal {
+    final $$MealsTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.meal,
+        referencedTable: $db.meals,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$MealsTableOrderingComposer(
+              $db: $db,
+              $table: $db.meals,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$RepeatEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RepeatEntriesTable> {
+  $$RepeatEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<double> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => column);
+
+  GeneratedColumn<String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
+
+  GeneratedColumn<int> get weekdayMask => $composableBuilder(
+      column: $table.weekdayMask, builder: (column) => column);
+
+  GeneratedColumn<int> get hour =>
+      $composableBuilder(column: $table.hour, builder: (column) => column);
+
+  GeneratedColumn<int> get minute =>
+      $composableBuilder(column: $table.minute, builder: (column) => column);
+
+  GeneratedColumn<int> get nextDay =>
+      $composableBuilder(column: $table.nextDay, builder: (column) => column);
+
+  GeneratedColumn<int> get endDay =>
+      $composableBuilder(column: $table.endDay, builder: (column) => column);
+
+  $$FoodsTableAnnotationComposer get food {
+    final $$FoodsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.food,
+        referencedTable: $db.foods,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$FoodsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.foods,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$MealsTableAnnotationComposer get meal {
+    final $$MealsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.meal,
+        referencedTable: $db.meals,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$MealsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.meals,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<T> diariesRefs<T extends Object>(
+      Expression<T> Function($$DiariesTableAnnotationComposer a) f) {
+    final $$DiariesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.diaries,
+        getReferencedColumn: (t) => t.repeatId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DiariesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.diaries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$RepeatEntriesTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $RepeatEntriesTable,
+    RepeatEntry,
+    $$RepeatEntriesTableFilterComposer,
+    $$RepeatEntriesTableOrderingComposer,
+    $$RepeatEntriesTableAnnotationComposer,
+    $$RepeatEntriesTableCreateCompanionBuilder,
+    $$RepeatEntriesTableUpdateCompanionBuilder,
+    (RepeatEntry, $$RepeatEntriesTableReferences),
+    RepeatEntry,
+    PrefetchHooks Function({bool food, bool meal, bool diariesRefs})> {
+  $$RepeatEntriesTableTableManager(_$AppDatabase db, $RepeatEntriesTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RepeatEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RepeatEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RepeatEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<int?> food = const Value.absent(),
+            Value<int?> meal = const Value.absent(),
+            Value<double> quantity = const Value.absent(),
+            Value<String> unit = const Value.absent(),
+            Value<int> weekdayMask = const Value.absent(),
+            Value<int> hour = const Value.absent(),
+            Value<int> minute = const Value.absent(),
+            Value<int> nextDay = const Value.absent(),
+            Value<int> endDay = const Value.absent(),
+          }) =>
+              RepeatEntriesCompanion(
+            id: id,
+            food: food,
+            meal: meal,
+            quantity: quantity,
+            unit: unit,
+            weekdayMask: weekdayMask,
+            hour: hour,
+            minute: minute,
+            nextDay: nextDay,
+            endDay: endDay,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<int?> food = const Value.absent(),
+            Value<int?> meal = const Value.absent(),
+            required double quantity,
+            required String unit,
+            required int weekdayMask,
+            required int hour,
+            required int minute,
+            required int nextDay,
+            required int endDay,
+          }) =>
+              RepeatEntriesCompanion.insert(
+            id: id,
+            food: food,
+            meal: meal,
+            quantity: quantity,
+            unit: unit,
+            weekdayMask: weekdayMask,
+            hour: hour,
+            minute: minute,
+            nextDay: nextDay,
+            endDay: endDay,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$RepeatEntriesTable, RepeatEntry>(table),
+                    $$RepeatEntriesTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: (
+              {food = false, meal = false, diariesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (diariesRefs) db.diaries],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (food) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.food,
+                    referencedTable:
+                        $$RepeatEntriesTableReferences._foodTable(db),
+                    referencedColumn:
+                        $$RepeatEntriesTableReferences._foodTable(db).id,
+                  ) as T;
+                }
+                if (meal) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.meal,
+                    referencedTable:
+                        $$RepeatEntriesTableReferences._mealTable(db),
+                    referencedColumn:
+                        $$RepeatEntriesTableReferences._mealTable(db).id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (diariesRefs)
+                    await $_getPrefetchedDataByColumns<RepeatEntry,
+                            $RepeatEntriesTable, Diary, $DiariesTable>(
+                        currentTable: table,
+                        referencedTable: $$RepeatEntriesTableReferences
+                            ._diariesRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$RepeatEntriesTableReferences(db, table, p0)
+                                .diariesRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'repeat_id',
+                        typedResults: items)
+                ];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$RepeatEntriesTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $RepeatEntriesTable,
+    RepeatEntry,
+    $$RepeatEntriesTableFilterComposer,
+    $$RepeatEntriesTableOrderingComposer,
+    $$RepeatEntriesTableAnnotationComposer,
+    $$RepeatEntriesTableCreateCompanionBuilder,
+    $$RepeatEntriesTableUpdateCompanionBuilder,
+    (RepeatEntry, $$RepeatEntriesTableReferences),
+    RepeatEntry,
+    PrefetchHooks Function({bool food, bool meal, bool diariesRefs})>;
 typedef $$DiariesTableCreateCompanionBuilder = DiariesCompanion Function({
   Value<int> id,
   Value<int?> food,
   Value<int?> meal,
+  Value<int?> repeatId,
   required DateTime created,
   required double quantity,
   required String unit,
@@ -11838,6 +13040,7 @@ typedef $$DiariesTableUpdateCompanionBuilder = DiariesCompanion Function({
   Value<int> id,
   Value<int?> food,
   Value<int?> meal,
+  Value<int?> repeatId,
   Value<DateTime> created,
   Value<double> quantity,
   Value<String> unit,
@@ -11870,6 +13073,20 @@ final class $$DiariesTableReferences
     final manager = $$MealsTableTableManager($_db, $_db.meals)
         .filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_mealTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $RepeatEntriesTable _repeatIdTable(_$AppDatabase db) =>
+      db.repeatEntries.createAlias('diaries__repeat_id__repeat_entries__id');
+
+  $$RepeatEntriesTableProcessedTableManager? get repeatId {
+    final $_column = $_itemColumn<int>('repeat_id');
+    if ($_column == null) return null;
+    final manager = $$RepeatEntriesTableTableManager($_db, $_db.repeatEntries)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_repeatIdTable($_db));
     if (item == null) return manager;
     return ProcessedTableManager(
         manager.$state.copyWith(prefetchedData: [item]));
@@ -11929,6 +13146,26 @@ class $$DiariesTableFilterComposer
             $$MealsTableFilterComposer(
               $db: $db,
               $table: $db.meals,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$RepeatEntriesTableFilterComposer get repeatId {
+    final $$RepeatEntriesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.repeatId,
+        referencedTable: $db.repeatEntries,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$RepeatEntriesTableFilterComposer(
+              $db: $db,
+              $table: $db.repeatEntries,
               $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
               joinBuilder: joinBuilder,
               $removeJoinBuilderFromRootComposer:
@@ -11998,6 +13235,26 @@ class $$DiariesTableOrderingComposer
             ));
     return composer;
   }
+
+  $$RepeatEntriesTableOrderingComposer get repeatId {
+    final $$RepeatEntriesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.repeatId,
+        referencedTable: $db.repeatEntries,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$RepeatEntriesTableOrderingComposer(
+              $db: $db,
+              $table: $db.repeatEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
 }
 
 class $$DiariesTableAnnotationComposer
@@ -12060,6 +13317,26 @@ class $$DiariesTableAnnotationComposer
             ));
     return composer;
   }
+
+  $$RepeatEntriesTableAnnotationComposer get repeatId {
+    final $$RepeatEntriesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.repeatId,
+        referencedTable: $db.repeatEntries,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$RepeatEntriesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.repeatEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
 }
 
 class $$DiariesTableTableManager extends RootTableManager<
@@ -12073,7 +13350,7 @@ class $$DiariesTableTableManager extends RootTableManager<
     $$DiariesTableUpdateCompanionBuilder,
     (Diary, $$DiariesTableReferences),
     Diary,
-    PrefetchHooks Function({bool food, bool meal})> {
+    PrefetchHooks Function({bool food, bool meal, bool repeatId})> {
   $$DiariesTableTableManager(_$AppDatabase db, $DiariesTable table)
       : super(TableManagerState(
           db: db,
@@ -12088,6 +13365,7 @@ class $$DiariesTableTableManager extends RootTableManager<
             Value<int> id = const Value.absent(),
             Value<int?> food = const Value.absent(),
             Value<int?> meal = const Value.absent(),
+            Value<int?> repeatId = const Value.absent(),
             Value<DateTime> created = const Value.absent(),
             Value<double> quantity = const Value.absent(),
             Value<String> unit = const Value.absent(),
@@ -12096,6 +13374,7 @@ class $$DiariesTableTableManager extends RootTableManager<
             id: id,
             food: food,
             meal: meal,
+            repeatId: repeatId,
             created: created,
             quantity: quantity,
             unit: unit,
@@ -12104,6 +13383,7 @@ class $$DiariesTableTableManager extends RootTableManager<
             Value<int> id = const Value.absent(),
             Value<int?> food = const Value.absent(),
             Value<int?> meal = const Value.absent(),
+            Value<int?> repeatId = const Value.absent(),
             required DateTime created,
             required double quantity,
             required String unit,
@@ -12112,6 +13392,7 @@ class $$DiariesTableTableManager extends RootTableManager<
             id: id,
             food: food,
             meal: meal,
+            repeatId: repeatId,
             created: created,
             quantity: quantity,
             unit: unit,
@@ -12122,7 +13403,8 @@ class $$DiariesTableTableManager extends RootTableManager<
                     $$DiariesTableReferences(db, table, e)
                   ))
               .toList(),
-          prefetchHooksCallback: ({food = false, meal = false}) {
+          prefetchHooksCallback: (
+              {food = false, meal = false, repeatId = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
@@ -12157,6 +13439,16 @@ class $$DiariesTableTableManager extends RootTableManager<
                         $$DiariesTableReferences._mealTable(db).id,
                   ) as T;
                 }
+                if (repeatId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.repeatId,
+                    referencedTable:
+                        $$DiariesTableReferences._repeatIdTable(db),
+                    referencedColumn:
+                        $$DiariesTableReferences._repeatIdTable(db).id,
+                  ) as T;
+                }
 
                 return state;
               },
@@ -12179,7 +13471,7 @@ typedef $$DiariesTableProcessedTableManager = ProcessedTableManager<
     $$DiariesTableUpdateCompanionBuilder,
     (Diary, $$DiariesTableReferences),
     Diary,
-    PrefetchHooks Function({bool food, bool meal})>;
+    PrefetchHooks Function({bool food, bool meal, bool repeatId})>;
 typedef $$WeightsTableCreateCompanionBuilder = WeightsCompanion Function({
   Value<int> id,
   required DateTime created,
@@ -13715,6 +15007,8 @@ class $AppDatabaseManager {
       $$FoodsTableTableManager(_db, _db.foods);
   $$MealsTableTableManager get meals =>
       $$MealsTableTableManager(_db, _db.meals);
+  $$RepeatEntriesTableTableManager get repeatEntries =>
+      $$RepeatEntriesTableTableManager(_db, _db.repeatEntries);
   $$DiariesTableTableManager get diaries =>
       $$DiariesTableTableManager(_db, _db.diaries);
   $$WeightsTableTableManager get weights =>

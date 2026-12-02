@@ -123,7 +123,7 @@ List<Widget> getDataSettings({
     if (l10n.openFoodFacts.toLowerCase().contains(term))
       const OpenFoodFactsLogin(),
     const SizedBox(height: 8),
-    if (l10n.shareDatabase.toLowerCase().contains(term))
+    if (!kIsWeb && l10n.shareDatabase.toLowerCase().contains(term))
       TextButton.icon(
         onPressed: () async {
           final dbFolder = await getApplicationDocumentsDirectory();

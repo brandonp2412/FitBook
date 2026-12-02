@@ -755,7 +755,117 @@ class AppLocalizationsUk extends AppLocalizations {
   String get showFilters => 'Показати фільтри';
 
   @override
+  String get offPhotos => 'Фотографії (необов’язково)';
+
+  @override
+  String get offPhotoFront => 'Лицьова сторона продукту';
+
+  @override
+  String get offPhotoNutrition => 'Етикетка харчової цінності';
+
+  @override
+  String get offPhotoIngredients => 'Список інгредієнтів';
+
+  @override
+  String get offPhotoPackaging => 'Паковання';
+
+  @override
+  String get offPhotosPartial =>
+      'Продукт збережено. Не вдалося завантажити деякі фотографії.';
+
+  @override
+  String get offRetryPhotos => 'Повторити завантаження фотографій';
+
+  @override
+  String get offSubmitFood => 'Надіслати до Open Food Facts';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'Увійдіть в Open Food Facts, щоб надіслати дані.';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'Введіть дійсний штрихкод продукту (EAN або UPC).';
+
+  @override
+  String get offSubmitNameRequired => 'Введіть назву продукту.';
+
+  @override
+  String get offSubmitNutritionBasis => 'Харчова цінність на 100 г / 100 мл';
+
+  @override
+  String get offSubmitInvalidValue => 'Введіть дійсне невід’ємне число.';
+
+  @override
+  String get offSubmitBrand => 'Бренд (необов’язково)';
+
+  @override
+  String get offSubmitQuantity => 'Кількість в пакованні (необов’язково)';
+
+  @override
+  String get offSubmitIngredients => 'Інгредієнти (необов’язково)';
+
+  @override
+  String get offSubmitConfirmed => 'Надіслано до Open Food Facts';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'Для наявного продукту зазначено іншу або невідому основу розрахунку харчової цінності. Залиште поля харчової цінності порожніми, щоб надіслати інші дані, або змініть усю таблицю в Open Food Facts.';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts не підтвердив надсилання. Перевірте обліковий запис і підключення.';
+
+  @override
+  String get offSubmitReview => 'Підтвердити публічний внесок';
+
+  @override
   String get repeatEntry => 'Повторити запис';
+
+  @override
+  String get repeatingEntries => 'Повторювані записи';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'Повторюваний запис · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'Що $days';
+  }
+
+  @override
+  String get editRepeat => 'Редагувати повторюваний запис';
+
+  @override
+  String get repeatSaved => 'Повторюваний запис збережено';
+
+  @override
+  String get repeatStopped => 'Повторення зупинено';
+
+  @override
+  String get noRepeatingEntries => 'Немає повторюваних записів';
+
+  @override
+  String get stopRepeating => 'Зупинити повторення';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'Зупинити майбутні повторення? Наявні записи щоденника буде збережено.';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'Наступний запис: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return 'Повторюється до $date';
+  }
+
+  @override
+  String get repeatSaveFailed => 'Не вдалося зберегти повторюваний запис';
 
   @override
   String get timeOfDay => 'Час доби';

@@ -12,6 +12,7 @@ import 'package:fit_book/database/foods.dart';
 import 'package:fit_book/database/meal_foods.dart';
 import 'package:fit_book/database/meals.dart';
 import 'package:fit_book/database/metadata.dart';
+import 'package:fit_book/database/repeat_entries.dart';
 import 'package:fit_book/database/settings.dart';
 import 'package:fit_book/database/weights.dart';
 import 'package:fit_book/logging.dart';
@@ -34,6 +35,7 @@ part 'database.g.dart';
     Meals,
     MealFoods,
     BarcodeCache,
+    RepeatEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -125,6 +127,12 @@ class AppDatabase extends _$AppDatabase {
           }
           if (from < 59 && to >= 59) {
             await m.createTable(barcodeCache);
+          }
+          if (from < 60 && to >= 60) {
+            await m.createTable(repeatEntries);
+          }
+          if (from < 61 && to >= 61) {
+            await m.addColumn(diaries, diaries.repeatId);
           }
         });
 
@@ -610,5 +618,5 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 59;
+  int get schemaVersion => 61;
 }

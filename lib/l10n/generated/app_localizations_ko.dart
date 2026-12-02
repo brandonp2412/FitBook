@@ -717,7 +717,113 @@ class AppLocalizationsKo extends AppLocalizations {
   String get showFilters => '필터 표시';
 
   @override
+  String get offPhotos => '사진(선택 사항)';
+
+  @override
+  String get offPhotoFront => '제품 앞면';
+
+  @override
+  String get offPhotoNutrition => '영양 성분표';
+
+  @override
+  String get offPhotoIngredients => '원재료 표시';
+
+  @override
+  String get offPhotoPackaging => '포장';
+
+  @override
+  String get offPhotosPartial => '제품을 저장했습니다. 일부 사진을 업로드하지 못했습니다.';
+
+  @override
+  String get offRetryPhotos => '사진 업로드 다시 시도';
+
+  @override
+  String get offSubmitFood => 'Open Food Facts에 제출';
+
+  @override
+  String get offSubmitLoginRequired => '제출하려면 Open Food Facts에 로그인하세요.';
+
+  @override
+  String get offSubmitBarcodeInvalid => '유효한 제품 바코드(EAN 또는 UPC)를 입력하세요.';
+
+  @override
+  String get offSubmitNameRequired => '제품 이름을 입력하세요.';
+
+  @override
+  String get offSubmitNutritionBasis => '100 g / 100 ml당 영양 성분';
+
+  @override
+  String get offSubmitInvalidValue => '0 이상의 유효한 숫자를 입력하세요.';
+
+  @override
+  String get offSubmitBrand => '브랜드(선택 사항)';
+
+  @override
+  String get offSubmitQuantity => '포장 용량(선택 사항)';
+
+  @override
+  String get offSubmitIngredients => '원재료(선택 사항)';
+
+  @override
+  String get offSubmitConfirmed => 'Open Food Facts에 제출했습니다';
+
+  @override
+  String get offSubmitBasisConflict =>
+      '기존 제품의 영양 성분 기준이 다르거나 알 수 없습니다. 다른 정보만 제출하려면 영양 성분 입력란을 비워 두거나 Open Food Facts에서 전체 영양 성분표를 수정하세요.';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts에서 제출을 확인하지 못했습니다. 계정과 연결 상태를 확인하세요.';
+
+  @override
+  String get offSubmitReview => '공개 기여 확인';
+
+  @override
   String get repeatEntry => '기록 반복';
+
+  @override
+  String get repeatingEntries => '반복 기록';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return '반복 기록 · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return '매주 $days';
+  }
+
+  @override
+  String get editRepeat => '반복 기록 수정';
+
+  @override
+  String get repeatSaved => '반복 기록을 저장했습니다';
+
+  @override
+  String get repeatStopped => '반복을 중지했습니다';
+
+  @override
+  String get noRepeatingEntries => '반복 기록 없음';
+
+  @override
+  String get stopRepeating => '반복 중지';
+
+  @override
+  String get stopRepeatingConfirm => '앞으로의 반복을 중지할까요? 기존 일기 기록은 유지됩니다.';
+
+  @override
+  String repeatNextDate(String date) {
+    return '다음 기록: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return '$date까지 반복';
+  }
+
+  @override
+  String get repeatSaveFailed => '반복 기록을 저장하지 못했습니다';
 
   @override
   String get timeOfDay => '시간';

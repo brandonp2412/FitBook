@@ -739,7 +739,117 @@ class AppLocalizationsHi extends AppLocalizations {
   String get showFilters => 'फ़िल्टर दिखाएँ';
 
   @override
+  String get offPhotos => 'फ़ोटो (वैकल्पिक)';
+
+  @override
+  String get offPhotoFront => 'उत्पाद का सामने का भाग';
+
+  @override
+  String get offPhotoNutrition => 'पोषण लेबल';
+
+  @override
+  String get offPhotoIngredients => 'सामग्री लेबल';
+
+  @override
+  String get offPhotoPackaging => 'पैकेजिंग';
+
+  @override
+  String get offPhotosPartial =>
+      'उत्पाद सहेजा गया। कुछ फ़ोटो अपलोड नहीं हो सकीं।';
+
+  @override
+  String get offRetryPhotos => 'फ़ोटो फिर से अपलोड करें';
+
+  @override
+  String get offSubmitFood => 'Open Food Facts को भेजें';
+
+  @override
+  String get offSubmitLoginRequired =>
+      'डेटा भेजने के लिए Open Food Facts में साइन इन करें।';
+
+  @override
+  String get offSubmitBarcodeInvalid =>
+      'मान्य उत्पाद बारकोड (EAN या UPC) दर्ज करें।';
+
+  @override
+  String get offSubmitNameRequired => 'उत्पाद का नाम दर्ज करें।';
+
+  @override
+  String get offSubmitNutritionBasis => 'प्रति 100 ग्राम / 100 मिली पोषण';
+
+  @override
+  String get offSubmitInvalidValue => 'मान्य गैर-ऋणात्मक संख्या दर्ज करें।';
+
+  @override
+  String get offSubmitBrand => 'ब्रांड (वैकल्पिक)';
+
+  @override
+  String get offSubmitQuantity => 'पैकेट की मात्रा (वैकल्पिक)';
+
+  @override
+  String get offSubmitIngredients => 'सामग्री (वैकल्पिक)';
+
+  @override
+  String get offSubmitConfirmed => 'Open Food Facts को भेजा गया';
+
+  @override
+  String get offSubmitBasisConflict =>
+      'मौजूदा उत्पाद के पोषण का आधार अलग या अज्ञात है। अन्य जानकारी भेजने के लिए पोषण वाले फ़ील्ड खाली छोड़ें या Open Food Facts पर पूरी पोषण तालिका संपादित करें।';
+
+  @override
+  String get offSubmitFailed =>
+      'Open Food Facts ने सबमिशन की पुष्टि नहीं की। अपना खाता और कनेक्शन जाँचें।';
+
+  @override
+  String get offSubmitReview => 'सार्वजनिक योगदान की पुष्टि करें';
+
+  @override
   String get repeatEntry => 'प्रविष्टि दोहराएँ';
+
+  @override
+  String get repeatingEntries => 'दोहराई जाने वाली प्रविष्टियाँ';
+
+  @override
+  String repeatingEntryFrequency(String frequency) {
+    return 'दोहराई जाने वाली प्रविष्टि · $frequency';
+  }
+
+  @override
+  String repeatOnDays(String days) {
+    return 'हर $days';
+  }
+
+  @override
+  String get editRepeat => 'दोहराई जाने वाली प्रविष्टि संपादित करें';
+
+  @override
+  String get repeatSaved => 'दोहराई जाने वाली प्रविष्टि सहेजी गई';
+
+  @override
+  String get repeatStopped => 'दोहराव रोक दिया गया';
+
+  @override
+  String get noRepeatingEntries => 'कोई दोहराई जाने वाली प्रविष्टि नहीं';
+
+  @override
+  String get stopRepeating => 'दोहराव रोकें';
+
+  @override
+  String get stopRepeatingConfirm =>
+      'आगे के दोहराव रोकें? मौजूदा डायरी प्रविष्टियाँ बनी रहेंगी।';
+
+  @override
+  String repeatNextDate(String date) {
+    return 'अगली प्रविष्टि: $date';
+  }
+
+  @override
+  String repeatEndDate(String date) {
+    return '$date तक दोहराएँ';
+  }
+
+  @override
+  String get repeatSaveFailed => 'दोहराई जाने वाली प्रविष्टि नहीं सहेजी जा सकी';
 
   @override
   String get timeOfDay => 'दिन का समय';

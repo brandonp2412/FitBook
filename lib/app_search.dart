@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 /// by this amount so the first item clears the floating bar.
 const double appSearchHeight = 72;
 
-enum _AppSearchMenuAction { selectAll, settings, edit, favorite }
+enum _AppSearchMenuAction { selectAll, settings, edit, favorite, repeats }
 
 class AppSearch extends StatefulWidget {
   const AppSearch({
@@ -19,6 +19,7 @@ class AppSearch extends StatefulWidget {
     required this.onDelete,
     required this.onSelect,
     required this.onFavorite,
+    this.onRepeats,
     this.filter,
     this.ctrl,
   });
@@ -30,6 +31,7 @@ class AppSearch extends StatefulWidget {
   final VoidCallback onDelete;
   final VoidCallback onSelect;
   final VoidCallback onFavorite;
+  final VoidCallback? onRepeats;
   final Widget? filter;
   final TextEditingController? ctrl;
 
@@ -166,6 +168,15 @@ class _AppSearchState extends State<AppSearch> {
                                 title: Text(context.l10n.selectAll),
                               ),
                             ),
+                            if (widget.selected.isEmpty &&
+                                widget.onRepeats != null)
+                              PopupMenuItem(
+                                value: _AppSearchMenuAction.repeats,
+                                child: ListTile(
+                                  leading: const Icon(Icons.repeat),
+                                  title: Text(context.l10n.repeatingEntries),
+                                ),
+                              ),
                             if (widget.selected.isEmpty)
                               PopupMenuItem(
                                 value: _AppSearchMenuAction.settings,
@@ -196,6 +207,8 @@ class _AppSearchState extends State<AppSearch> {
                         switch (action) {
                           case _AppSearchMenuAction.selectAll:
                             widget.onSelect();
+                          case _AppSearchMenuAction.repeats:
+                            widget.onRepeats?.call();
                           case _AppSearchMenuAction.settings:
                             await Navigator.of(
                               context,
