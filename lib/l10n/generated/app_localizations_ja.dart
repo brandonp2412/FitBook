@@ -878,7 +878,20 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'データベースの作成またはアップグレード中に問題が発生しました。通常は、記録を削除して作り直すことで修正できます。';
+      'データベースの作成またはアップグレード中に問題が発生しました。まず再試行してください。それでも失敗する場合は、バックアップをエクスポートして問題を報告してください。データベースを削除すると記録は消去されます。';
+
+  @override
+  String get cannotOpenDatabase => 'データベースを開けません';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook はデータベースファイルを開けなかったため、記録を表示できません。何も削除されていません。ファイルの読み書きができることを確認して、もう一度お試しください。再インストールやアプリのデータ消去を行うと、記録が失われる可能性があります。';
+
+  @override
+  String get databaseFile => 'データベースファイル';
+
+  @override
+  String get tryAgain => '再試行';
 
   @override
   String get errorMessage => 'エラーメッセージ:';

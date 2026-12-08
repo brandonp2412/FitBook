@@ -906,7 +906,20 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'আপনার ডেটাবেস তৈরি বা আপগ্রেড করার সময় কিছু সমস্যা হয়েছে। সাধারণত রেকর্ডগুলো মুছে আবার তৈরি করলে এটি ঠিক করা যায়।';
+      'আপনার ডেটাবেস তৈরি বা আপগ্রেড করার সময় সমস্যা হয়েছে। প্রথমে আবার চেষ্টা করুন। তবুও ব্যর্থ হলে ব্যাকআপ এক্সপোর্ট করুন এবং সমস্যাটি জানান। ডেটাবেস মুছলে আপনার রেকর্ড মুছে যাবে।';
+
+  @override
+  String get cannotOpenDatabase => 'আপনার ডেটাবেস খোলা যাচ্ছে না';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook ডেটাবেস ফাইলটি খুলতে পারেনি, তাই আপনার রেকর্ড দেখানো যাচ্ছে না। কিছুই মুছে ফেলা হয়নি। ফাইলটি পড়া ও লেখা যায় কিনা দেখুন, তারপর আবার চেষ্টা করুন। অ্যাপ আবার ইনস্টল করলে বা অ্যাপের ডেটা মুছলে আপনার রেকর্ড হারিয়ে যেতে পারে।';
+
+  @override
+  String get databaseFile => 'ডেটাবেস ফাইল';
+
+  @override
+  String get tryAgain => 'আবার চেষ্টা করুন';
 
   @override
   String get errorMessage => 'ত্রুটির বার্তা:';

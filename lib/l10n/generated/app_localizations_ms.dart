@@ -905,7 +905,20 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'Sesuatu berlaku semasa mencipta atau menaik taraf pangkalan data anda. Biasanya ini boleh dibaiki dengan memadam dan mencipta semula rekod anda.';
+      'Berlaku masalah semasa mencipta atau menaik taraf pangkalan data anda. Cuba lagi dahulu. Jika masih gagal, eksport sandaran dan laporkan masalah itu. Memadamkan pangkalan data akan menghapuskan rekod anda.';
+
+  @override
+  String get cannotOpenDatabase => 'Pangkalan data tidak dapat dibuka';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook tidak dapat membuka fail pangkalan data, jadi rekod anda tidak dapat dipaparkan. Tiada apa-apa yang dipadamkan. Pastikan fail boleh dibaca dan ditulis, kemudian cuba lagi. Memasang semula atau mengosongkan data aplikasi boleh memadamkan rekod anda.';
+
+  @override
+  String get databaseFile => 'Fail pangkalan data';
+
+  @override
+  String get tryAgain => 'Cuba lagi';
 
   @override
   String get errorMessage => 'Mesej ralat:';

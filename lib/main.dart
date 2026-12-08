@@ -48,66 +48,81 @@ void main() {
       await CrashLogger.install(fileName: 'fitbook-crash.log');
       installTalkerErrorHandlers();
       talker.info('Starting FitBook');
-
-      Setting settings;
-      try {
-        settings = await (db.settings.select()).getSingle();
-      } catch (error) {
-        talker.handle(error, StackTrace.current, 'Database migration failed');
-        return runApp(FailedMigrationsPage(error: error));
-      }
-
-      final state = SettingsState(settings);
-      talker.info('Loaded application settings');
-
-      // Notification taps must be registered in the UI isolate, including
-      // launches from a terminated state and when reminders are now disabled.
-      try {
-        await initializeReminderNotificationNavigation();
-      } catch (error, stack) {
-        talker.handle(
-          error,
-          stack,
-          'Unable to initialize notification routing',
-        );
-      }
-
-      // Configure background checks without delaying the first frame.
-      unawaited(
-        (settings.reminders ? setupReminders : cancelReminders)().catchError((
-          Object error,
-          StackTrace stack,
-        ) {
-          talker.handle(error, stack, 'Unable to configure meal reminders');
-        }),
-      );
-
-      runApp(appProviders(state));
-
-      try {
-        final pkgInfo = await PackageInfo.fromPlatform();
-        OpenFoodAPIConfiguration.userAgent = UserAgent(
-          name: '${pkgInfo.appName}/${pkgInfo.version} (brandon@presley.nz)',
-          url: 'https://github.com/brandonp2412/FitBook',
-        );
-        OpenFoodAPIConfiguration.globalUser = User(
-          userId: state.value.offLogin ?? '',
-          password: state.value.offPassword ?? '',
-        );
-        talker.info('Configured Open Food Facts client for ${pkgInfo.version}');
-      } catch (error, stackTrace) {
-        talker.handle(
-          error,
-          stackTrace,
-          'Unable to configure Open Food Facts client',
-        );
-      }
+      await startApp();
     },
     (error, stack) {
       talker.handle(error, stack, 'Uncaught zone error');
       CrashLogger.instance?.record(error, stack, context: 'zone');
     },
   );
+}
+
+Future<void> startApp() async {
+  Setting settings;
+  try {
+    settings = await (db.settings.select()).getSingle();
+  } catch (error, stack) {
+    talker.handle(error, stack, 'Unable to load database');
+    return runApp(
+      FailedMigrationsPage(error: error, onRetry: retryDatabase),
+    );
+  }
+
+  final state = SettingsState(settings);
+  talker.info('Loaded application settings');
+
+  // Notification taps must be registered in the UI isolate, including
+  // launches from a terminated state and when reminders are now disabled.
+  try {
+    await initializeReminderNotificationNavigation();
+  } catch (error, stack) {
+    talker.handle(
+      error,
+      stack,
+      'Unable to initialize notification routing',
+    );
+  }
+
+  // Configure background checks without delaying the first frame.
+  unawaited(
+    (settings.reminders ? setupReminders : cancelReminders)().catchError((
+      Object error,
+      StackTrace stack,
+    ) {
+      talker.handle(error, stack, 'Unable to configure meal reminders');
+    }),
+  );
+
+  runApp(appProviders(state));
+
+  try {
+    final pkgInfo = await PackageInfo.fromPlatform();
+    OpenFoodAPIConfiguration.userAgent = UserAgent(
+      name: '${pkgInfo.appName}/${pkgInfo.version} (brandon@presley.nz)',
+      url: 'https://github.com/brandonp2412/FitBook',
+    );
+    OpenFoodAPIConfiguration.globalUser = User(
+      userId: state.value.offLogin ?? '',
+      password: state.value.offPassword ?? '',
+    );
+    talker.info('Configured Open Food Facts client for ${pkgInfo.version}');
+  } catch (error, stackTrace) {
+    talker.handle(
+      error,
+      stackTrace,
+      'Unable to configure Open Food Facts client',
+    );
+  }
+}
+
+Future<void> retryDatabase() async {
+  try {
+    await db.close();
+  } catch (error, stack) {
+    talker.handle(error, stack, 'Unable to close failed database');
+  }
+  db = AppDatabase();
+  await startApp();
 }
 
 Widget appProviders(SettingsState state) => MultiProvider(

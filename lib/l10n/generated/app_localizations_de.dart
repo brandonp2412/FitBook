@@ -910,7 +910,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'Beim Erstellen oder Aktualisieren deiner Datenbank ist ein Fehler aufgetreten. Normalerweise lässt sich das beheben, indem du deine Einträge löschst und neu erstellst.';
+      'Beim Erstellen oder Aktualisieren deiner Datenbank ist ein Fehler aufgetreten. Versuche es zuerst erneut. Wenn es weiterhin fehlschlägt, exportiere eine Sicherung und melde das Problem. Das Löschen der Datenbank entfernt deine Einträge.';
+
+  @override
+  String get cannotOpenDatabase => 'Datenbank kann nicht geöffnet werden';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook konnte die Datenbankdatei nicht öffnen und kann deine Einträge deshalb nicht anzeigen. Nichts wurde gelöscht. Prüfe, ob die Datei gelesen und beschrieben werden kann, und versuche es dann erneut. Eine Neuinstallation oder das Löschen der App-Daten kann deine Einträge entfernen.';
+
+  @override
+  String get databaseFile => 'Datenbankdatei';
+
+  @override
+  String get tryAgain => 'Erneut versuchen';
 
   @override
   String get errorMessage => 'Fehlermeldung:';

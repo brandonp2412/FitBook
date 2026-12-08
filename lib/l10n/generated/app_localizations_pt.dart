@@ -908,7 +908,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'Ocorreu um problema ao criar ou atualizar a base de dados. Normalmente, pode corrigi-lo eliminando e voltando a criar os registos.';
+      'Algo deu errado ao criar ou atualizar seu banco de dados. Primeiro tente novamente. Se continuar falhando, exporte um backup e relate o problema. Excluir o banco de dados apaga seus registros.';
+
+  @override
+  String get cannotOpenDatabase => 'Não é possível abrir o banco de dados';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'O FitBook não conseguiu abrir o arquivo do banco de dados, por isso não pode mostrar seus registros. Nada foi excluído. Verifique se o arquivo pode ser lido e gravado e tente novamente. Reinstalar o app ou limpar os dados dele pode apagar seus registros.';
+
+  @override
+  String get databaseFile => 'Arquivo do banco de dados';
+
+  @override
+  String get tryAgain => 'Tentar novamente';
 
   @override
   String get errorMessage => 'Mensagem de erro:';
@@ -2547,7 +2560,20 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get failedMigrationsDescription =>
-      'Ocorreu um problema ao criar ou atualizar o banco de dados. Normalmente, isso pode ser corrigido excluindo e recriando os registros.';
+      'Algo deu errado ao criar ou atualizar seu banco de dados. Primeiro tente novamente. Se continuar falhando, exporte um backup e relate o problema. Excluir o banco de dados apaga seus registros.';
+
+  @override
+  String get cannotOpenDatabase => 'Não é possível abrir o banco de dados';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'O FitBook não conseguiu abrir o arquivo do banco de dados, por isso não pode mostrar seus registros. Nada foi excluído. Verifique se o arquivo pode ser lido e gravado e tente novamente. Reinstalar o app ou limpar os dados dele pode apagar seus registros.';
+
+  @override
+  String get databaseFile => 'Arquivo do banco de dados';
+
+  @override
+  String get tryAgain => 'Tentar novamente';
 
   @override
   String get errorMessage => 'Mensagem de erro:';
@@ -4190,7 +4216,20 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get failedMigrationsDescription =>
-      'Ocorreu um problema ao criar ou atualizar a base de dados. Normalmente, pode corrigi-lo eliminando e voltando a criar os registos.';
+      'Ocorreu um problema ao criar ou atualizar a sua base de dados. Primeiro tente novamente. Se continuar a falhar, exporte uma cópia de segurança e comunique o problema. Eliminar a base de dados apaga os seus registos.';
+
+  @override
+  String get cannotOpenDatabase => 'Não é possível abrir a base de dados';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'O FitBook não conseguiu abrir o ficheiro da base de dados, por isso não pode mostrar os seus registos. Nada foi eliminado. Verifique se o ficheiro pode ser lido e escrito e tente novamente. Reinstalar a aplicação ou limpar os respetivos dados pode apagar os seus registos.';
+
+  @override
+  String get databaseFile => 'Ficheiro da base de dados';
+
+  @override
+  String get tryAgain => 'Tentar novamente';
 
   @override
   String get errorMessage => 'Mensagem de erro:';

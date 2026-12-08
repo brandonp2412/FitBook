@@ -904,7 +904,20 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'هنگام ایجاد یا ارتقای پایگاه داده مشکلی رخ داد. معمولاً با حذف و ایجاد دوباره رکوردها می‌توان آن را برطرف کرد.';
+      'هنگام ساخت یا ارتقای پایگاه داده مشکلی پیش آمد. ابتدا دوباره تلاش کنید. اگر همچنان ناموفق بود، از داده‌ها پشتیبان بگیرید و مشکل را گزارش دهید. حذف پایگاه داده سوابق شما را پاک می‌کند.';
+
+  @override
+  String get cannotOpenDatabase => 'پایگاه داده باز نمی‌شود';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook نتوانست فایل پایگاه داده را باز کند، بنابراین سوابق شما قابل نمایش نیست. چیزی حذف نشده است. بررسی کنید که فایل قابل خواندن و نوشتن باشد و دوباره تلاش کنید. نصب دوباره یا پاک کردن داده‌های برنامه ممکن است سوابق شما را از بین ببرد.';
+
+  @override
+  String get databaseFile => 'فایل پایگاه داده';
+
+  @override
+  String get tryAgain => 'تلاش دوباره';
 
   @override
   String get errorMessage => 'پیام خطا:';

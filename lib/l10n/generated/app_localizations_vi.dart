@@ -903,7 +903,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'Đã xảy ra lỗi khi tạo hoặc nâng cấp cơ sở dữ liệu của bạn. Thông thường, điều này có thể được khắc phục bằng cách xóa và tạo lại hồ sơ của quý vị.';
+      'Đã xảy ra lỗi khi tạo hoặc nâng cấp cơ sở dữ liệu. Trước hết hãy thử lại. Nếu vẫn lỗi, hãy xuất bản sao lưu và báo cáo sự cố. Xóa cơ sở dữ liệu sẽ xóa dữ liệu của bạn.';
+
+  @override
+  String get cannotOpenDatabase => 'Không thể mở cơ sở dữ liệu';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook không mở được tệp cơ sở dữ liệu nên không thể hiển thị dữ liệu của bạn. Chưa có gì bị xóa. Hãy kiểm tra xem tệp có đọc và ghi được không, rồi thử lại. Cài đặt lại hoặc xóa dữ liệu ứng dụng có thể làm mất dữ liệu của bạn.';
+
+  @override
+  String get databaseFile => 'Tệp cơ sở dữ liệu';
+
+  @override
+  String get tryAgain => 'Thử lại';
 
   @override
   String get errorMessage => 'Thông báo lỗi:';

@@ -906,7 +906,20 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'Er ging iets mis bij het maken of bijwerken van de database. Meestal kun je dit oplossen door je records te verwijderen en opnieuw aan te maken.';
+      'Er ging iets mis bij het aanmaken of bijwerken van je database. Probeer het eerst opnieuw. Blijft het mislukken, exporteer dan een back-up en meld het probleem. Als je de database verwijdert, worden je gegevens gewist.';
+
+  @override
+  String get cannotOpenDatabase => 'Kan je database niet openen';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook kon het databasebestand niet openen en kan je gegevens daarom niet tonen. Er is niets verwijderd. Controleer of het bestand gelezen en beschreven kan worden en probeer het opnieuw. Opnieuw installeren of app-gegevens wissen kan je gegevens verwijderen.';
+
+  @override
+  String get databaseFile => 'Databasebestand';
+
+  @override
+  String get tryAgain => 'Opnieuw proberen';
 
   @override
   String get errorMessage => 'Foutmelding:';

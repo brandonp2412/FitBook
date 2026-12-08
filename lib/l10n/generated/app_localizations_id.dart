@@ -904,7 +904,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'Ada yang tidak beres saat membuat atau mengupgrade database Anda. Biasanya hal ini dapat diperbaiki dengan menghapus dan membuat ulang catatan Anda.';
+      'Terjadi masalah saat membuat atau memperbarui database Anda. Coba lagi terlebih dahulu. Jika masih gagal, ekspor cadangan dan laporkan masalahnya. Menghapus database akan menghilangkan catatan Anda.';
+
+  @override
+  String get cannotOpenDatabase => 'Database tidak bisa dibuka';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook tidak bisa membuka berkas database, sehingga catatan Anda tidak dapat ditampilkan. Tidak ada yang dihapus. Pastikan berkas bisa dibaca dan ditulis, lalu coba lagi. Menginstal ulang atau menghapus data aplikasi dapat menghilangkan catatan Anda.';
+
+  @override
+  String get databaseFile => 'Berkas database';
+
+  @override
+  String get tryAgain => 'Coba lagi';
 
   @override
   String get errorMessage => 'Pesan kesalahan:';

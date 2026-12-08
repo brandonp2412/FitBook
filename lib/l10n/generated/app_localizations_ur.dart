@@ -904,7 +904,20 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'آپ کا ڈیٹابیس بناتے یا اپ گریڈ کرتے وقت کچھ غلط ہو گیا۔ عموماً ریکارڈز حذف کر کے دوبارہ بنانے سے یہ مسئلہ حل ہو جاتا ہے۔';
+      'آپ کا ڈیٹا بیس بناتے یا اپ گریڈ کرتے وقت کچھ غلط ہو گیا۔ پہلے دوبارہ کوشش کریں۔ اگر پھر بھی ناکام ہو تو بیک اپ برآمد کریں اور مسئلے کی اطلاع دیں۔ ڈیٹا بیس حذف کرنے سے آپ کا ریکارڈ مٹ جاتا ہے۔';
+
+  @override
+  String get cannotOpenDatabase => 'آپ کا ڈیٹا بیس نہیں کھل سکا';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook ڈیٹا بیس فائل نہیں کھول سکا، اس لیے آپ کا ریکارڈ نہیں دکھایا جا سکتا۔ کچھ بھی حذف نہیں ہوا۔ دیکھیں کہ فائل پڑھی اور لکھی جا سکتی ہے، پھر دوبارہ کوشش کریں۔ ایپ دوبارہ انسٹال کرنے یا اس کا ڈیٹا صاف کرنے سے آپ کا ریکارڈ مٹ سکتا ہے۔';
+
+  @override
+  String get databaseFile => 'ڈیٹا بیس فائل';
+
+  @override
+  String get tryAgain => 'دوبارہ کوشش کریں';
 
   @override
   String get errorMessage => 'خرابی کا پیغام:';

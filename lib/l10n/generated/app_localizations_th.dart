@@ -896,7 +896,20 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'เกิดข้อผิดพลาดขณะสร้างหรืออัปเกรดฐานข้อมูล โดยปกติแก้ได้ด้วยการลบและสร้างระเบียนใหม่';
+      'เกิดข้อผิดพลาดขณะสร้างหรืออัปเกรดฐานข้อมูล ให้ลองอีกครั้งก่อน หากยังไม่สำเร็จ ให้ส่งออกข้อมูลสำรองและรายงานปัญหา การลบฐานข้อมูลจะลบบันทึกของคุณ';
+
+  @override
+  String get cannotOpenDatabase => 'เปิดฐานข้อมูลไม่ได้';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook เปิดไฟล์ฐานข้อมูลไม่ได้ จึงแสดงบันทึกของคุณไม่ได้ ยังไม่มีข้อมูลใดถูกลบ ตรวจสอบว่าไฟล์อ่านและเขียนได้ แล้วลองอีกครั้ง การติดตั้งใหม่หรือล้างข้อมูลแอปอาจทำให้บันทึกของคุณหายไป';
+
+  @override
+  String get databaseFile => 'ไฟล์ฐานข้อมูล';
+
+  @override
+  String get tryAgain => 'ลองอีกครั้ง';
 
   @override
   String get errorMessage => 'ข้อความข้อผิดพลาด:';

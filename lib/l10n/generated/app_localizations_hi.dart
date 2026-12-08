@@ -905,7 +905,20 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'डेटाबेस बनाते या अपग्रेड करते समय कुछ गड़बड़ हुई। आम तौर पर रिकॉर्ड हटाकर और फिर से बनाकर इसे ठीक किया जा सकता है।';
+      'आपका डेटाबेस बनाते या अपग्रेड करते समय कुछ गड़बड़ हुई। पहले दोबारा कोशिश करें। अगर फिर भी विफल हो, तो बैकअप निर्यात करें और समस्या की रिपोर्ट करें। डेटाबेस हटाने से आपके रिकॉर्ड मिट जाते हैं।';
+
+  @override
+  String get cannotOpenDatabase => 'आपका डेटाबेस नहीं खुल सका';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook डेटाबेस फ़ाइल नहीं खोल सका, इसलिए आपके रिकॉर्ड नहीं दिखाए जा सकते। कुछ भी हटाया नहीं गया है। जांचें कि फ़ाइल पढ़ी और लिखी जा सकती है, फिर दोबारा कोशिश करें। ऐप दोबारा इंस्टॉल करने या उसका डेटा साफ़ करने से आपके रिकॉर्ड मिट सकते हैं।';
+
+  @override
+  String get databaseFile => 'डेटाबेस फ़ाइल';
+
+  @override
+  String get tryAgain => 'दोबारा कोशिश करें';
 
   @override
   String get errorMessage => 'त्रुटि संदेश:';

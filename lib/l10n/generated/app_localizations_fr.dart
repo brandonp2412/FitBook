@@ -910,7 +910,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'Un problème est survenu lors de la création ou de la mise à niveau de la base de données. En général, vous pouvez le corriger en supprimant puis en recréant vos enregistrements.';
+      'Un problème est survenu lors de la création ou de la mise à jour de votre base de données. Réessayez d\'abord. Si l\'échec persiste, exportez une sauvegarde et signalez le problème. Supprimer la base de données efface vos enregistrements.';
+
+  @override
+  String get cannotOpenDatabase => 'Impossible d\'ouvrir votre base de données';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook n\'a pas pu ouvrir le fichier de la base de données et ne peut donc pas afficher vos données. Rien n\'a été supprimé. Vérifiez que le fichier peut être lu et modifié, puis réessayez. Réinstaller l\'application ou effacer ses données pourrait supprimer vos enregistrements.';
+
+  @override
+  String get databaseFile => 'Fichier de la base de données';
+
+  @override
+  String get tryAgain => 'Réessayer';
 
   @override
   String get errorMessage => 'Message d’erreur :';

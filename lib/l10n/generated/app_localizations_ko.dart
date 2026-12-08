@@ -878,7 +878,20 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      '데이터베이스를 만들거나 업그레이드하는 중 문제가 발생했습니다. 일반적으로 기록을 삭제한 뒤 다시 만들면 해결할 수 있습니다.';
+      '데이터베이스를 만들거나 업그레이드하는 중에 문제가 발생했습니다. 먼저 다시 시도하세요. 계속 실패하면 백업을 내보내고 문제를 신고하세요. 데이터베이스를 삭제하면 기록이 지워집니다.';
+
+  @override
+  String get cannotOpenDatabase => '데이터베이스를 열 수 없습니다';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook이 데이터베이스 파일을 열지 못해 기록을 표시할 수 없습니다. 삭제된 것은 없습니다. 파일을 읽고 쓸 수 있는지 확인한 후 다시 시도하세요. 앱을 다시 설치하거나 앱 데이터를 지우면 기록이 삭제될 수 있습니다.';
+
+  @override
+  String get databaseFile => '데이터베이스 파일';
+
+  @override
+  String get tryAgain => '다시 시도';
 
   @override
   String get errorMessage => '오류 메시지:';

@@ -902,7 +902,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failedMigrationsDescription =>
-      'Something went wrong when creating or upgrading your database. Usually this can be fixed by deleting and re-creating your records.';
+      'Something went wrong when creating or upgrading your database. Try again first. If it keeps failing, export a backup and report the problem. Deleting the database erases your records.';
+
+  @override
+  String get cannotOpenDatabase => 'Can\'t open your database';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook couldn\'t open its database file, so your records can\'t be shown. Nothing has been deleted. Check that the file can be read and written, then try again. Reinstalling or clearing app data could erase your records.';
+
+  @override
+  String get databaseFile => 'Database file';
+
+  @override
+  String get tryAgain => 'Try again';
 
   @override
   String get errorMessage => 'Error message:';

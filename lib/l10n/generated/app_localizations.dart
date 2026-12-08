@@ -1739,8 +1739,32 @@ abstract class AppLocalizations {
   /// No description provided for @failedMigrationsDescription.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong when creating or upgrading your database. Usually this can be fixed by deleting and re-creating your records.'**
+  /// **'Something went wrong when creating or upgrading your database. Try again first. If it keeps failing, export a backup and report the problem. Deleting the database erases your records.'**
   String get failedMigrationsDescription;
+
+  /// No description provided for @cannotOpenDatabase.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t open your database'**
+  String get cannotOpenDatabase;
+
+  /// No description provided for @cannotOpenDatabaseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'FitBook couldn\'t open its database file, so your records can\'t be shown. Nothing has been deleted. Check that the file can be read and written, then try again. Reinstalling or clearing app data could erase your records.'**
+  String get cannotOpenDatabaseDescription;
+
+  /// No description provided for @databaseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Database file'**
+  String get databaseFile;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
 
   /// No description provided for @errorMessage.
   ///

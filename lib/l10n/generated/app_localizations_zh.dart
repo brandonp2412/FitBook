@@ -872,7 +872,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get failedMigrations => '迁移失败';
 
   @override
-  String get failedMigrationsDescription => '创建或升级数据库时出现问题。通常可以通过删除并重新创建记录来修复。';
+  String get failedMigrationsDescription =>
+      '创建或升级数据库时出错。请先重试。如果仍然失败，请导出备份并报告问题。删除数据库会清除你的记录。';
+
+  @override
+  String get cannotOpenDatabase => '无法打开数据库';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook 无法打开数据库文件，因此无法显示你的记录。没有删除任何内容。请确认该文件可以读写，然后重试。重新安装应用或清除应用数据可能会抹掉你的记录。';
+
+  @override
+  String get databaseFile => '数据库文件';
+
+  @override
+  String get tryAgain => '重试';
 
   @override
   String get errorMessage => '错误信息：';
@@ -2452,7 +2466,21 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get failedMigrations => '迁移失败';
 
   @override
-  String get failedMigrationsDescription => '创建或升级数据库时出现问题。通常可以通过删除并重新创建记录来修复。';
+  String get failedMigrationsDescription =>
+      '创建或升级数据库时出错。请先重试。如果仍然失败，请导出备份并报告问题。删除数据库会清除你的记录。';
+
+  @override
+  String get cannotOpenDatabase => '无法打开数据库';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook 无法打开数据库文件，因此无法显示你的记录。没有删除任何内容。请确认该文件可以读写，然后重试。重新安装应用或清除应用数据可能会抹掉你的记录。';
+
+  @override
+  String get databaseFile => '数据库文件';
+
+  @override
+  String get tryAgain => '重试';
 
   @override
   String get errorMessage => '错误信息：';
@@ -4032,7 +4060,21 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get failedMigrations => '遷移失敗';
 
   @override
-  String get failedMigrationsDescription => '建立或升級資料庫時出現問題。通常可以透過刪除並重新建立記錄來修復。';
+  String get failedMigrationsDescription =>
+      '建立或升級資料庫時發生錯誤。請先再試一次。如果仍然失敗，請匯出備份並回報問題。刪除資料庫會清除你的紀錄。';
+
+  @override
+  String get cannotOpenDatabase => '無法開啟資料庫';
+
+  @override
+  String get cannotOpenDatabaseDescription =>
+      'FitBook 無法開啟資料庫檔案，因此無法顯示你的紀錄。沒有刪除任何內容。請確認該檔案可以讀寫，然後再試一次。重新安裝應用程式或清除應用程式資料可能會清掉你的紀錄。';
+
+  @override
+  String get databaseFile => '資料庫檔案';
+
+  @override
+  String get tryAgain => '再試一次';
 
   @override
   String get errorMessage => '錯誤資訊：';
