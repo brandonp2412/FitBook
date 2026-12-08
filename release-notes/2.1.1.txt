@@ -1,5 +1,5 @@
 Add repeating diary entries and submit foods to Open Food Facts.
-See full nutrient details, with faster food search and simpler food creation.
+See full nutrient details. Food search now uses the newer Open Food Facts search, and adding food is simpler.
 Automatic Android backups are more reliable.
 Scanned barcodes now save properly without creating duplicate foods.
 Tapping a reminder opens the diary.
