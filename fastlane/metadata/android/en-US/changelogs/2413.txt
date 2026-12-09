@@ -1,0 +1,1 @@
+Graph tooltips now follow your app's color scheme, so they stay readable in light and dark themes. Added a light-mode launcher icon.

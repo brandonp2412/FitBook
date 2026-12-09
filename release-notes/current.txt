@@ -1,7 +1,1 @@
-Add repeating diary entries and submit foods to Open Food Facts.
-See full nutrient details. Food search now uses the newer Open Food Facts search, and adding food is simpler.
-Automatic Android backups are more reliable.
-Scanned barcodes now save properly without creating duplicate foods.
-Tapping a reminder opens the diary.
-Take webcam photos on the web.
-If the database fails to open, you can retry without deleting anything.
+Graph tooltips now follow your app's color scheme, so they stay readable in light and dark themes. Added a light-mode launcher icon.
