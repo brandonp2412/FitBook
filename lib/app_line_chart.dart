@@ -437,6 +437,7 @@ class _AppLineChartInteractionState extends State<_AppLineChartInteraction> {
   @override
   Widget build(BuildContext context) {
     final theme = DrafterTheme.of(context);
+    final colors = Theme.of(context).colorScheme;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -474,6 +475,7 @@ class _AppLineChartInteractionState extends State<_AppLineChartInteraction> {
                           activeIndex: _activeIndex,
                           scene: scene,
                           theme: theme,
+                          colors: colors,
                           tooltipText: widget.tooltipText,
                         ),
                       ),
@@ -493,12 +495,14 @@ class _AppLineTooltipPainter extends CustomPainter {
   final ValueNotifier<int?> activeIndex;
   final ChartScene scene;
   final DrafterThemeColors theme;
+  final ColorScheme colors;
   final String Function(int index, double value) tooltipText;
 
   _AppLineTooltipPainter({
     required this.activeIndex,
     required this.scene,
     required this.theme,
+    required this.colors,
     required this.tooltipText,
   }) : super(repaint: activeIndex);
 
@@ -529,7 +533,7 @@ class _AppLineTooltipPainter extends CustomPainter {
     final text = tooltipText(highest.index, highest.value);
     final textWidth = measureChartText(
       text,
-      color: theme.tooltipText,
+      color: colors.onSurface,
       fontSize: _tooltipFontSize,
     );
     final tooltipWidth = textWidth + _tooltipPadding * 2;
@@ -542,18 +546,22 @@ class _AppLineTooltipPainter extends CustomPainter {
       rowCount: 1,
     ).clamp(0.0, max(0.0, size.height - tooltipHeight)).toDouble();
 
+    final box = RRect.fromRectAndRadius(
+      Rect.fromLTWH(left, top, tooltipWidth, tooltipHeight),
+      const Radius.circular(8),
+    );
+    canvas.drawRRect(box, Paint()..color = colors.surfaceContainerHighest);
     canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(left, top, tooltipWidth, tooltipHeight),
-        const Radius.circular(8),
-      ),
-      Paint()..color = theme.tooltipBackground,
+      box,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..color = colors.outlineVariant,
     );
     drawChartText(
       canvas,
       text,
       Offset(left + _tooltipPadding, top + tooltipHeight / 2),
-      color: theme.tooltipText,
+      color: colors.onSurface,
       fontSize: _tooltipFontSize,
       v: VAlign.center,
     );
@@ -563,6 +571,7 @@ class _AppLineTooltipPainter extends CustomPainter {
   bool shouldRepaint(covariant _AppLineTooltipPainter oldDelegate) =>
       oldDelegate.scene != scene ||
       oldDelegate.theme != theme ||
+      oldDelegate.colors != colors ||
       oldDelegate.tooltipText != tooltipText;
 }
 
