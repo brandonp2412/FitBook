@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:drift/drift.dart';
 import 'package:fit_book/constants.dart';
 import 'package:fit_book/database/database.dart';
@@ -17,6 +19,39 @@ class GraphData {
   final String unit;
 
   GraphData({required this.created, required this.val, required this.unit});
+}
+
+/// Centred Gaussian smoothing with the same spread as a [window]-point moving
+/// average (sigma = sqrt((window² - 1) / 12)), cut off at three sigma.
+///
+/// A trailing box average makes each outlier bump the line twice, once as it
+/// enters the window and once as it leaves, which drew visible steps. Gaussian
+/// weights fade in and out instead. Near the ends the weights that fall off the
+/// data are dropped and the rest renormalised, so the line still reaches both
+/// ends without a lagging tail.
+@visibleForTesting
+List<double> smoothValues(List<double> values, int window) {
+  if (values.length < 3 || window < 2) return List.of(values);
+  final sigma = sqrt((window * window - 1) / 12);
+  final radius = (sigma * 3).ceil();
+  final weights = [
+    for (var d = 0; d <= radius; d++) exp(-(d * d) / (2 * sigma * sigma)),
+  ];
+  return [
+    for (var i = 0; i < values.length; i++)
+      () {
+        var sum = 0.0;
+        var total = 0.0;
+        for (var d = -radius; d <= radius; d++) {
+          final j = i + d;
+          if (j < 0 || j >= values.length) continue;
+          final w = weights[d.abs()];
+          sum += values[j] * w;
+          total += w;
+        }
+        return sum / total;
+      }(),
+  ];
 }
 
 class AppLine extends StatefulWidget {
@@ -153,20 +188,8 @@ class _AppLineState extends State<AppLine> {
     ];
   }
 
-  /// Trailing rolling average of `val`, one output per input point, using up
-  /// to `window` of the preceding points (fewer near the start of the list).
-  List<double> _rollingAverage(List<double> values, int window) {
-    final result = <double>[];
-    for (int i = 0; i < values.length; i++) {
-      final start = (i - window + 1).clamp(0, i);
-      final slice = values.sublist(start, i + 1);
-      result.add(slice.reduce((a, b) => a + b) / slice.length);
-    }
-    return result;
-  }
-
   List<AppLineChartPoint> _getSmoothSpots(List<GraphData> data) {
-    final smoothed = _rollingAverage(
+    final smoothed = smoothValues(
       data.map((row) => row.val).toList(),
       _smoothWindow,
     );
@@ -392,6 +415,7 @@ class _AppLineState extends State<AppLine> {
               points: trendSpots,
               color: colorScheme.secondary,
               strokeWidth: 2,
+              dashed: true,
               fill: sel.fillChartArea &&
                   !showMain &&
                   !(showSmooth && smoothSpots.isNotEmpty),
@@ -400,7 +424,7 @@ class _AppLineState extends State<AppLine> {
             AppLineChartSeries(
               points: smoothSpots,
               color: colorScheme.tertiary,
-              strokeWidth: 2,
+              strokeWidth: 2.5,
               curved: sel.curveLines,
               fill: sel.fillChartArea && !showMain,
             ),

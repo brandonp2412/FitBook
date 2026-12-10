@@ -30,6 +30,7 @@ class AppLineChartSeries {
   final double strokeWidth;
   final bool curved;
   final bool fill;
+  final bool dashed;
 
   const AppLineChartSeries({
     required this.points,
@@ -37,6 +38,7 @@ class AppLineChartSeries {
     required this.strokeWidth,
     this.curved = false,
     this.fill = false,
+    this.dashed = false,
   });
 }
 
@@ -78,7 +80,12 @@ class AppLineChart extends StatelessWidget {
     if (points.length < 3 || smoothness == 0) {
       return polylinePath(points);
     }
+    if ((smoothness - 0.35).abs() < 0.001) return smoothPath(points);
 
+    // Catmull-Rom style curve, matching Flex. Control points are left
+    // unclamped so the tangent through each point stays continuous; clamping
+    // them per segment produced visible kinks wherever a steep change sat
+    // next to a gentle one. The plot area is clipped when drawing.
     final controlScale = smoothness / 2.1;
     final path = Path()..moveTo(points.first.dx, points.first.dy);
     for (var i = 0; i < points.length - 1; i++) {
@@ -86,15 +93,13 @@ class AppLineChart extends StatelessWidget {
       final p1 = points[i];
       final p2 = points[i + 1];
       final p3 = points[i + 2 >= points.length ? i + 1 : i + 2];
-      final lowY = p1.dy < p2.dy ? p1.dy : p2.dy;
-      final highY = p1.dy > p2.dy ? p1.dy : p2.dy;
       final c1 = Offset(
         p1.dx + (p2.dx - p0.dx) * controlScale,
-        (p1.dy + (p2.dy - p0.dy) * controlScale).clamp(lowY, highY),
+        p1.dy + (p2.dy - p0.dy) * controlScale,
       );
       final c2 = Offset(
         p2.dx - (p3.dx - p1.dx) * controlScale,
-        (p2.dy - (p3.dy - p1.dy) * controlScale).clamp(lowY, highY),
+        p2.dy - (p3.dy - p1.dy) * controlScale,
       );
       path.cubicTo(c1.dx, c1.dy, c2.dx, c2.dy, p2.dx, p2.dy);
     }
@@ -527,9 +532,14 @@ class _AppLineTooltipPainter extends CustomPainter {
       top: bounds.top,
       bottom: bounds.bottom,
       lineColor: theme.crosshair,
-      markers: [for (final mark in marks) mark.center],
-      markerColors: [for (final mark in marks) mark.color],
     );
+    final centerPaint = Paint()..color = colors.surface;
+    final ringPaint = Paint();
+    for (final mark in marks) {
+      canvas
+        ..drawCircle(mark.center, 5.5, ringPaint..color = mark.color)
+        ..drawCircle(mark.center, 3.5, centerPaint);
+    }
     final text = tooltipText(highest.index, highest.value);
     final textWidth = measureChartText(
       text,
@@ -672,8 +682,8 @@ class _AppLineChartRenderer extends ChartRenderer
       Offset(scale.bounds.left, y),
       Offset(scale.bounds.right, y),
       Paint()
-        ..color = referenceColor
-        ..strokeWidth = 2
+        ..color = referenceColor.withValues(alpha: 0.55)
+        ..strokeWidth = 1.5
         ..strokeCap = StrokeCap.round,
     );
   }
@@ -696,7 +706,27 @@ class _AppLineChartRenderer extends ChartRenderer
       return;
     }
 
-    final path = _linePath(points, curved: line.curved);
+    final path = line.dashed
+        ? polylinePath(points)
+        : _linePath(points, curved: line.curved);
+    final paint = Paint()
+      ..color = line.color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = line.strokeWidth
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..isAntiAlias = true;
+    if (line.dashed) {
+      for (final metric in trimPath(path, progress).computeMetrics()) {
+        var distance = 0.0;
+        while (distance < metric.length) {
+          final end = min(distance + 5, metric.length);
+          canvas.drawPath(metric.extractPath(distance, end), paint);
+          distance += 10;
+        }
+      }
+      return;
+    }
     if (line.fill) {
       final fillPath = Path.from(path)
         ..lineTo(points.last.dx, scale.bounds.bottom)
@@ -710,21 +740,12 @@ class _AppLineChartRenderer extends ChartRenderer
             line.color,
             top: points.map((point) => point.dy).reduce(min),
             bottom: scale.bounds.bottom,
-            topAlpha: 0.3,
+            topAlpha: series.length > 1 ? 0.16 : 0.3,
           ),
       );
     }
 
-    canvas.drawPath(
-      trimPath(path, progress),
-      Paint()
-        ..color = line.color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = line.strokeWidth
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round
-        ..isAntiAlias = true,
-    );
+    canvas.drawPath(trimPath(path, progress), paint);
   }
 
   @override
@@ -737,10 +758,16 @@ class _AppLineChartRenderer extends ChartRenderer
     if (size.isEmpty) return;
     final scale = scaleFor(size);
     _drawAxes(canvas, scale, theme);
+    canvas.save();
+    // Keep curve overshoot and round caps inside the plot, like Flex. Pad by
+    // half the widest stroke so lines on the edges aren't shaved.
+    final pad = series.fold<double>(2, (w, line) => max(w, line.strokeWidth));
+    canvas.clipRect(scale.bounds.rect.inflate(pad / 2));
     _drawReference(canvas, scale);
     for (final line in series) {
       _drawSeries(canvas, line, scale, theme, progress);
     }
+    canvas.restore();
   }
 
   @override
