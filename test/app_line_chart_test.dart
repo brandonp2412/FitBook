@@ -192,10 +192,32 @@ void main() {
       final metric = path.computeMetrics().single;
       expect(metric.getTangentForOffset(0)!.position, points.first);
       expect(metric.getTangentForOffset(metric.length)!.position, points.last);
-      for (var i = 0; i <= 100; i++) {
-        final y =
-            metric.getTangentForOffset(metric.length * i / 100)!.position.dy;
-        expect(y, inInclusiveRange(10, 80));
+    }
+  });
+
+  test('curved path is smooth through every data point', () {
+    const points = [
+      Offset(0, 50),
+      Offset(40, 48),
+      Offset(80, 0),
+      Offset(120, 52),
+      Offset(160, 50),
+    ];
+    for (final smoothness in [0.35, 0.7]) {
+      final metric = AppLineChart.sampleCurvePath(points, smoothness)
+          .computeMetrics()
+          .single;
+      // Walk the path and make sure the direction never jumps sharply, which
+      // is what the old per-segment clamping did at steep changes.
+      Offset? previous;
+      for (var i = 1; i < 400; i++) {
+        final tangent = metric.getTangentForOffset(metric.length * i / 400)!;
+        final direction = tangent.vector;
+        if (previous != null) {
+          final dot = previous.dx * direction.dx + previous.dy * direction.dy;
+          expect(dot, greaterThan(0.9), reason: 'kink at step $i');
+        }
+        previous = direction;
       }
     }
   });

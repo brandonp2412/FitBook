@@ -392,6 +392,7 @@ class _AppLineState extends State<AppLine> {
               points: trendSpots,
               color: colorScheme.secondary,
               strokeWidth: 2,
+              dashed: true,
               fill: sel.fillChartArea &&
                   !showMain &&
                   !(showSmooth && smoothSpots.isNotEmpty),
@@ -400,7 +401,7 @@ class _AppLineState extends State<AppLine> {
             AppLineChartSeries(
               points: smoothSpots,
               color: colorScheme.tertiary,
-              strokeWidth: 2,
+              strokeWidth: 2.5,
               curved: sel.curveLines,
               fill: sel.fillChartArea && !showMain,
             ),
