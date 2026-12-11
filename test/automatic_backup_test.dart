@@ -39,6 +39,20 @@ void main() {
     expect(pickerCalls, 1);
   });
 
+  testWidgets('picking a backup folder saves it in settings', (tester) async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(androidChannel, (call) async {
+      if (call.method == 'pick') return 'content://backups';
+      return null;
+    });
+
+    await tapBackup(true, l10n, isAndroid: true);
+
+    final settings = await db.settings.select().getSingle();
+    expect(settings.automaticBackups, isTrue);
+    expect(settings.backupPath, 'content://backups');
+  });
+
   testWidgets('failed backup folder selection stays disabled', (tester) async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(androidChannel, (call) async {

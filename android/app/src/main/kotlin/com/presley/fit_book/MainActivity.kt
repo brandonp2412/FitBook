@@ -1,6 +1,5 @@
 package com.presley.fit_book
 
-import android.content.ContentValues
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -19,9 +18,6 @@ class MainActivity: FlutterActivity() {
         val controller = WindowInsetsControllerCompat(window, window.decorView)
         controller.isAppearanceLightStatusBars = false // Set to true if your app's theme is light
         controller.isAppearanceLightNavigationBars = false // Set to true if your app's theme is light
-
-        val (automaticBackups, backupPath) = getSettings(context)
-        if (automaticBackups && backupPath != null) scheduleBackups(context)
     }
 
     private fun pick() {
@@ -41,13 +37,6 @@ class MainActivity: FlutterActivity() {
             contentResolver.takePersistableUriPermission(uri, takeFlags)
             Log.d("auto backup", "uri=$uri")
             scheduleBackups(context)
-
-            val db = openDb(context)!!
-            val values = ContentValues().apply {
-                put("backup_path", uri.toString())
-            }
-            db.update("settings", values, null, null)
-            db.close()
         }
 
         pendingPickResult?.success(data?.data?.toString())
@@ -65,6 +54,11 @@ class MainActivity: FlutterActivity() {
                 "pick" -> {
                     pendingPickResult = result
                     pick()
+                }
+
+                "scheduleBackups" -> {
+                    scheduleBackups(context)
+                    result.success(null)
                 }
 
                 // Lets E2E tests run the same receiver that the daily alarm invokes.

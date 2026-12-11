@@ -18,6 +18,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
 import 'backup_archive.dart';
+import 'backup_database.dart';
 import 'import_validation.dart';
 
 Future<String> _readCsv(PlatformFile file) async {
@@ -305,23 +306,24 @@ class _ImportDataState extends State<ImportData> {
         await candidate.close();
       }
 
-      final liveFile = File(p.join(dbFolder.path, backupDatabaseName));
+      final livePath = p.join(dbFolder.path, backupDatabaseName);
       final rollback =
           File(p.join(workingDirectory.path, 'rollback-$backupDatabaseName'));
       await db.close();
-      if (await liveFile.exists()) await liveFile.copy(rollback.path);
+      final hadDatabase = await File(livePath).exists();
+      if (hadDatabase) snapshotDatabase(livePath, rollback.path);
       try {
-        await sourceFile.copy(liveFile.path);
+        await replaceDatabase(sourceFile.path, livePath);
         db = AppDatabase();
         await db.customSelect('SELECT 1 FROM foods LIMIT 1').get();
       } catch (_) {
         try {
           await db.close();
         } catch (_) {}
-        if (await rollback.exists()) {
-          await rollback.copy(liveFile.path);
-        } else if (await liveFile.exists()) {
-          await liveFile.delete();
+        if (hadDatabase) {
+          await replaceDatabase(rollback.path, livePath);
+        } else {
+          await clearDatabase(livePath);
         }
         db = AppDatabase();
         rethrow;

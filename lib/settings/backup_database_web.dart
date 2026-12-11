@@ -11,3 +11,12 @@ abstract interface class BackupDatabase {
 
 BackupDatabase openBackupDatabase(String path) =>
     throw UnsupportedError('Database backups are not supported on the web.');
+
+void snapshotDatabase(String databasePath, String destinationPath) =>
+    throw UnsupportedError('Database backups are not supported on the web.');
+
+Future<void> replaceDatabase(String sourcePath, String livePath) =>
+    throw UnsupportedError('Database backups are not supported on the web.');
+
+Future<void> clearDatabase(String livePath) =>
+    throw UnsupportedError('Database backups are not supported on the web.');

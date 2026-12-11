@@ -27,3 +27,41 @@ final class _NativeBackupDatabase implements BackupDatabase {
   @override
   void close() => _database.close();
 }
+
+void snapshotDatabase(String databasePath, String destinationPath) {
+  final escapedPath = destinationPath.replaceAll("'", "''");
+  final source = sqlite3.open(databasePath);
+  try {
+    source.execute("VACUUM INTO '$escapedPath'");
+  } finally {
+    source.close();
+  }
+}
+
+Future<void> replaceDatabase(String sourcePath, String livePath) async {
+  final source = sqlite3.open(sourcePath, mode: OpenMode.readOnly);
+  try {
+    await _copyDatabase(source, livePath);
+  } finally {
+    source.close();
+  }
+}
+
+Future<void> clearDatabase(String livePath) async {
+  final empty = sqlite3.openInMemory();
+  try {
+    await _copyDatabase(empty, livePath);
+  } finally {
+    empty.close();
+  }
+}
+
+Future<void> _copyDatabase(Database source, String livePath) async {
+  final live = sqlite3.open(livePath);
+  try {
+    live.execute('PRAGMA busy_timeout = 10000');
+    await source.backup(live, nPage: -1).drain<void>();
+  } finally {
+    live.close();
+  }
+}

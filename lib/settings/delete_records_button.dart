@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:fit_book/main.dart';
+import 'package:fit_book/settings/backup_archive.dart';
+import 'package:fit_book/settings/backup_database.dart';
 import 'package:fit_book/l10n/l10n.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -67,12 +69,17 @@ class DeleteRecordsButton extends StatelessWidget {
               icon: const Icon(Icons.delete),
               onPressed: () async {
                 final dbFolder = await getApplicationDocumentsDirectory();
-                final file = File(
-                  p.join(dbFolder.path, 'fitbook.sqlite'),
-                );
+                final livePath = p.join(dbFolder.path, backupDatabaseName);
                 await db.close();
                 await db.executor.close();
-                await file.delete();
+                try {
+                  await clearDatabase(livePath);
+                } catch (_) {
+                  for (final suffix in ['', '-journal', '-wal', '-shm']) {
+                    final file = File('$livePath$suffix');
+                    if (await file.exists()) await file.delete();
+                  }
+                }
                 if (!kIsWeb) {
                   if (Platform.isAndroid || Platform.isIOS)
                     SystemNavigator.pop();

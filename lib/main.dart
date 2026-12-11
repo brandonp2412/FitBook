@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:dynamic_color/dynamic_color.dart';
@@ -14,6 +15,7 @@ import 'package:fit_book/graph_page.dart';
 import 'package:fit_book/l10n/l10n.dart';
 import 'package:fit_book/logging.dart';
 import 'package:fit_book/reminders.dart';
+import 'package:fit_book/settings/automatic_backup.dart';
 import 'package:fit_book/settings/navigation_animation.dart';
 import 'package:fit_book/settings/settings_page.dart';
 import 'package:fit_book/settings/settings_state.dart';
@@ -21,6 +23,7 @@ import 'package:fit_book/settings/whats_new.dart';
 import 'package:fit_book/utils.dart';
 import 'package:fit_book/update_notice.dart';
 import 'package:fit_book/weight/weight_page.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
@@ -57,6 +60,11 @@ void main() {
   );
 }
 
+/// Android runs this in a headless engine so that only the app's own SQLite
+/// library ever opens the live database file.
+@pragma('vm:entry-point')
+Future<void> automaticBackupMain() => automaticBackupEntryPoint();
+
 Future<void> startApp() async {
   Setting settings;
   try {
@@ -80,6 +88,20 @@ Future<void> startApp() async {
       error,
       stack,
       'Unable to initialize notification routing',
+    );
+  }
+
+  if (!kIsWeb &&
+      Platform.isAndroid &&
+      settings.automaticBackups &&
+      settings.backupPath != null) {
+    unawaited(
+      androidChannel.invokeMethod('scheduleBackups').catchError((
+        Object error,
+        StackTrace stack,
+      ) {
+        talker.handle(error, stack, 'Unable to schedule automatic backups');
+      }),
     );
   }
 

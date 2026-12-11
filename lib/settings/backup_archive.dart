@@ -66,13 +66,7 @@ Future<File> prepareBackupDatabase({
   final snapshot = File(
     p.join(workingDirectory.path, 'imported-$backupDatabaseName'),
   );
-  final escapedPath = snapshot.path.replaceAll("'", "''");
-  final source = openBackupDatabase(selectedFile.path);
-  try {
-    source.execute("VACUUM INTO '$escapedPath'");
-  } finally {
-    source.close();
-  }
+  snapshotDatabase(selectedFile.path, snapshot.path);
   return snapshot;
 }
 
@@ -81,13 +75,7 @@ Future<File> createBackupArchive({
   required Directory workingDirectory,
 }) async {
   final databaseCopy = File(p.join(workingDirectory.path, backupDatabaseName));
-  final escapedPath = databaseCopy.path.replaceAll("'", "''");
-  final source = openBackupDatabase(databasePath);
-  try {
-    source.execute("VACUUM INTO '$escapedPath'");
-  } finally {
-    source.close();
-  }
+  snapshotDatabase(databasePath, databaseCopy.path);
 
   final imagePaths = <String, String>{};
   final existingImages = <String, String>{};

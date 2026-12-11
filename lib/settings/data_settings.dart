@@ -2,8 +2,11 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:fit_book/database/database.dart';
+import 'package:fit_book/logging.dart';
 import 'package:fit_book/main.dart';
 import 'package:fit_book/l10n/l10n.dart';
+import 'package:fit_book/settings/backup_archive.dart';
+import 'package:fit_book/settings/backup_database.dart';
 import 'package:fit_book/settings/delete_records_button.dart';
 import 'package:fit_book/settings/export_data.dart';
 import 'package:fit_book/settings/import_data.dart';
@@ -85,14 +88,22 @@ Future<void> tapBackup(
     if (selectedPath == null) return;
 
     await db.settings.update().write(
-          const SettingsCompanion(automaticBackups: Value(true)),
+          SettingsCompanion(
+            automaticBackups: const Value(true),
+            backupPath: Value(selectedPath),
+          ),
         );
-    await notifyAutomaticBackupEnabled(l10n, isAndroid: supportsBackup);
   } catch (_) {
     await db.settings.update().write(
           const SettingsCompanion(automaticBackups: Value(false)),
         );
     rethrow;
+  }
+
+  try {
+    await notifyAutomaticBackupEnabled(l10n, isAndroid: supportsBackup);
+  } catch (error, stack) {
+    talker.handle(error, stack, 'Unable to show backup notification');
   }
 }
 
@@ -127,8 +138,12 @@ List<Widget> getDataSettings({
       TextButton.icon(
         onPressed: () async {
           final dbFolder = await getApplicationDocumentsDirectory();
-          final dbPath = p.join(dbFolder.path, 'fitbook.sqlite');
-          await SharePlus.instance.share(ShareParams(files: [XFile(dbPath)]));
+          final tempDirectory = await getTemporaryDirectory();
+          final snapshot = p.join(tempDirectory.path, backupDatabaseName);
+          final snapshotFile = File(snapshot);
+          if (await snapshotFile.exists()) await snapshotFile.delete();
+          snapshotDatabase(p.join(dbFolder.path, backupDatabaseName), snapshot);
+          await SharePlus.instance.share(ShareParams(files: [XFile(snapshot)]));
         },
         label: Text(l10n.shareDatabase),
         icon: const Icon(Icons.share),

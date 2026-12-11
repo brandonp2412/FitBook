@@ -6,10 +6,7 @@
     <string name="backup_failed_directory_access">Échec de la sauvegarde : impossible d’accéder au dossier de sauvegarde. Les sauvegardes automatiques ont été désactivées.</string>
     <string name="backup_failed_create_file">Échec de la sauvegarde : impossible de créer le fichier de sauvegarde. Les sauvegardes automatiques ont été désactivées.</string>
     <string name="share">Partager</string>
-    <string name="backup_failed_app_files_directory">Échec de la sauvegarde : impossible d’accéder au dossier des fichiers de l’application. Les sauvegardes automatiques ont été désactivées.</string>
-    <string name="backup_failed_parent_directory">Échec de la sauvegarde : impossible d’accéder au dossier parent. Les sauvegardes automatiques ont été désactivées.</string>
     <string name="backup_failed_output_stream">Échec de la sauvegarde : impossible d’ouvrir le fichier de destination. Les sauvegardes automatiques ont été désactivées.</string>
-    <string name="backup_failed_database_missing">Échec de la sauvegarde : fichier de base de données introuvable. Les sauvegardes automatiques ont été désactivées.</string>
     <string name="backup_success_title">Données et images sauvegardées</string>
     <string name="backup_failed_unexpected">La sauvegarde a échoué de manière inattendue. Les sauvegardes automatiques ont été désactivées.</string>
     <string name="backup_failed_retry">Échec de la sauvegarde. Les sauvegardes automatiques réessaieront demain.</string>
