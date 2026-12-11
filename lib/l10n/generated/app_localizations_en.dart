@@ -804,7 +804,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repeatEntry => 'Repeat entry';
 
   @override
-  String get repeatingEntries => 'Repeating entries';
+  String get repeatingEntries => 'Repeating';
 
   @override
   String repeatingEntryFrequency(String frequency) {

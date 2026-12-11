@@ -250,7 +250,7 @@
   "offSubmitFailed": "Open Food Facts did not confirm submission. Check your account and connection.",
   "offSubmitReview": "Confirm public contribution",
   "repeatEntry": "Repeat entry",
-  "repeatingEntries": "Repeating entries",
+  "repeatingEntries": "Repeating",
   "repeatingEntryFrequency": "Repeating entry · {frequency}",
   "@repeatingEntryFrequency": {"placeholders": {"frequency": {"type": "String"}}},
   "repeatOnDays": "Every {days}",
