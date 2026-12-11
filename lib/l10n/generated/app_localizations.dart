@@ -1565,7 +1565,7 @@ abstract class AppLocalizations {
   /// No description provided for @repeatingEntries.
   ///
   /// In en, this message translates to:
-  /// **'Repeating entries'**
+  /// **'Repeating'**
   String get repeatingEntries;
 
   /// No description provided for @repeatingEntryFrequency.

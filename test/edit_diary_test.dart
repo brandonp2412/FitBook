@@ -640,7 +640,7 @@ void main() async {
     expect(find.text('Repeat entry'), findsOneWidget);
     await tester.pumpWidget(_wrap(const RepeatEntriesPage(), settingsState));
     await tester.pumpAndSettle();
-    expect(find.text('Repeating entries'), findsOneWidget);
+    expect(find.text('Repeating'), findsOneWidget);
     expect(find.text('Lunch'), findsOneWidget);
     await tester.tap(find.text('Lunch'));
     await tester.pumpAndSettle();
