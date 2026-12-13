@@ -1,3 +1,4 @@
+import 'package:fit_book/database/database_connection_native.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 abstract interface class BackupDatabase {
@@ -32,6 +33,7 @@ void snapshotDatabase(String databasePath, String destinationPath) {
   final escapedPath = destinationPath.replaceAll("'", "''");
   final source = sqlite3.open(databasePath);
   try {
+    configureConnection(source);
     source.execute("VACUUM INTO '$escapedPath'");
   } finally {
     source.close();
@@ -59,7 +61,7 @@ Future<void> clearDatabase(String livePath) async {
 Future<void> _copyDatabase(Database source, String livePath) async {
   final live = sqlite3.open(livePath);
   try {
-    live.execute('PRAGMA busy_timeout = 10000');
+    configureConnection(live);
     await source.backup(live, nPage: -1).drain<void>();
   } finally {
     live.close();

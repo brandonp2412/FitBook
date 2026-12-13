@@ -13,8 +13,25 @@ QueryExecutor createNativeConnection() {
 
     final cacheBase = (await getTemporaryDirectory()).path;
     sqlite3.tempDirectory = cacheBase;
-    return NativeDatabase.createInBackground(file, logStatements: false);
+    return NativeDatabase.createInBackground(
+      file,
+      logStatements: false,
+      setup: configureConnection,
+    );
   });
+}
+
+const busyTimeout = Duration(seconds: 5);
+const _busyRetryDelay = Duration(milliseconds: 50);
+
+void configureConnection(Database database) {
+  database.busyHandler = _waitWhileBusy;
+}
+
+bool _waitWhileBusy(int attempts) {
+  if (_busyRetryDelay * attempts >= busyTimeout) return false;
+  sleep(_busyRetryDelay);
+  return true;
 }
 
 QueryExecutor createWebConnection() {

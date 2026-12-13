@@ -72,6 +72,24 @@ void main() {
     }
   });
 
+  test('opening the app database waits for another writer', () async {
+    final first = AppDatabase();
+    await first.settings.select().getSingle();
+    await first.close();
+
+    final writer = sqlite3.open(livePath)..execute('BEGIN EXCLUSIVE');
+    final database = AppDatabase();
+    try {
+      final opened = database.settings.select().getSingle();
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      writer.execute('COMMIT');
+      await expectLater(opened, completes);
+    } finally {
+      writer.close();
+      await database.close();
+    }
+  });
+
   test('clearing the database lets the app create a fresh one', () async {
     final database = AppDatabase();
     await database.settings.select().getSingle();
