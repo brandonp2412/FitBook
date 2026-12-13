@@ -81,6 +81,11 @@ class BackupWorker(context: Context, parameters: WorkerParameters) : Worker(cont
                                         ).setMethodCallHandler { call, result ->
                                                 when (call.method) {
                                                         "save" -> {
+                                                                if (isStopped) {
+                                                                        Log.d(BACKUP_LOG_TAG, "Backup stopped before saving")
+                                                                        result.success("skipped")
+                                                                        return@setMethodCallHandler
+                                                                }
                                                                 val uri = call.argument<String>("uri")
                                                                 val path = call.argument<String>("path")
                                                                 Thread {
