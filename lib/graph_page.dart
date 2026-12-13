@@ -142,17 +142,7 @@ class GraphPageState extends State<GraphPage>
             child: material.Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Expanded(child: metricPicker()),
-                    const SizedBox(width: 8),
-                    IconButton.filledTonal(
-                      icon: const Icon(Icons.tune),
-                      tooltip: context.l10n.options,
-                      onPressed: _showOptions,
-                    ),
-                  ],
-                ),
+                metricPicker(),
                 const SizedBox(height: 8),
                 periodPicker(),
                 ConstrainedBox(
@@ -165,6 +155,16 @@ class GraphPageState extends State<GraphPage>
                     groupBy: groupBy,
                     start: start,
                     end: end,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Align(
+                  alignment: Alignment.center,
+                  child: TextButton.icon(
+                    key: const Key('graph-options-button'),
+                    onPressed: _showOptions,
+                    icon: const Icon(Icons.tune),
+                    label: Text(context.l10n.options),
                   ),
                 ),
               ],

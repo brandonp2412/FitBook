@@ -268,10 +268,20 @@ void main() async {
       tester.getRect(find.text('Calories').first).left,
       greaterThanOrEqualTo(16),
     );
+    final options = find.byKey(const Key('graph-options-button'));
+    expect(find.widgetWithText(TextButton, 'Options'), findsOneWidget);
+    expect(find.byTooltip('Options'), findsNothing);
+    expect(tester.getRect(options).left, greaterThanOrEqualTo(16));
+    expect(tester.getRect(options).right, lessThanOrEqualTo(374));
     expect(
-      tester.getRect(find.byTooltip('Options')).right,
-      lessThanOrEqualTo(374),
+      tester.getRect(options).top,
+      greaterThan(tester.getRect(find.byType(AppLine)).bottom),
     );
+
+    await tester.ensureVisible(options);
+    await tester.tap(options);
+    await tester.pumpAndSettle();
+    expect(find.text('Data points'), findsOneWidget);
 
     await db.close();
   });
