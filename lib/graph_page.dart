@@ -142,17 +142,7 @@ class GraphPageState extends State<GraphPage>
             child: material.Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Expanded(child: metricPicker()),
-                    const SizedBox(width: 8),
-                    IconButton.filledTonal(
-                      icon: const Icon(Icons.tune),
-                      tooltip: context.l10n.options,
-                      onPressed: _showOptions,
-                    ),
-                  ],
-                ),
+                metricPicker(),
                 const SizedBox(height: 8),
                 periodPicker(),
                 ConstrainedBox(
@@ -165,6 +155,29 @@ class GraphPageState extends State<GraphPage>
                     groupBy: groupBy,
                     start: start,
                     end: end,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 12,
+                    runSpacing: 4,
+                    children: [
+                      TextButton.icon(
+                        key: const Key('graph-options-button'),
+                        onPressed: _showOptions,
+                        icon: const Icon(Icons.tune),
+                        label: Text(context.l10n.options),
+                      ),
+                      TextButton.icon(
+                        key: const Key('graph-fields-button'),
+                        onPressed: _openFields,
+                        icon: const Icon(Icons.list_alt),
+                        label: Text(context.l10n.fields),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -418,24 +431,6 @@ class GraphPageState extends State<GraphPage>
                         setSheetState(() {});
                       },
                     ),
-                    const SizedBox(height: 12),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        icon: const Icon(Icons.tune),
-                        label: Text(pageContext.l10n.customizeFields),
-                        onPressed: () {
-                          Navigator.pop(sheetContext);
-                          Navigator.of(pageContext)
-                              .push(
-                                MaterialPageRoute(
-                                  builder: (context) => FieldsPicker(),
-                                ),
-                              )
-                              .then((_) => setState(() {}));
-                        },
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -444,6 +439,16 @@ class GraphPageState extends State<GraphPage>
         );
       },
     );
+  }
+
+  void _openFields() {
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (context) => FieldsPicker(),
+          ),
+        )
+        .then((_) => setState(() {}));
   }
 
   Future<void> _selectEnd() async {

@@ -1,11 +1,34 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:fit_book/settings/whats_new.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'test_utils.dart';
 
 void main() {
   testWidgets('Whats New uses localized release-note assets', (tester) async {
+    // Find the newest changelog with a Japanese translation, so new
+    // untranslated releases don't push the checked entry off the page.
+    final translations = (jsonDecode(
+      File('assets/changelog_l10n/ja.json').readAsStringSync(),
+    ) as Map<String, dynamic>)
+        .cast<String, String>();
+    final names = Directory('assets/changelogs')
+        .listSync()
+        .map((file) => file.uri.pathSegments.last)
+        .where((name) => RegExp(r'^\d+\.txt$').hasMatch(name))
+        .map((name) => name.replaceAll('.txt', ''))
+        .toList()
+      ..sort(
+        (a, b) => changelogDateFromTimestamp(int.parse(b))
+            .compareTo(changelogDateFromTimestamp(int.parse(a))),
+      );
+    final index = names.indexWhere(translations.containsKey);
+    expect(index, isNonNegative);
+    final translated = translations[names[index]]!.split('\n').first;
+
     await tester.pumpWidget(
       localizedApp(
         home: const WhatsNew(),
@@ -14,12 +37,18 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    const pageSize = 10;
+    for (var page = 0; page < index ~/ pageSize; page++) {
+      await tester.tap(find.byIcon(Icons.chevron_right));
+      await tester.pumpAndSettle();
+    }
+
     await tester.scrollUntilVisible(
-      find.textContaining('READMEの表示を中央揃えに変更'),
+      find.textContaining(translated),
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.textContaining('READMEの表示を中央揃えに変更'), findsOneWidget);
+    expect(find.textContaining(translated), findsOneWidget);
   });
 
   group('changelogTranslationAssetCandidates', () {
