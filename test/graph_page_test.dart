@@ -5,6 +5,7 @@ import 'package:fit_book/database/database.dart';
 import 'package:fit_book/diary/diary_state.dart';
 import 'package:fit_book/graph_page.dart';
 import 'package:fit_book/main.dart';
+import 'package:fit_book/settings/fields_picker.dart';
 import 'package:fit_book/settings/settings_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -278,10 +279,23 @@ void main() async {
       greaterThan(tester.getRect(find.byType(AppLine)).bottom),
     );
 
+    final fields = find.byKey(const Key('graph-fields-button'));
+    expect(find.widgetWithText(TextButton, 'Fields'), findsOneWidget);
+    expect(tester.getRect(fields).top, tester.getRect(options).top);
+    expect(tester.getRect(fields).right, lessThanOrEqualTo(374));
+
     await tester.ensureVisible(options);
     await tester.tap(options);
     await tester.pumpAndSettle();
     expect(find.text('Data points'), findsOneWidget);
+    expect(find.text('Customize fields'), findsNothing);
+    await tester.tapAt(const Offset(195, 40));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(fields);
+    await tester.tap(fields);
+    await tester.pumpAndSettle();
+    expect(find.byType(FieldsPicker), findsOneWidget);
 
     await db.close();
   });

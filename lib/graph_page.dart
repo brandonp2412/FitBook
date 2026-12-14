@@ -158,13 +158,26 @@ class GraphPageState extends State<GraphPage>
                   ),
                 ),
                 const SizedBox(height: 4),
-                Align(
-                  alignment: Alignment.center,
-                  child: TextButton.icon(
-                    key: const Key('graph-options-button'),
-                    onPressed: _showOptions,
-                    icon: const Icon(Icons.tune),
-                    label: Text(context.l10n.options),
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 12,
+                    runSpacing: 4,
+                    children: [
+                      TextButton.icon(
+                        key: const Key('graph-options-button'),
+                        onPressed: _showOptions,
+                        icon: const Icon(Icons.tune),
+                        label: Text(context.l10n.options),
+                      ),
+                      TextButton.icon(
+                        key: const Key('graph-fields-button'),
+                        onPressed: _openFields,
+                        icon: const Icon(Icons.list_alt),
+                        label: Text(context.l10n.fields),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -418,24 +431,6 @@ class GraphPageState extends State<GraphPage>
                         setSheetState(() {});
                       },
                     ),
-                    const SizedBox(height: 12),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        icon: const Icon(Icons.tune),
-                        label: Text(pageContext.l10n.customizeFields),
-                        onPressed: () {
-                          Navigator.pop(sheetContext);
-                          Navigator.of(pageContext)
-                              .push(
-                                MaterialPageRoute(
-                                  builder: (context) => FieldsPicker(),
-                                ),
-                              )
-                              .then((_) => setState(() {}));
-                        },
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -444,6 +439,16 @@ class GraphPageState extends State<GraphPage>
         );
       },
     );
+  }
+
+  void _openFields() {
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (context) => FieldsPicker(),
+          ),
+        )
+        .then((_) => setState(() {}));
   }
 
   Future<void> _selectEnd() async {
