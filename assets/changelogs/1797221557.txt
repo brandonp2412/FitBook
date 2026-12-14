@@ -1,0 +1,1 @@
+On phones, the graph's Options and Fields are now text buttons under the chart, and Fields opens the field picker straight away.
