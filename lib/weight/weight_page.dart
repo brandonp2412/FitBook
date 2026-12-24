@@ -11,8 +11,8 @@ import 'package:fit_book/utils.dart';
 import 'package:fit_book/weight/edit_weight_page.dart';
 import 'package:fit_book/weight/weight_list.dart';
 import 'package:fit_book/bottom_nav.dart';
-import 'package:flutter/material.dart' as material;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart' as material;
+import 'package:material_ui/material_ui.dart';
 
 class WeightPage extends StatefulWidget {
   const WeightPage({super.key});

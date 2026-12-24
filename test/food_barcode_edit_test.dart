@@ -5,7 +5,7 @@ import 'package:fit_book/food/edit_food_page.dart';
 import 'package:fit_book/main.dart';
 import 'package:fit_book/scan_barcode.dart';
 import 'package:fit_book/settings/settings_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:http/http.dart' as http;

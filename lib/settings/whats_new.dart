@@ -3,7 +3,7 @@ import 'dart:convert';
 
 import 'package:fit_book/logging.dart';
 import 'package:fit_book/l10n/l10n.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher_string.dart';

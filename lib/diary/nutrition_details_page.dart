@@ -3,7 +3,7 @@ import 'package:fit_book/diary/diary_stats_utils.dart';
 import 'package:fit_book/l10n/l10n.dart';
 import 'package:fit_book/settings/settings_state.dart';
 import 'package:fit_book/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 /// Detailed daily nutrition totals, including nutrients without configured goals.

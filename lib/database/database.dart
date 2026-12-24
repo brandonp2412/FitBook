@@ -17,7 +17,7 @@ import 'package:fit_book/database/settings.dart';
 import 'package:fit_book/database/weights.dart';
 import 'package:fit_book/logging.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' as material;
+import 'package:material_ui/material_ui.dart' as material;
 import 'package:flutter/services.dart';
 
 import 'database_connection_web.dart'

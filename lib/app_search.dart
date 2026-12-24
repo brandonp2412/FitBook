@@ -1,6 +1,6 @@
 import 'package:fit_book/l10n/l10n.dart';
 import 'package:fit_book/settings/settings_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Vertical space occupied by [AppSearch] when floated on top of a list: the
 /// 56px search pill plus its 16px top padding. List views offset their content

@@ -1,7 +1,7 @@
 import 'package:fit_book/diary/diary_food.dart';
 import 'package:fit_book/diary/edit_diary_page.dart';
 import 'package:fit_book/quick_add_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Future<void> openDiaryEntry(
   BuildContext context,

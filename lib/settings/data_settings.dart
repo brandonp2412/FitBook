@@ -14,7 +14,7 @@ import 'package:fit_book/settings/open_food_facts_login.dart';
 import 'package:fit_book/settings/settings_state.dart';
 import 'package:fit_book/settings/settings_surface.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';

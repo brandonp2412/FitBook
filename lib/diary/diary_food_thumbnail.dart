@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fit_book/image_capture.dart';
 import 'package:fit_book/diary/diary_food.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Fixed-size, clipped food thumbnail used as the leading widget across
 /// every diary row variant. Falls back to a themed placeholder icon when

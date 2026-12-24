@@ -3,7 +3,7 @@ import 'package:fit_book/database/settings.dart';
 import 'package:fit_book/diary/diary_food.dart';
 import 'package:fit_book/main.dart';
 import 'package:fit_book/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DiaryState extends ChangeNotifier {
   late Stream<List<DiaryFood>> _stream;

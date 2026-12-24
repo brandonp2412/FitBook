@@ -7,7 +7,7 @@ import 'package:fit_book/food/edit_meal_page.dart';
 import 'package:fit_book/food/food_item_row.dart';
 import 'package:fit_book/food/meal_row.dart';
 import 'package:fit_book/settings/settings_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 /// A food plus the latest diary entry that used it. The food page uses this

@@ -5,7 +5,7 @@ import 'package:fit_book/reminders.dart';
 import 'package:fit_book/scan_barcode.dart';
 import 'package:fit_book/settings/data_settings.dart';
 import 'package:fit_book/image_capture.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:integration_test/integration_test.dart';

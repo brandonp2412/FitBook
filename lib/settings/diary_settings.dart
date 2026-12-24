@@ -8,7 +8,7 @@ import 'package:fit_book/reminder_schedule.dart';
 import 'package:fit_book/settings/settings_state.dart';
 import 'package:fit_book/settings/settings_surface.dart';
 import 'package:fit_book/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 Future<void> setReminders(bool value, AppLocalizations l10n) async {

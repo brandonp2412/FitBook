@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:drafter/drafter.dart';
 import 'package:drafter/painting.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _axisLabelFontSize = 12.0;
 const _axisLabelFontWeight = FontWeight.w600;

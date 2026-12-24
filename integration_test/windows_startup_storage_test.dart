@@ -8,7 +8,7 @@ import 'package:fit_book/database/database.dart';
 import 'package:fit_book/database/failed_migrations_page.dart';
 import 'package:fit_book/main.dart' as app;
 import 'package:fit_book/weight/weight_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';

@@ -6,7 +6,7 @@ import 'package:fit_book/l10n/l10n.dart';
 import 'package:fit_book/main.dart';
 import 'package:fit_book/logging.dart';
 import 'package:fit_book/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Configures future copies of a food or meal diary entry.
 class RepeatEntryPage extends StatefulWidget {

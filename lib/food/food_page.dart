@@ -14,8 +14,8 @@ import 'package:fit_book/bottom_nav.dart';
 import 'package:fit_book/scan_barcode.dart';
 import 'package:fit_book/speed_dial_fab.dart';
 import 'package:fit_book/utils.dart';
-import 'package:flutter/material.dart' as material;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart' as material;
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 

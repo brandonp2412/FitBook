@@ -24,7 +24,7 @@ import 'package:fit_book/utils.dart';
 import 'package:fit_book/update_notice.dart';
 import 'package:fit_book/weight/weight_page.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:package_info_plus/package_info_plus.dart';

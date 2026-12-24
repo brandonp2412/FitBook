@@ -3,7 +3,7 @@ import 'package:fit_book/diary/diary_food.dart';
 import 'package:fit_book/diary/diary_food_thumbnail.dart';
 import 'package:fit_book/main.dart';
 import 'package:fit_book/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shared minimal row used across the decluttered diary variants. Always
 /// leads with the entry's real food thumbnail (see [DiaryFoodThumbnail])

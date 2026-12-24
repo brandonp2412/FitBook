@@ -8,7 +8,7 @@ import 'package:fit_book/main.dart';
 import 'package:fit_book/search_open_food_facts.dart';
 import 'package:fit_book/scan_barcode.dart';
 import 'package:fit_book/off_search_client.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:fit_book/settings/settings_state.dart';
 import 'package:flutter_test/flutter_test.dart';
