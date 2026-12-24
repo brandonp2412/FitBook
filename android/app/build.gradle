@@ -103,10 +103,10 @@ android.applicationVariants.all { variant ->
     variant.outputs.each { output ->
         def abiVersionCode = project.ext.abiCodes.get(output.getFilter(com.android.build.OutputFile.ABI))
         if (abiVersionCode != null) {
-            output.versionCodeOverride = variant.versionCode * 10 + abiVersionCode
+            output.versionCodeOverride = flutterVersionCode.toInteger() * 10 + abiVersionCode
         } else if (output.getFilter(com.android.build.OutputFile.ABI) == null) {
             // This is a universal APK
-            output.versionCodeOverride = variant.versionCode * 10 + 3
+            output.versionCodeOverride = flutterVersionCode.toInteger() * 10 + 3
         }
     }
 }
