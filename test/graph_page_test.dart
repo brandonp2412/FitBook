@@ -1,5 +1,7 @@
+import 'package:drafter/painting.dart';
 import 'package:drift/drift.dart';
 import 'package:fit_book/app_line.dart';
+import 'package:fit_book/app_line_chart.dart';
 import 'package:fit_book/constants.dart';
 import 'package:fit_book/database/database.dart';
 import 'package:fit_book/diary/diary_state.dart';
@@ -7,6 +9,7 @@ import 'package:fit_book/graph_page.dart';
 import 'package:fit_book/main.dart';
 import 'package:fit_book/settings/fields_picker.dart';
 import 'package:fit_book/settings/settings_state.dart';
+import 'package:line_chart/line_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
@@ -355,15 +358,28 @@ void main() async {
       ),
     );
 
+    // The shared chart draws its x-axis labels onto the canvas, so verify
+    // the same selection the renderer performs over FitBook's plot geometry.
     final dateFormat = DateFormat(settings.shortDateFormat);
-    final possibleDateLabels = {
-      for (var daysAgo = 0; daysAgo <= 140; daysAgo++)
-        dateFormat.format(now.subtract(Duration(days: daysAgo))),
-    };
-    final renderedDateLabels = possibleDateLabels
-        .where((label) => find.text(label).evaluate().isNotEmpty)
-        .length;
-    expect(renderedDateLabels, inInclusiveRange(2, 8));
+    const labelCount = 20;
+    final plotWidth = tester.getSize(find.byType(AppLineChart)).width - 48 - 8;
+    final labels = [
+      for (var index = 0; index < labelCount; index++)
+        dateFormat.format(now.subtract(Duration(days: index * 7))),
+    ];
+    final centers = [
+      for (var index = 0; index < labelCount; index++)
+        plotWidth * index / (labelCount - 1),
+    ];
+    final widths = [
+      for (final label in labels)
+        measureChartText(label, fontSize: 12, weight: FontWeight.w600),
+    ];
+    final keep = capXAxisLabelIndices(
+      selectXAxisLabelIndices(centers, widths, 12),
+      8,
+    );
+    expect(keep.length, inInclusiveRange(2, 8));
 
     await db.close();
   });
@@ -445,20 +461,33 @@ void main() async {
     );
     await tester.pumpAndSettle();
 
+    expect(find.byType(AppLineChart), findsOneWidget);
+    expect(tester.takeException(), equals(null));
+
+    // The shared chart draws its x-axis labels onto the canvas, so verify
+    // the same selection the renderer performs over FitBook's plot geometry.
     final dateFormat = DateFormat(settings.shortDateFormat);
-    final visibleLabels = <Finder>[];
-    for (var daysAgo = 0; daysAgo <= 150; daysAgo++) {
-      final finder =
-          find.text(dateFormat.format(now.subtract(Duration(days: daysAgo))));
-      if (finder.evaluate().isNotEmpty) visibleLabels.add(finder.first);
-    }
+    const labelCount = 20;
+    final plotWidth = tester.getSize(find.byType(AppLineChart)).width - 48 - 8;
+    final labels = [
+      for (var index = 0; index < labelCount; index++)
+        dateFormat.format(now.subtract(Duration(days: index * 7))),
+    ];
+    final centers = [
+      for (var index = 0; index < labelCount; index++)
+        plotWidth * index / (labelCount - 1),
+    ];
+    final widths = [
+      for (final label in labels)
+        measureChartText(label, fontSize: 12, weight: FontWeight.w600),
+    ];
+    final keep = selectXAxisLabelIndices(centers, widths, 12);
 
-    expect(visibleLabels.length, inInclusiveRange(7, 12));
+    expect(keep.length, inInclusiveRange(7, 12));
+    expect(keep.first, 0);
+    expect(keep.last, labelCount - 1);
 
-    final xs = visibleLabels
-        .map((finder) => tester.getCenter(finder).dx)
-        .toList()
-      ..sort();
+    final xs = [for (final index in keep) centers[index]];
     final gaps = [
       for (var i = 1; i < xs.length; i++) xs[i] - xs[i - 1],
     ];

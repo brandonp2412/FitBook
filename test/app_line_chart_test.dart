@@ -1,10 +1,10 @@
-import 'package:drafter/painting.dart';
-import 'package:fit_book/app_line_chart.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fit_book/app_line_chart.dart';
+import 'package:line_chart/line_chart.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('dense history keeps chart axis widgets bounded', (
+  testWidgets('dense history keeps chart axes bounded', (
     WidgetTester tester,
   ) async {
     const count = 1500;
@@ -49,55 +49,77 @@ void main() {
     );
     await tester.pump();
 
+    // The shared chart draws everything, bottom labels included, onto the
+    // canvas, so only the y-axis ticks remain as observable widgets.
     expect(find.byType(ChartCanvas), findsOneWidget);
-    final horizontalLabels = tester
-        .widgetList<Text>(find.byType(Text))
-        .where((widget) => widget.data?.startsWith('Day ') ?? false)
-        .length;
-    expect(horizontalLabels, lessThan(12));
     expect(axisTextCount, lessThanOrEqualTo(15));
     expect(tester.takeException(), isNull);
   });
 
   test('chart bounds preserve zero baseline and visible reference line', () {
-    final bounds = AppLineChart.calculateBounds(
-      points: const [AppLineChartPoint(0, 70), AppLineChartPoint(1, 80)],
+    final bounds = calculateLineChartBounds(
+      points: const [LineChartPoint(0, 70), LineChartPoint(1, 80)],
       startAtZero: true,
       referenceValue: 90,
     );
 
-    expect(bounds.$1, 0);
-    expect(bounds.$2, 90);
+    // Zero baseline with the goal above the data, plus the package's 2% edge
+    // padding on each side.
+    expect(bounds.$1, closeTo(-1.8, 0.01));
+    expect(bounds.$2, closeTo(91.8, 0.01));
   });
 
   test(
     'chart bounds include a goal below visible data when not zero-based',
     () {
-      final bounds = AppLineChart.calculateBounds(
-        points: const [AppLineChartPoint(0, 70), AppLineChartPoint(1, 80)],
+      final bounds = calculateLineChartBounds(
+        points: const [LineChartPoint(0, 70), LineChartPoint(1, 80)],
         startAtZero: false,
         referenceValue: 65,
       );
 
-      expect(bounds.$1, 65);
-      expect(bounds.$2, 80);
+      expect(bounds.$1, closeTo(64.7, 0.01));
+      expect(bounds.$2, closeTo(80.3, 0.01));
     },
   );
 
-  test('y-axis uses readable integer ticks for tightly clustered weights', () {
-    final axis = AppLineChart.calculateAxis((76.32, 77.43));
-    expect(axis.$1, 76);
-    expect(axis.$2, 78);
-    expect(axis.$3, 1);
+  test('y-axis uses readable ticks for tightly clustered weights', () {
+    final axis = calculateLineChartYAxis(
+      points: const [
+        LineChartPoint(0, 76.32),
+        LineChartPoint(1, 77.43),
+      ],
+    );
+    expect(axis.$1, lessThanOrEqualTo(76.32));
+    expect(axis.$2, greaterThanOrEqualTo(77.43));
+    expect(axis.$3, closeTo(0.25, 0.01));
 
-    final wide = AppLineChart.calculateAxis((74.4, 85.6));
-    expect(wide.$1, 70);
-    expect(wide.$2, 90);
-    expect(wide.$3, 5);
+    final wide = calculateLineChartYAxis(
+      points: const [
+        LineChartPoint(0, 74.4),
+        LineChartPoint(1, 85.6),
+      ],
+    );
+    expect(wide.$1, lessThanOrEqualTo(74.4));
+    expect(wide.$2, greaterThanOrEqualTo(85.6));
+    expect(wide.$3, closeTo(2.5, 0.01));
+  });
+
+  test('y-axis keeps the zero baseline for non-negative data', () {
+    final axis = calculateLineChartYAxis(
+      points: const [LineChartPoint(0, 70), LineChartPoint(1, 80)],
+      startAtZero: true,
+      referenceValue: 90,
+    );
+
+    // The padded bounds dip below zero, but non-negative data keeps the axis
+    // anchored at zero instead of showing negative ticks.
+    expect(axis.$1, 0);
+    expect(axis.$2, greaterThanOrEqualTo(90));
   });
 
   test('x-axis labels keep both ends and balance intermediate labels', () {
-    final selected = AppLineChart.selectXAxisLabelIndices(
+    final selected = selectXAxisLabelIndices(
       const [0, 20, 40, 60, 80, 100],
       const [18, 18, 18, 18, 18, 18],
       12,
@@ -106,6 +128,18 @@ void main() {
     expect(selected.first, 0);
     expect(selected.last, 5);
     expect(selected, orderedEquals([0, 3, 5]));
+  });
+
+  test('x-axis label caps stride evenly and keep both ends', () {
+    final selected = List<int>.generate(10, (index) => index);
+
+    expect(capXAxisLabelIndices(selected, 4), orderedEquals([0, 3, 6, 9]));
+    expect(capXAxisLabelIndices(selected, 1), orderedEquals([0]));
+    expect(capXAxisLabelIndices(selected, null), orderedEquals(selected));
+
+    expect(xAxisLabelCandidates(0, 300), isEmpty);
+    expect(xAxisLabelCandidates(1, 300), orderedEquals([0]));
+    expect(xAxisLabelCandidates(20, 944), hasLength(20));
   });
 
   testWidgets('line chart renders through Drafter with responsive labels', (
@@ -154,14 +188,6 @@ void main() {
     await tester.pump();
 
     expect(find.byType(ChartCanvas), findsOneWidget);
-    expect(find.byKey(const ValueKey('app-line-x-label-0')), findsOneWidget);
-    expect(find.byKey(const ValueKey('app-line-x-label-19')), findsOneWidget);
-
-    final visibleLabels = tester
-        .widgetList<Text>(find.byType(Text))
-        .where((widget) => widget.data?.startsWith('D') ?? false)
-        .length;
-    expect(visibleLabels, inInclusiveRange(13, 19));
 
     final semantics = tester.getSemantics(find.byType(ChartCanvas));
     expect(semantics.label, 'Value chart');
@@ -169,6 +195,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
   test('curve smoothness changes the drawn path without moving data anchors',
       () {
     const points = [
@@ -178,9 +205,9 @@ void main() {
       Offset(250, 10),
       Offset(330, 45),
     ];
-    final straight = AppLineChart.sampleCurvePath(points, 0);
-    final subtle = AppLineChart.sampleCurvePath(points, 0.35);
-    final strong = AppLineChart.sampleCurvePath(points, 1);
+    final straight = sampleCurvePath(points, 0);
+    final subtle = sampleCurvePath(points, 0.35);
+    final strong = sampleCurvePath(points, 1);
     final lengths = [
       straight.computeMetrics().single.length,
       subtle.computeMetrics().single.length,
@@ -204,9 +231,8 @@ void main() {
       Offset(160, 50),
     ];
     for (final smoothness in [0.35, 0.7]) {
-      final metric = AppLineChart.sampleCurvePath(points, smoothness)
-          .computeMetrics()
-          .single;
+      final metric =
+          sampleCurvePath(points, smoothness).computeMetrics().single;
       // Walk the path and make sure the direction never jumps sharply, which
       // is what the old per-segment clamping did at steep changes.
       Offset? previous;

@@ -20,6 +20,9 @@ dependencies:
   image_picker: ^1.2.3
   camera: ^0.12.2
   drafter: ^0.3.0
+  line_chart:
+    git:
+      url: https://github.com/brandonp2412/line-chart.git
   intl: ^0.20.2
   csv: ^8.0.0
   sqlite3: ^3.9.2
