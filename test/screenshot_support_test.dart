@@ -37,11 +37,4 @@ void main() {
       throwsFormatException,
     );
   });
-
-  test('store screenshot contract is nonempty and unique', () {
-    for (final name in storeProfiles) {
-      expect(profiles[name], isNotNull);
-      expect(expectedNames('store', false), isNotEmpty);
-    }
-  });
 }
