@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # The single source of truth for "is this app OK": verifies dependencies,
-# regenerates code, formats, auto-fixes lints, then analyzes and tests. Used by
+# regenerates code, then fails on unformatted code, stale generated files,
+# analyzer issues or test failures. Used by
 # both .githooks/pre-push and the release workflow, so there's exactly one place
 # that defines what passing means.
 set -euo pipefail
@@ -14,11 +15,10 @@ flutter/bin/flutter pub get --enforce-lockfile
 flutter/bin/dart run build_runner build
 
 echo "== formatting =="
-flutter/bin/dart format lib test
+flutter/bin/dart format --output=none --set-exit-if-changed lib test
 
-echo "== applying auto-fixes =="
-flutter/bin/dart fix --apply lib
-flutter/bin/dart fix --apply test
+# Generated code and the lockfile must already be committed.
+git diff --exit-code -- lib test pubspec.lock
 
 echo "== analyzing =="
 flutter/bin/flutter analyze lib test

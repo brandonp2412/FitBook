@@ -164,9 +164,26 @@ jobs:
           if-no-files-found: error
           path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 
+  signing-preflight:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Check the release signing secrets
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: ./scripts/check-signing-secrets.sh
+
   version-bump:
-    needs: [quality-checks, generate-screenshots]
-    if: ${{ always() && github.event_name == 'workflow_dispatch' && needs.quality-checks.result == 'success' && needs.generate-screenshots.result == 'success' }}
+    needs: [quality-checks, generate-screenshots, signing-preflight]
+    if: ${{ always() && github.event_name == 'workflow_dispatch' && needs.quality-checks.result == 'success' && needs.generate-screenshots.result == 'success' && needs.signing-preflight.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -578,7 +595,7 @@ jobs:
         run: bundle exec fastlane release aab:android-builds/bundle/release/app-release.aab version:"$VERSION"
 
   deploy-windows-store:
-    needs: [version-bump, build-windows]
+    needs: [version-bump, build-windows, create-github-release]
     runs-on: windows-latest
     permissions:
       contents: read
@@ -621,73 +638,15 @@ jobs:
         run: msstore reconfigure --tenantId $env:MSSTORE_TENANT_ID --clientId $env:MSSTORE_CLIENT_ID --clientSecret $env:MSSTORE_CLIENT_SECRET --sellerId $env:MSSTORE_SELLER_ID
 
       - name: Prepare Microsoft Store for submission
+        id: prepare_store
+        timeout-minutes: 45
         shell: pwsh
         env:
           PRODUCT_ID: ${{ secrets.PRODUCT_ID }}
-          TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-          CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
-        run: |
-          # Microsoft requires an active package rollout to be finalized before creating a new submission:
-          # https://learn.microsoft.com/en-us/windows/apps/publish/gradual-package-rollout
-          $token = Invoke-RestMethod `
-            -Method Post `
-            -Uri "https://login.microsoftonline.com/$env:TENANT_ID/oauth2/token" `
-            -ContentType "application/x-www-form-urlencoded" `
-            -Body @{
-              grant_type = "client_credentials"
-              client_id = $env:CLIENT_ID
-              client_secret = $env:CLIENT_SECRET
-              resource = "https://manage.devcenter.microsoft.com"
-            }
-          $headers = @{ Authorization = "Bearer $($token.access_token)" }
-          $appUrl = "https://manage.devcenter.microsoft.com/v1.0/my/applications/$env:PRODUCT_ID"
-          $failedStatuses = @("CommitFailed", "PreProcessingFailed", "CertificationFailed", "ReleaseFailed", "PublishFailed")
-          $pendingDeadline = (Get-Date).AddMinutes(45)
-
-          while ($true) {
-            $app = Invoke-RestMethod -Headers $headers -Uri $appUrl
-            $pendingId = $app.pendingApplicationSubmission.id
-            if ([string]::IsNullOrWhiteSpace($pendingId)) {
-              break
-            }
-
-            $pending = Invoke-RestMethod -Headers $headers -Uri "$appUrl/submissions/$pendingId"
-            Write-Host "Existing Store submission $pendingId status=$($pending.status)"
-            if ($pending.status -in $failedStatuses) {
-              Write-Host "Existing submission is failed; msstore will replace it."
-              break
-            }
-            if ((Get-Date) -ge $pendingDeadline) {
-              throw "Timed out waiting for the existing Microsoft Store submission to finish."
-            }
-            Start-Sleep -Seconds 30
-          }
-
-          $app = Invoke-RestMethod -Headers $headers -Uri $appUrl
-          $submissionId = $app.lastPublishedApplicationSubmission.id
-          if ([string]::IsNullOrWhiteSpace($submissionId)) {
-            Write-Host "No published Store submission exists yet; no rollout to finalize."
-            exit 0
-          }
-
-          $rolloutUrl = "$appUrl/submissions/$submissionId/packagerollout"
-          $rollout = Invoke-RestMethod -Headers $headers -Uri $rolloutUrl
-          Write-Host "Published submission rollout status=$($rollout.packageRolloutStatus) percentage=$($rollout.packageRolloutPercentage)"
-
-          if ($rollout.packageRolloutStatus -eq "PackageRolloutInProgress") {
-            $rollout = Invoke-RestMethod `
-              -Method Post `
-              -Headers $headers `
-              -ContentType "application/json" `
-              -Uri "$appUrl/submissions/$submissionId/finalizepackagerollout"
-            if ($rollout.packageRolloutStatus -ne "PackageRolloutComplete") {
-              throw "Microsoft Store did not complete the active package rollout."
-            }
-            Write-Host "Finalized active Microsoft Store package rollout."
-          }
+        run: ./scripts/finalize-msstore-rollout.ps1 -ProductId $env:PRODUCT_ID
 
       - name: Publish to Microsoft Store
+        if: steps.prepare_store.outputs.ready == 'true'
         shell: pwsh
         env:
           PRODUCT_ID: ${{ secrets.PRODUCT_ID }}
@@ -717,6 +676,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) {
             throw "Microsoft Store submission status verification failed with exit code $LASTEXITCODE."
           }
+
+      - name: Skip Microsoft Store publish while the previous submission is processing
+        if: steps.prepare_store.outputs.ready != 'true'
+        shell: pwsh
+        run: Write-Host "::notice::Microsoft Store publishing skipped because the previous submission is still being processed."
 
 
   virustotal:
